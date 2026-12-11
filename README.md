@@ -2,7 +2,11 @@
 
 A camera-only policy for the Princeton MAE 345 indoor obstacle course. The Mac receives video from the Skydroid, predicts a velocity command at a target 20 Hz, and sends it to the Crazyflie through the Crazyradio. The collection console, data audit, training, evaluation, tests and trained weights are included.
 
-**Start with the discrete pole-and-camera classifier for the first supervised course evaluation.** It matched the pilot’s lateral direction on 72.7% of personal turn frames and steered on 7.8% of personal straight frames. The joint spatial model scored 78.7% and 17.0%, respectively. Both recognized 9 of 14 sustained turns within 250 ms. These are replay results on four personal flights used for validation by the original classifier. Closed-loop obstacle clearance and course completion remain unmeasured. [Recommended weights](checkpoints/discrete/pole_camera/best.pt) · [Comparison across personal and staff flights](results/heldout_comparison.png)
+## Checkpoint validation rankings
+
+On four personal validation flights (1,127 frames), **wide_hue** ranked first for exact pilot-command agreement at **78.79%**. **flow_pole_camera** led the two flow models at **74.80%**. On the eight-flight joint validation split, **source_balanced** led the shipped checkpoints at **73.51%**.
+
+The original experiments also scored steering under changes in pole color, lighting and blur. **pole_camera** won the original four-profile personal classifier comparison with **70.9%** correct turn direction in its lowest-scoring condition. **spatial_mirror** won the joint robustness comparison with **70.3%** on its source-balanced steering metric. These scores measure recorded pilot agreement. Closed-loop course completion is unmeasured. [All 17 checkpoints ranked by validation split](checkpoints/README.md#validation-rankings) · [Model selection metrics](checkpoints/README.md#robustness-across-camera-conditions)
 
 ## First replay
 
@@ -22,7 +26,7 @@ crazyflie-policy --checkpoint checkpoints/discrete/pole_camera/best.pt --trial e
 | Task | Start here |
 |---|---|
 | Connect the hardware, preview predictions, fly, land or return | [Deployment guide](docs/DEPLOYMENT.md) |
-| Choose a discrete or flow checkpoint and trace its origin | [Checkpoint guide](checkpoints/README.md) · [Machine-readable catalog](checkpoints/catalog.json) |
+| Compare validation scores and trace each checkpoint’s origin | [Checkpoint guide](checkpoints/README.md) · [Machine-readable catalog](checkpoints/catalog.json) |
 | Understand the camera encoder, velocity commands, flow matching, and color augmentation | [Models and augmentation](docs/POLICIES.md) |
 | Restore the recordings, interpret the log fields, or check which frames were excluded | [Data format and cleaning](data/README.md) |
 | Fly a demonstration and record it | [Collection workflow](docs/TRAINING.md#collect-and-audit-new-demonstrations) |

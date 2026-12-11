@@ -4,7 +4,7 @@
     "family": "discrete",
     "architecture": "classifier",
     "origin": "runs/personal21/color/pole_camera/best.pt",
-    "purpose": "Recommended for the first supervised course evaluation. Pole recoloring and camera effects, trained on personal flights.",
+    "purpose": "Winner of the original four-profile personal robustness comparison. Pole recoloring and camera effects.",
     "dataset": "personal",
     "training_trials": [
       1,
@@ -1351,7 +1351,7 @@
     "family": "discrete",
     "architecture": "classifier",
     "origin": "runs/personal21/color/seed1_pole_camera/best.pt",
-    "purpose": "Second initialization of the recommended recipe on the original split.",
+    "purpose": "Second initialization of the pole-and-camera recipe on the original split.",
     "dataset": "personal",
     "training_trials": [
       1,

@@ -22,7 +22,7 @@ crazyflie-policy --checkpoint checkpoints/discrete/pole_camera/best.pt --trial e
 crazyflie-policy --checkpoint checkpoints/flow/flow_standard/best.pt --trial examples/replay
 ```
 
-Both commands print a command-agreement count and runtime. The example is a consecutive 24-frame excerpt for installation checks. For full-flight replay, replace `examples/replay` with a restored trial such as `data/personal/trial_11`. The recommended discrete model and both flow models emit commands from the recorded vocabulary, in the order forward, left, up (m/s), and yaw rate (deg/s).
+Both commands print a command-agreement count and runtime. The example is a consecutive 24-frame excerpt for installation checks. For full-flight replay, replace `examples/replay` with a restored trial such as `data/personal/trial_11`. The pole_camera classifier and both flow models emit commands from the recorded vocabulary, in the order forward, left, up (m/s), and yaw rate (deg/s).
 
 ## Connect and identify the receiver
 
@@ -42,7 +42,7 @@ CHECKPOINT=checkpoints/discrete/pole_camera/best.pt
 crazyflie-policy --checkpoint "$CHECKPOINT" --camera "$CAMERA_INDEX" --max-seconds 30
 ```
 
-The preview prints predictions with the radio closed. The input is a raw 640 × 480 BGR receiver frame. The checkpoint supplies the top crop (110 rows for the recommended model), the resize (144 × 256), and the command table. For these weights the pilot used horizontal velocities up to 0.20 m/s per axis. A fresh frame of analog static can still pass a timestamp check. Inspect the picture before takeoff.
+The preview prints predictions with the radio closed. The input is a raw 640 × 480 BGR receiver frame. The checkpoint supplies the top crop (110 rows for pole_camera), the resize (144 × 256), and the command table. For these weights the pilot used horizontal velocities up to 0.20 m/s per axis. A fresh frame of analog static can still pass a timestamp check. Inspect the picture before takeoff.
 
 ## Supervised flight and landing
 
@@ -57,7 +57,7 @@ crazyflie-policy --checkpoint "$CHECKPOINT" --camera "$CAMERA_INDEX" \
   --group "$RADIO_CHANNEL" --goal-distance "$GOAL_METRES" --max-seconds 30 --fly
 ```
 
-The runner displays the goal before arming and waits for **Enter**. It climbs to 0.5 m, settles for three seconds, then sends policy commands. It uses estimated forward displacement to determine arrival. Without an override the recommended checkpoint stores 2.71 m. The four underlying joint-training weights store 2.96 m. Confirm the distance for the actual course.
+The runner displays the goal before arming and waits for **Enter**. It climbs to 0.5 m, settles for three seconds, then sends policy commands. It uses estimated forward displacement to determine arrival. Without an override the pole_camera checkpoint stores 2.71 m. The four underlying joint-training weights store 2.96 m. Confirm the distance for the actual course.
 
 **Press Ctrl-C in the flight terminal to request landing.** Reaching the goal, hitting the time limit, or receiving an error from camera or pose updates during policy control also leads to a landing attempt. Landing needs a working radio link. For a practice round trip, append `--return-home` to the flight command. After goal arrival it retraces recorded estimator waypoints before landing. Drift affects the return position and the route must stay clear.
 

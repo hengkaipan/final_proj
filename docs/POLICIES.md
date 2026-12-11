@@ -6,7 +6,7 @@ Each policy imitates the pilot's velocity command from **one forward-facing came
 
 The live runner takes a 640 × 480 BGR frame, removes the checkpoint's top crop, converts to RGB, resizes to 144 × 256 (height × width) and applies ImageNet channel normalization. The data loader applies only the additional crop needed to bring recorded JPEGs to the same top boundary. This keeps the camera overlay out of training and avoids cropping a saved frame twice. [Preprocessing](../crazyflie_il/dataloader.py)
 
-The recommended checkpoint can hover, move left or right, fly forward, or fly diagonally forward-left or forward-right. Each active horizontal component is 0.20 m/s. For example, selecting forward-right sends `[0.2, -0.2, 0, 0]`. The vocabulary is learned from the audited training commands and their horizontal reflections. The checkpoint stores its action table in output-index order. Height control, the forward-distance stopping rule and landing are handled by the flight runner and onboard controller. [Checkpoint catalog](../checkpoints/catalog.json)
+The pole_camera checkpoint can hover, move left or right, fly forward, or fly diagonally forward-left or forward-right. Each active horizontal component is 0.20 m/s. For example, selecting forward-right sends `[0.2, -0.2, 0, 0]`. The vocabulary is learned from the audited training commands and their horizontal reflections. The checkpoint stores its action table in output-index order. Height control, the forward-distance stopping rule and landing are handled by the flight runner and onboard controller. [Checkpoint catalog](../checkpoints/catalog.json)
 
 ## Discrete behavior cloning
 
@@ -30,7 +30,7 @@ The training loader samples transforms online. With augmentation enabled, it hor
 | `--augmentation standard` | Whole-image hue jitter up to 0.05 of a color-wheel turn. |
 | `--augmentation wide_hue` | Expands that hue range to 0.5 of a turn to test full-scene color shifts. |
 | `--augmentation pole_color` | Adds a 65% chance of recoloring candidate pole pixels to one random hue while retaining their saturation and brightness. |
-| `--augmentation pole_camera` | Adds pole recoloring plus independently sampled exposure changes (45%, gamma 0.65–1.65), 5 × 5 Gaussian blur (20%) and grayscale (15%). Used by the recommended checkpoint. |
+| `--augmentation pole_camera` | Adds pole recoloring plus independently sampled exposure changes (45%, gamma 0.65–1.65), 5 × 5 Gaussian blur (20%) and grayscale (15%). Used by the pole_camera classifier and flow_pole_camera model. |
 | `--augmentation pole_mixed` | Uses the pole-and-camera recipe. On half of recoloring attempts it assigns separate hues to horizontally separated groups of pole pixels. |
 
 Pole recoloring uses an HSV and shape heuristic to find tall colored regions. The normal validation and deployment transforms are deterministic. The optional appearance evaluation compares each held-out image with fixed red-pole, green-pole, dim, blurred, and red-plus-dim versions of that same image. This tests sensitivity to a controlled image change. Actual clearance and course completion require a supervised flight. [Augmentation implementation](../crazyflie_il/camera_augmentation.py) · [Evaluation commands](TRAINING.md#evaluate-on-recorded-flights)

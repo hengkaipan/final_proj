@@ -78,4 +78,4 @@ python -m crazyflie_il.select_joint_policy --validation runs/eval/joint-validati
   --checkpoints "$@" --out runs/eval/joint-export
 ```
 
-The shipped `spatial_mirror` checkpoint contains everything needed for inference. In the 12-flight comparison the new model improved personal turn agreement but missed more staff turns. The original pole-and-camera classifier remains the first choice for supervised evaluation. [Comparison rules](../results/joint_protocol.json) · [Scores by condition and flight](../results/joint_comparison.json)
+The shipped `spatial_mirror` checkpoint contains everything needed for inference. In the 12-flight comparison the new model improved personal turn agreement but missed more staff turns. The validation rankings report each checkpoint on its own flight split. [Checkpoint rankings](../checkpoints/README.md#validation-rankings) [Comparison rules](../results/joint_protocol.json) · [Scores by condition and flight](../results/joint_comparison.json)

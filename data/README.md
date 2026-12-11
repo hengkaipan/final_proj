@@ -17,7 +17,7 @@ Each element of `data_log.json` represents one successful camera capture. At a t
 | Field | Meaning |
 |---|---|
 | `timestep`, `timestamp` | Frame number and seconds since recording began. Edited flights can have gaps in frame numbers. |
-| `image_path` | Path to the corresponding JPEG relative to the trial directory. The recommended setup removes 110 rows from the top of the raw 640 × 480 receiver frame, producing a 640 × 370 JPEG. |
+| `image_path` | Path to the corresponding JPEG relative to the trial directory. The team’s recorded setup removes 110 rows from the top of the raw 640 × 480 receiver frame, producing a 640 × 370 JPEG. |
 | `state` | Estimated position `x, y, z` in metres, velocity `vx, vy, vz` in m/s, and attitude `roll, pitch, yaw` in degrees. Used for analysis and detecting stationary intervals. |
 | `action` | Pilot command `[vx, vy, vz, yaw_rate]` in body axes. Positive linear components are forward, left and up in m/s. Yaw rate is in deg/s. For example, `[0.2, 0.2, 0, 0]` commands diagonal forward-left motion. |
 | `metadata.json` | Trial ID, number of rows, duration, target collection rate, top crop, stored image shape, and field order. |
