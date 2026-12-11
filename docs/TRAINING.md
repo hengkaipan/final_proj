@@ -1,0 +1,81 @@
+# Collect, train and evaluate
+
+Run commands from the repository root. Use the Python 3.11 environment from the [deployment guide](DEPLOYMENT.md). For a Linux training machine with a compatible PyTorch and torchvision pair, `python -m pip install -e .` installs the package and its dependencies. Select the training backend with `--device cpu`, `--device mps`, or `--device cuda`. The archived runs trained on CUDA. Exact weights can vary across hardware and software versions. [Restore the personal and staff recordings](../data/README.md)
+
+## Collect and audit new demonstrations
+
+```sh
+crazyflie-collect --out data/recordings
+```
+
+In the desktop console, select the receiver and assigned radio channel, connect and check the live picture. Use the 110-row top crop to match the team setup. Choose **Take off**, wait for the stable hover, then **Start recording**. Hold W/S for forward/back and A/D for left/right. Releasing the controls requests hover. **End recording + save** finishes the demo. **Land / L** commands a descent. The Saved demos list shows completed trials. **Delete selected** moves a grounded trial into the output folder’s `.deleted/` directory.
+
+Audit a new collection before training. Leave the historical manual review file out when auditing different recordings. To reproduce the 21-flight audit, replace `data/recordings` with `data/personal` and add `--reviewed manifests/personal/reviewed_frames.json`.
+
+```sh
+python -m crazyflie_il.audit_demos --data data/recordings --out runs/new/quality.json
+crazyflie-train --data data/recordings --quality-manifest runs/new/quality.json \
+  --policy classifier --augmentation pole_camera --out runs/new/discrete
+crazyflie-train --data data/recordings --quality-manifest runs/new/quality.json \
+  --policy flow --augmentation pole_camera --out runs/new/flow
+```
+
+The split is by complete flight and needs at least two usable trials. The audit filters endpoint hover, prolonged stationary pauses, dropped or degraded camera frames and consecutive duplicate images. The archived personal audit retained 5,853 of 6,525 frames. The loader checks each original log and metadata fingerprint, derives the action vocabulary and normalization from training data, and accounts for held-out-only pilot commands as misses.
+
+For a first visual check after landing, run `python -m crazyflie_il.analyze_il_data data/recordings/trial_01` and open `trajectory.mp4` in that folder. Review the view through turns and the corresponding command plot. The audit also accepts `--review-sheet runs/new/candidates.jpg` to surface possible camera artifacts. [Fields and exclusion rules](../data/README.md#frame-cleaning) · [Model classes and augmentation profiles](POLICIES.md)
+
+## Refit an archived recipe
+
+The recipe launcher reads the recorded seed, model, optimizer settings, augmentation, weighting, sampling and explicit flight IDs from the checkpoint catalog. Run each experiment into a new directory. These commands reproduce the selected discrete recipe and the two flow recipes.
+
+```sh
+python scripts/retrain.py pole_camera --out runs/pole_camera
+python scripts/retrain.py flow_standard --out runs/flow_standard
+python scripts/retrain.py flow_pole_camera --out runs/flow_pole_camera
+```
+
+Use `--dry-run` to inspect the full command and `--workers 0` for a single-process loader on a laptop. Runs select the epoch with minimum validation command loss and write `best.pt` plus `metrics.csv`. The discrete classifier predicts a per-command probability. The flow model encodes the image, integrates 32 fixed Gaussian probes for eight steps, and maps their endpoints to the same command vocabulary. Both deploy through `crazyflie-policy`. [All recipes and checkpoint origins](../checkpoints/README.md)
+
+## Evaluate on recorded flights
+
+The evaluator uses the trained model’s validation IDs and checks the audit digest. Models compared in the same invocation need the same training/validation split and action vocabulary. The six-view suite covers clean images, red and green poles, dim exposure, blur, and red poles with dim exposure.
+
+For the two **new models** trained above, score them against the reserved flights from your own collection.
+
+```sh
+python -m crazyflie_il.evaluate_policies --data data/recordings \
+  --quality-manifest runs/new/quality.json --split validation --appearance-suite \
+  --checkpoints runs/new/discrete/best.pt runs/new/flow/best.pt --out runs/new/evaluation.json
+```
+
+To reproduce the **archived personal comparison**, restore the team recordings and run the following from the repository root.
+
+```sh
+mkdir -p runs/eval
+python -m crazyflie_il.evaluate_policies --data data/personal \
+  --quality-manifest manifests/personal/quality.json --split validation --appearance-suite \
+  --checkpoints checkpoints/discrete/pole_camera/best.pt checkpoints/flow/flow_standard/best.pt \
+  checkpoints/flow/flow_pole_camera/best.pt --out runs/eval/personal.json
+```
+
+Use `--split external` for another dataset with its own manifest. Use `--split trial_holdout --trials ...` for a disjoint test subset of the same audited dataset. Reports contain exact command agreement, steering-direction agreement and per-flight counts. Staff pilots use different trajectories and steering conventions. [Personal model selection](../results/personal_selection.json) · [Flow appearance comparison](../results/flow_appearance.json)
+
+Exact agreement requires all four command components to match. Turn-direction agreement checks the sign of lateral velocity on frames where the pilot steered. For the next deployment step, first replay a saved trial, then preview live predictions on the ground. [Replay, preview and supervised flight](DEPLOYMENT.md)
+
+## Rebuild the joint comparison
+
+Prepare `data/joint` using the [dataset instructions](../data/README.md). The four member recipes are `joint`, `weighted`, `spatial`, and `source_balanced`. For example, `python scripts/retrain.py spatial --out runs/spatial` refits the finer-grid classifier. The commands below re-evaluate the **shipped** members and rebuild the mirrored export using the predeclared validation rule. To use new fits, substitute the corresponding four run paths with the same directory names.
+
+```sh
+mkdir -p runs/eval
+set -- checkpoints/discrete/joint/best.pt checkpoints/discrete/weighted/best.pt \
+  checkpoints/discrete/spatial/best.pt checkpoints/discrete/source_balanced/best.pt
+python -m crazyflie_il.evaluate_policies --data data/joint/data \
+  --quality-manifest manifests/joint/quality.json --split validation \
+  --appearance-suite --compare-averages --checkpoints "$@" --out runs/eval/joint-validation.json
+python -m crazyflie_il.select_joint_policy --validation runs/eval/joint-validation.json \
+  --split manifests/joint/split.json --reference checkpoints/discrete/pole_camera/best.pt \
+  --checkpoints "$@" --out runs/eval/joint-export
+```
+
+The shipped `spatial_mirror` checkpoint contains everything needed for inference. In the 12-flight comparison the new model improved personal turn agreement but missed more staff turns. The original pole-and-camera classifier remains the first choice for supervised evaluation. [Comparison rules](../results/joint_protocol.json) · [Scores by condition and flight](../results/joint_comparison.json)

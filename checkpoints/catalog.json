@@ -1,0 +1,1707 @@
+{
+  "pole_camera": {
+    "path": "checkpoints/discrete/pole_camera/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/pole_camera/best.pt",
+    "purpose": "Recommended for the first supervised course evaluation. Pole recoloring and camera effects, trained on personal flights.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 24,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "05e4a75bafdc77f55b0840ecf30e220533a9e57b481a00f5d338ff9c06df6986",
+    "validation_loss": 0.7175761066714323
+  },
+  "standard": {
+    "path": "checkpoints/discrete/standard/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/reviewed/bc_aug/best.pt",
+    "purpose": "Personal baseline with standard geometry and color augmentation.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 15,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "standard",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "48586d2a1a07f6b657a282469de57ca4733ac616d851d2d53026a0d92603085d",
+    "validation_loss": 0.6773405231885817
+  },
+  "no_aug": {
+    "path": "checkpoints/discrete/no_aug/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/reviewed/bc_no_aug/best.pt",
+    "purpose": "Personal baseline without training augmentation.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 5,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": true,
+      "augmentation": "standard",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "c916b6c06155aaf29b5b3cf922b1f2e6eea21319e76ae4048af61f0c775e75fb",
+    "validation_loss": 0.7777646816506678
+  },
+  "flow_standard": {
+    "path": "checkpoints/flow/flow_standard/best.pt",
+    "family": "flow",
+    "architecture": "flow",
+    "origin": "runs/personal21/reviewed/flow_aug/best.pt",
+    "purpose": "Flow baseline with standard augmentation. Stronger of the two flow models on staff turn agreement.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 23,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "flow",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "standard",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "a87246584b41753d035bfc27dd0854022c1fabf7b19358aa721b406cf3d83a21",
+    "validation_loss": 0.75535396246542
+  },
+  "flow_pole_camera": {
+    "path": "checkpoints/flow/flow_pole_camera/best.pt",
+    "family": "flow",
+    "architecture": "flow",
+    "origin": "runs/personal21/color/flow_pole_camera/best.pt",
+    "purpose": "Flow with pole recoloring and camera effects. Stronger of the two flow models on worst-condition personal turn agreement.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 24,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "flow",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "19ce4ec80c9493c2bc17aec499edb555954b7f1732ba3e8132a1c114572b15a3",
+    "validation_loss": 0.7634007735334886
+  },
+  "spatial_mirror": {
+    "path": "checkpoints/discrete/spatial_mirror/best.pt",
+    "family": "discrete",
+    "architecture": "average",
+    "origin": "runs/generalization/selected/best.pt",
+    "purpose": "Joint validation winner. Averages the spatial classifier on the original and reflected image, maps steering back, and uses the personal goal distance.",
+    "dataset": "joint",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      55,
+      57,
+      59
+    ],
+    "validation_trials": [
+      3,
+      8,
+      12,
+      17,
+      26,
+      31,
+      42,
+      54
+    ],
+    "epoch": {
+      "spatial": 10
+    },
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": null,
+    "quality_manifest": "manifests/joint/quality.json",
+    "quality_manifest_sha256": "66f8ca254eed45b676a7da531c793b49d7439b564d4c01e2a9f610bb29058786",
+    "sha256": "c81e2665aac0e3647c5a5dbd0aea586a74119ebdddf4aaf64bd1cc9303980fd3",
+    "member_sha256": {
+      "spatial": "13bc6258661916651890024f81251dd747a1a45610849339423a91adf33db4fd"
+    },
+    "goal_reference_sha256": "05e4a75bafdc77f55b0840ecf30e220533a9e57b481a00f5d338ff9c06df6986",
+    "selection_report": "results/joint_selection.json"
+  },
+  "joint": {
+    "path": "checkpoints/discrete/joint/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/generalization/joint/best.pt",
+    "purpose": "Unweighted baseline trained on personal and staff flights.",
+    "dataset": "joint",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      55,
+      57,
+      59
+    ],
+    "validation_trials": [
+      3,
+      8,
+      12,
+      17,
+      26,
+      31,
+      42,
+      54
+    ],
+    "epoch": 7,
+    "goal_distance_m": 2.9581890316763655,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 64,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 12,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/joint/quality.json",
+    "quality_manifest_sha256": "66f8ca254eed45b676a7da531c793b49d7439b564d4c01e2a9f610bb29058786",
+    "sha256": "d204fa21b40575d6972f062a0655716b34189cc7e09d5dfb03dda79c7a91cfd0",
+    "validation_loss": 0.8818928001394609
+  },
+  "weighted": {
+    "path": "checkpoints/discrete/weighted/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/generalization/weighted/best.pt",
+    "purpose": "Joint training with extra weight on underrepresented steering directions.",
+    "dataset": "joint",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      55,
+      57,
+      59
+    ],
+    "validation_trials": [
+      3,
+      8,
+      12,
+      17,
+      26,
+      31,
+      42,
+      54
+    ],
+    "epoch": 13,
+    "goal_distance_m": 2.9581890316763655,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 64,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 12,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": true,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/joint/quality.json",
+    "quality_manifest_sha256": "66f8ca254eed45b676a7da531c793b49d7439b564d4c01e2a9f610bb29058786",
+    "sha256": "7408dbd7d3101ad1ca18fa18a48f38679379b616ae70138b2d3a05792405c19f",
+    "validation_loss": 0.9169137099356514
+  },
+  "spatial": {
+    "path": "checkpoints/discrete/spatial/best.pt",
+    "family": "discrete",
+    "architecture": "spatial",
+    "origin": "runs/generalization/spatial/best.pt",
+    "purpose": "Joint turn-weighted classifier with a finer spatial grid. Sole member of the mirrored export.",
+    "dataset": "joint",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      55,
+      57,
+      59
+    ],
+    "validation_trials": [
+      3,
+      8,
+      12,
+      17,
+      26,
+      31,
+      42,
+      54
+    ],
+    "epoch": 10,
+    "goal_distance_m": 2.9581890316763655,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "spatial",
+      "epochs": 25,
+      "batch_size": 64,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 12,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": true,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/joint/quality.json",
+    "quality_manifest_sha256": "66f8ca254eed45b676a7da531c793b49d7439b564d4c01e2a9f610bb29058786",
+    "sha256": "13bc6258661916651890024f81251dd747a1a45610849339423a91adf33db4fd",
+    "validation_loss": 0.9362660110763414
+  },
+  "source_balanced": {
+    "path": "checkpoints/discrete/source_balanced/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/generalization/source_balanced/best.pt",
+    "purpose": "Joint training with equal expected sampling mass per source and per flight within each source.",
+    "dataset": "joint",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      55,
+      57,
+      59
+    ],
+    "validation_trials": [
+      3,
+      8,
+      12,
+      17,
+      26,
+      31,
+      42,
+      54
+    ],
+    "epoch": 22,
+    "goal_distance_m": 2.9581890316763655,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 64,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 12,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": false,
+      "source_balanced": true
+    },
+    "quality_manifest": "manifests/joint/quality.json",
+    "quality_manifest_sha256": "66f8ca254eed45b676a7da531c793b49d7439b564d4c01e2a9f610bb29058786",
+    "sha256": "5ae683677cdf659a0f69a283d716817d4303854be0f26c5c1c77c327fb2c1b7e",
+    "validation_loss": 0.8842472914139174
+  },
+  "pole_color": {
+    "path": "checkpoints/discrete/pole_color/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/pole_color/best.pt",
+    "purpose": "Personal augmentation ablation with pole recoloring.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 21,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "pole_color",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "4c45f88071491d4df0481321ebfb7deec52c30195996fd312465c12258b79cc9",
+    "validation_loss": 0.7413222602541296
+  },
+  "pole_mixed": {
+    "path": "checkpoints/discrete/pole_mixed/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/pole_mixed/best.pt",
+    "purpose": "Personal ablation that recolors different poles independently.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 18,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "pole_mixed",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "3790d0b763c287dcb0697ba010284a35a82de2d6dd473fb949cfb7ba08e9c05c",
+    "validation_loss": 0.7318383219660968
+  },
+  "wide_hue": {
+    "path": "checkpoints/discrete/wide_hue/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/wide_hue/best.pt",
+    "purpose": "Personal ablation with wider full-image hue shifts.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 21,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "wide_hue",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "2673a17986136f3360d2025d6c33dfb4baa38d955b099864a43898a4de4ce41a",
+    "validation_loss": 0.6794098983217153
+  },
+  "seed1_pole_camera": {
+    "path": "checkpoints/discrete/seed1_pole_camera/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/seed1_pole_camera/best.pt",
+    "purpose": "Second initialization of the recommended recipe on the original split.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 22,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 1,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "d991b7bf7b2ebc89db5c9a5351741aeee0fbb383d6c4b042eb6b1ff8fb430b68",
+    "validation_loss": 0.7084876518124696
+  },
+  "seed1_standard": {
+    "path": "checkpoints/discrete/seed1_standard/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/seed1_standard/best.pt",
+    "purpose": "Second initialization of the standard baseline on the original split.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      21
+    ],
+    "validation_trials": [
+      11,
+      15,
+      18,
+      20
+    ],
+    "epoch": 20,
+    "goal_distance_m": 2.713458525236039,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 1,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "standard",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "2512e13e77db4d2eaa26b929343b59eaabc7b4384212ed57238e80e748aceaa9",
+    "validation_loss": 0.676607241806142
+  },
+  "blue_pole_camera": {
+    "path": "checkpoints/discrete/blue_pole_camera/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/blue_pole_camera/best.pt",
+    "purpose": "Blue-course training only, with pole and camera effects. Used to test transfer to nine pink/red flights.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "validation_trials": [
+      3,
+      11
+    ],
+    "epoch": 16,
+    "goal_distance_m": 2.7237614656798543,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "pole_camera",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "a6414b9de268efced5b77fe2ffc3ea968f539e7b3db1ac41c06dffb50bd32c28",
+    "validation_loss": 0.8620782160518954
+  },
+  "blue_standard": {
+    "path": "checkpoints/discrete/blue_standard/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/personal21/color/blue_standard/best.pt",
+    "purpose": "Blue-course training only, with standard augmentation. Paired control for the pink/red transfer experiment.",
+    "dataset": "personal",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "validation_trials": [
+      3,
+      11
+    ],
+    "epoch": 16,
+    "goal_distance_m": 2.7237614656798543,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 32,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": false,
+      "augmentation": "standard",
+      "balance_steering": false,
+      "source_balanced": false
+    },
+    "quality_manifest": "manifests/personal/quality.json",
+    "quality_manifest_sha256": "4204d5d614f91471a68e401ff6568fe1a79311b07b6e73e8938fd4e8191d6045",
+    "sha256": "54e1a3603a37a2caab1449b953bc8bfafd245714ef74d9b4aabf346a8ae3d7b1",
+    "validation_loss": 0.9906295257926787
+  }
+}

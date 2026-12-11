@@ -1,0 +1,33 @@
+{
+  "rule": "Within 3 percentage points of baseline clean command match, maximize the lowest turn-direction agreement across six paired conditions. Tie-break by mean exact match, then nominal exact match.",
+  "scores": {
+    "bc_aug": {
+      "clean_exact": 0.7763975155279503,
+      "worst_turn": 0.62,
+      "mean_exact": 0.7444543034605147
+    },
+    "wide_hue": {
+      "clean_exact": 0.7879325643300799,
+      "worst_turn": 0.68,
+      "mean_exact": 0.7768411712511091
+    },
+    "pole_color": {
+      "clean_exact": 0.7666370896184561,
+      "worst_turn": 0.6563636363636364,
+      "mean_exact": 0.7620526471458148
+    },
+    "pole_camera": {
+      "clean_exact": 0.7701863354037267,
+      "worst_turn": 0.7090909090909091,
+      "mean_exact": 0.7607216799763384
+    }
+  },
+  "eligible": [
+    "bc_aug",
+    "wide_hue",
+    "pole_color",
+    "pole_camera"
+  ],
+  "winner": "pole_camera",
+  "challenger": "pole_camera"
+}

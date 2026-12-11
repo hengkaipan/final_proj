@@ -1,0 +1,36 @@
+# Models and augmentation
+
+Each policy imitates the pilot's velocity command from **one forward-facing camera frame**. The training target is the command saved with that image. State estimates help clean the recordings and let the flight runner detect the goal. The neural network receives only the image. [Policy implementations](../crazyflie_il/policy.py) · [Flight runner](../crazyflie_il/run_policy.py)
+
+## Input and output
+
+The live runner takes a 640 × 480 BGR frame, removes the checkpoint's top crop, converts to RGB, resizes to 144 × 256 (height × width) and applies ImageNet channel normalization. The data loader applies only the additional crop needed to bring recorded JPEGs to the same top boundary. This keeps the camera overlay out of training and avoids cropping a saved frame twice. [Preprocessing](../crazyflie_il/dataloader.py)
+
+The recommended checkpoint can hover, move left or right, fly forward, or fly diagonally forward-left or forward-right. Each active horizontal component is 0.20 m/s. For example, selecting forward-right sends `[0.2, -0.2, 0, 0]`. The vocabulary is learned from the audited training commands and their horizontal reflections. The checkpoint stores its action table in output-index order. Height control, the forward-distance stopping rule and landing are handled by the flight runner and onboard controller. [Checkpoint catalog](../checkpoints/catalog.json)
+
+## Discrete behavior cloning
+
+`CameraPolicy` uses four 5 × 5 convolutions with stride 2 and 16, 32, 48 and 64 channels. Each convolution is followed by GroupNorm and ReLU. Adaptive average pooling keeps a 3 × 4 grid so the model can distinguish a pole on the left from one on the right. A 96-unit hidden layer feeds one logit per command. Training minimizes cross-entropy on the pilot's command. At deployment the highest-scoring command is sent.
+
+The `spatial` variant keeps a 4 × 8 grid. Two joint-training experiments give rarer lateral directions more weight using inverse-square-root frequency. The `source_balanced` run instead gives personal and staff data equal expected sampling weight, then weights flights equally within each source. The `spatial_mirror` export runs the spatial classifier on the original and horizontally flipped image, maps the reflected lateral and yaw commands back, and averages their probabilities. [Training code](../crazyflie_il/train_policy.py) · [Joint comparison](../results/joint_comparison.json)
+
+## Conditional flow matching
+
+`FlowPolicy` uses the same 96-value image embedding. In these recordings the varying command axes are forward and lateral velocity. During training, it scales each varying axis by its maximum absolute training command, draws Gaussian noise and a random time between zero and one, and interpolates between the noise and the pilot command. A two-hidden-layer network with 128 units per layer learns the velocity along that interpolation using mean squared error.
+
+At inference, 32 fixed Gaussian starting points each take eight Euler steps through the learned field. Each endpoint votes for nearby commands in the saved action table. The policy averages those votes and selects the highest-scoring command. The fixed starting points make replay deterministic. The trainer selects both discrete and flow checkpoints by validation command negative log likelihood. [Flow checkpoints](../checkpoints/README.md) · [Flow evaluation](../results/flow_appearance.json)
+
+## Image augmentation
+
+The training loader samples transforms online. With augmentation enabled, it horizontally mirrors an image with 50% probability and reverses the lateral velocity and yaw-rate labels together. All five profiles apply a small affine transform (up to 3° rotation, 5% horizontal and 8% vertical translation, and scale 0.95–1.08) plus brightness, contrast and saturation jitter of 0.3. The profiles differ in how they change obstacle color and camera appearance.
+
+| Training option | Appearance changes |
+|---|---|
+| `--no-augment` | Deterministic crop, resize and normalization only. |
+| `--augmentation standard` | Whole-image hue jitter up to 0.05 of a color-wheel turn. |
+| `--augmentation wide_hue` | Expands that hue range to 0.5 of a turn to test full-scene color shifts. |
+| `--augmentation pole_color` | Adds a 65% chance of recoloring candidate pole pixels to one random hue while retaining their saturation and brightness. |
+| `--augmentation pole_camera` | Adds pole recoloring plus independently sampled exposure changes (45%, gamma 0.65–1.65), 5 × 5 Gaussian blur (20%) and grayscale (15%). Used by the recommended checkpoint. |
+| `--augmentation pole_mixed` | Uses the pole-and-camera recipe. On half of recoloring attempts it assigns separate hues to horizontally separated groups of pole pixels. |
+
+Pole recoloring uses an HSV and shape heuristic to find tall colored regions. The normal validation and deployment transforms are deterministic. The optional appearance evaluation compares each held-out image with fixed red-pole, green-pole, dim, blurred, and red-plus-dim versions of that same image. This tests sensitivity to a controlled image change. Actual clearance and course completion require a supervised flight. [Augmentation implementation](../crazyflie_il/camera_augmentation.py) · [Evaluation commands](TRAINING.md#evaluate-on-recorded-flights)

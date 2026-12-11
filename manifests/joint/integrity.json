@@ -1,0 +1,12 @@
+{
+  "frames": {
+    "train_staff": 7766,
+    "val_staff": 1999,
+    "test_staff": 3011,
+    "train_personal": 4237,
+    "val_personal": 489,
+    "test_personal": 1127
+  },
+  "retained_frame_sha256": "7801a7f3e34960063010e17ddf5ef5bdafaff203de2ab0503fa72ce705e3ac51",
+  "cross_partition_duplicate_image_hashes": 0
+}

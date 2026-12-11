@@ -1,0 +1,29 @@
+{
+  "latency": {
+    "previous": {
+      "frames": 144,
+      "median_ms": 1.7690618988126516,
+      "p95_ms": 2.0485356682911515,
+      "max_ms": 3.126791911199689,
+      "over_50ms": 0
+    },
+    "selected": {
+      "frames": 144,
+      "median_ms": 3.8858335465192795,
+      "p95_ms": 4.196114372462034,
+      "max_ms": 4.958292003720999,
+      "over_50ms": 0
+    }
+  },
+  "preprocessing_exact_match_frames": 144,
+  "torch_threads": 5,
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "measured_scope": "in-memory raw BGR image through deployment command prediction on CPU",
+  "mac_minus_gpu_replay": {
+    "accuracy": 0.0,
+    "turn_direction_accuracy": 0.0
+  },
+  "goal_distance_m": 2.713458525236039,
+  "joint_training_mean_m": 2.9581890316763655,
+  "checkpoint_sha256": "c81e2665aac0e3647c5a5dbd0aea586a74119ebdddf4aaf64bd1cc9303980fd3"
+}

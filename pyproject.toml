@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crazyflie-imitation-learning"
+version = "1.0.0"
+description = "Camera-only behavior cloning for a Crazyflie indoor obstacle course"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.6", "torchvision>=0.21", "numpy>=1.26", "opencv-python>=4.8",
+    "Pillow>=10", "matplotlib>=3.8", "cflib==0.1.34", "pynput>=1.7"
+]
+
+[project.scripts]
+crazyflie-policy = "crazyflie_il.run_policy:main"
+crazyflie-collect = "crazyflie_il.collection_ui:main"
+crazyflie-train = "crazyflie_il.train_policy:main"
+
+[tool.setuptools]
+packages = ["crazyflie_il"]

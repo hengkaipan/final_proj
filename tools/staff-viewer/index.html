@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TA flight trajectories</title>
+<style>
+:root{color-scheme:light;--ink:#203730;--teal:#176c59;--paper:#fcfcf8;--line:#d6ddd5}*{box-sizing:border-box}
+body{margin:0;background:#edf0e9;color:var(--ink);font:15px/1.5 "Helvetica Neue",Arial,sans-serif}
+main{max-width:1050px;margin:0 auto;padding:30px clamp(14px,4vw,48px)}header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}h1{font:500 clamp(32px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0}h2{font-size:17px;margin:0}p{margin:5px 0;color:#4e6259}a{color:var(--teal)}section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.toolbar,.charthead,.player,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.toolbar,.charthead{justify-content:space-between}.legend{font-size:13px;color:#43584f}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #176c59;margin-right:4px}.diamond{display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:#ab522a;margin-right:6px}.position{background:#185843}
+label{font-weight:500}select,button{font:inherit;padding:6px 12px;border:1px solid #acb9ae;border-radius:6px;background:white;color:var(--ink)}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #be8d28;outline-offset:3px}
+#play{background:#205b48;color:white;border-color:#205b48;min-width:80px}input{accent-color:#176c59}input[type=range]{flex:1;min-width:100px}output{font-variant-numeric:tabular-nums}canvas{display:block;width:100%}#map{height:clamp(270px,38vw,395px)}#height{height:155px}.stats{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:14px;color:#42584d;font-variant-numeric:tabular-nums;margin:8px 0}.player{margin-top:12px}#reading{min-height:1.5em;font-variant-numeric:tabular-nums}.toolbar select{margin-left:6px}
+main{max-width:1180px}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.views section{margin:0;min-width:0}.views .charthead{min-height:32px}
+.camera-stage{position:relative;margin-top:8px;aspect-ratio:640/370;background:#15231e;border-radius:5px;overflow:hidden;color:white;display:grid;place-items:center}
+.camera-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#frame-label{font-variant-numeric:tabular-nums}
+#map{height:clamp(220px,25vw,295px)}#height{height:140px}
+@media(max-width:780px){.views{grid-template-columns:1fr}#map{height:260px}}
+@media(max-width:520px){main{padding:18px 10px}section{padding:12px}.charthead{gap:5px}.legend{gap:8px}}
+</style></head><body><main>
+<header><div><h1>TA flight trajectories</h1><p>38 Crazyflie demonstrations · recorded position estimates</p></div></header>
+<p id="load-status" role="status">Loading the local staff recordings…</p>
+<div id="viewer" hidden><section><div class="toolbar"><label>Flight <select id="flight"></select></label><label><input id="overlay" type="checkbox"> Show other paths</label></div><div id="stats" class="stats"></div>
+<div class="player"><button id="play">Play</button><input id="time" type="range" min="0" step=".001" value="0" aria-label="Elapsed flight time"><output id="clock"></output></div></section>
+<div class="views">
+<section><div class="charthead"><h2>Onboard camera</h2><span class="legend" id="frame-label"></span></div>
+<div class="camera-stage" id="camera-stage"><span id="frame-status">Loading frame…</span></div></section>
+<section><div class="charthead"><h2>Top-down path</h2><div class="legend"><span><i class="dot"></i>Start</span><span><i class="diamond"></i>End</span><span><i class="dot position"></i>At playhead</span></div></div>
+<canvas id="map" aria-label="Top-down plot of forward and lateral position in metres"></canvas>
+<p>Each horizontal path starts at (0, 0). X is forward and positive Y is left in the recording frame.</p></section></div>
+<section><div class="charthead"><h2>Height over time</h2><span class="legend">Recorded Z (m)</span></div><canvas id="height" aria-label="Flight height in metres over elapsed seconds"></canvas>
+<p id="reading"></p></section>
+</div></main><script src="viewer.js"></script></body></html>

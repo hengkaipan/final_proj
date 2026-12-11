@@ -1,0 +1,109 @@
+"""Offline regressions for signal loss, cleaning and the conditional flow decoder."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import hashlib
+import json
+import unittest
+
+import cv2
+import numpy as np
+import torch
+
+from crazyflie_il.audit_demos import audit_trial, camera_loss
+from crazyflie_il.dataloader import create_dataloaders
+from crazyflie_il.policy import CameraPolicy, FlowPolicy, load_policy
+
+
+class TrainingTests(unittest.TestCase):
+    def test_lost_signal_and_repeats_have_priority_over_pauses(self):
+        rng = np.random.default_rng(1)
+        scene = np.zeros((50, 80, 3), np.uint8)
+        scene[:, :40] = [150, 80, 25]
+        scene[:, 40:] = [40, 190, 150]
+        snow = np.zeros_like(scene)
+        snow[rng.random(scene.shape[:2]) < .08] = 255
+        self.assertTrue(camera_loss(snow)[0])
+        self.assertFalse(camera_loss(scene)[0])
+        with TemporaryDirectory() as directory:
+            trial = Path(directory)
+            (trial/'images').mkdir()
+            rows = []
+            for i in range(16):
+                frame = scene.copy()
+                frame[10:20, i:i+4] = [20, 250, 10]
+                if i == 4:
+                    frame = last
+                if i == 14:
+                    frame = snow
+                path = f'images/{i:03}.jpg'
+                if i != 12:
+                    cv2.imwrite(str(trial/path), frame)
+                last = frame
+                state = dict.fromkeys(('x','y','z','vx','vy','vz','roll','pitch','yaw'),0.)
+                state['vx'] = .12 if i == 6 else 0.
+                rows.append(dict(image_path=path,timestep=i+7,timestamp=.1*i,state=state,
+                                 action=[.2 if i in (2,3,4,13,14) else 0.,0.,0.,0.]))
+            (trial/'data_log.json').write_text(json.dumps(rows))
+            (trial/'metadata.json').write_text(json.dumps(dict(total_timesteps=16,image_shape=list(scene.shape))))
+            audit = audit_trial(trial)
+            masks = audit['excluded_ranges_inclusive']
+            self.assertEqual(masks['lost_picture'], [[14,14]])
+            self.assertEqual(masks['repeated_image'], [[4,4]])
+            self.assertEqual(masks['unreadable_or_wrong_shape'], [[12,12]])
+            self.assertEqual(masks['stationary_pause'], [[8,11]])
+            self.assertEqual(masks['endpoint_idle'], [[0,1],[15,15]])
+            self.assertEqual(audit['kept'], 6)
+            flagged = rows[3]['image_path']
+            digest = hashlib.sha256((trial / flagged).read_bytes()).hexdigest()
+            updated = audit_trial(trial, {flagged: digest})
+            self.assertEqual(updated['excluded_ranges_inclusive']['reviewed_severe_tearing'], [[3,3]])
+            self.assertEqual(updated['kept'], 5)
+            with self.assertRaisesRegex(ValueError, 'has changed'):
+                audit_trial(trial, {flagged: 'wrong digest'})
+
+    def test_flow_fit_decode_and_checkpoint_roundtrip(self):
+        actions = [[.2,-.2,0.,0.],[.2,0.,0.,0.],[0.,.2,0.,0.]]
+        model = FlowPolicy(actions)
+        x = torch.randn(3,3,48,64)
+        loss = model.matching_loss(model.encoder(x), torch.tensor(actions))
+        loss.backward()
+        self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters()))
+        self.assertEqual(model.axes.tolist(), [0,1])
+        with TemporaryDirectory() as directory, torch.no_grad():
+            path = Path(directory)/'model.pt'
+            for m, fields in [(model, {'policy_type':'flow'}), (CameraPolicy(len(actions)), {})]:
+                torch.save({'model':m.state_dict(),'stats':{'action_set':actions},**fields},path)
+                restored, _ = load_policy(path)
+                torch.testing.assert_close(restored(x), m(x))
+                torch.testing.assert_close(restored(x[:1]), restored(x)[:1], atol=2e-5, rtol=2e-5)
+            torch.testing.assert_close(model(x).exp().sum(1), torch.ones(3))
+            self.assertTrue(torch.equal(model(x),model(x)))
+
+    def test_heldout_only_action_is_scored_outside_training_vocabulary(self):
+        scene = np.zeros((370,640,3), np.uint8)
+        scene[:, :320] = (160,80,40)
+        scene[:, 320:] = (30,180,120)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            audited = {}
+            for number, vx in [(1, .2), (2, -.2)]:
+                trial = root / f'trial_{number:02}'
+                (trial/'images').mkdir(parents=True)
+                cv2.imwrite(str(trial/'images/sample.jpg'), scene)
+                state = dict.fromkeys(('x','y','z','vx','vy','vz','roll','pitch','yaw'), 0.)
+                row = dict(timestamp=0., timestep=0, action=[vx,0.,0.,0.], state=state,
+                           image_path='images/sample.jpg')
+                (trial/'data_log.json').write_text(json.dumps([row]))
+                (trial/'metadata.json').write_text(json.dumps(dict(total_timesteps=1, crop_top=110,
+                                                                  image_shape=list(scene.shape))))
+                audited[trial.name] = audit_trial(trial)
+            manifest = root/'quality.json'
+            manifest.write_text(json.dumps({'version':1, 'trials':audited}))
+            train, val = create_dataloaders(root, [1], [2], quality_manifest=manifest, num_workers=0)
+            self.assertEqual(len(train.dataset.action_set), 1)
+            self.assertEqual(val.dataset[0]['action_class'].item(), 1)
+            self.assertEqual(train.dataset.action_set, val.dataset.action_set)
+
+
+if __name__ == '__main__':
+    unittest.main()

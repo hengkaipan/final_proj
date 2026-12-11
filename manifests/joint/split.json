@@ -1,0 +1,364 @@
+{
+  "train": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    24,
+    25,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52,
+    55,
+    57,
+    59
+  ],
+  "val": [
+    3,
+    8,
+    12,
+    17,
+    26,
+    31,
+    42,
+    54
+  ],
+  "test": [
+    21,
+    22,
+    23,
+    34,
+    35,
+    36,
+    37,
+    38,
+    49,
+    53,
+    56,
+    58
+  ],
+  "sources": {
+    "1": {
+      "source": "staff",
+      "original": "trial_01",
+      "collector": "AH"
+    },
+    "2": {
+      "source": "staff",
+      "original": "trial_02",
+      "collector": "AH"
+    },
+    "3": {
+      "source": "staff",
+      "original": "trial_03",
+      "collector": "AH"
+    },
+    "4": {
+      "source": "staff",
+      "original": "trial_04",
+      "collector": "AH"
+    },
+    "5": {
+      "source": "staff",
+      "original": "trial_05",
+      "collector": "AH"
+    },
+    "6": {
+      "source": "staff",
+      "original": "trial_06",
+      "collector": "AH"
+    },
+    "7": {
+      "source": "staff",
+      "original": "trial_07",
+      "collector": "AH"
+    },
+    "8": {
+      "source": "staff",
+      "original": "trial_08",
+      "collector": "AH"
+    },
+    "9": {
+      "source": "staff",
+      "original": "trial_09",
+      "collector": "AH"
+    },
+    "10": {
+      "source": "staff",
+      "original": "trial_10",
+      "collector": "AH"
+    },
+    "11": {
+      "source": "staff",
+      "original": "trial_11",
+      "collector": "JG"
+    },
+    "12": {
+      "source": "staff",
+      "original": "trial_12",
+      "collector": "JG"
+    },
+    "13": {
+      "source": "staff",
+      "original": "trial_13",
+      "collector": "JG"
+    },
+    "14": {
+      "source": "staff",
+      "original": "trial_14",
+      "collector": "JG"
+    },
+    "15": {
+      "source": "staff",
+      "original": "trial_15",
+      "collector": "JG"
+    },
+    "16": {
+      "source": "staff",
+      "original": "trial_16",
+      "collector": "JG"
+    },
+    "17": {
+      "source": "staff",
+      "original": "trial_17",
+      "collector": "JG"
+    },
+    "18": {
+      "source": "staff",
+      "original": "trial_18",
+      "collector": "JG"
+    },
+    "19": {
+      "source": "staff",
+      "original": "trial_19",
+      "collector": "JG"
+    },
+    "20": {
+      "source": "staff",
+      "original": "trial_20",
+      "collector": "JG"
+    },
+    "21": {
+      "source": "staff",
+      "original": "trial_21",
+      "collector": "JG"
+    },
+    "22": {
+      "source": "staff",
+      "original": "trial_22",
+      "collector": "JG"
+    },
+    "23": {
+      "source": "staff",
+      "original": "trial_23",
+      "collector": "JG"
+    },
+    "24": {
+      "source": "staff",
+      "original": "trial_24",
+      "collector": "AH"
+    },
+    "25": {
+      "source": "staff",
+      "original": "trial_25",
+      "collector": "AH"
+    },
+    "26": {
+      "source": "staff",
+      "original": "trial_26",
+      "collector": "AH"
+    },
+    "27": {
+      "source": "staff",
+      "original": "trial_27",
+      "collector": "AH"
+    },
+    "28": {
+      "source": "staff",
+      "original": "trial_28",
+      "collector": "AH"
+    },
+    "29": {
+      "source": "staff",
+      "original": "trial_29",
+      "collector": "AH"
+    },
+    "30": {
+      "source": "staff",
+      "original": "trial_30",
+      "collector": "AH"
+    },
+    "31": {
+      "source": "staff",
+      "original": "trial_31",
+      "collector": "AH"
+    },
+    "32": {
+      "source": "staff",
+      "original": "trial_32",
+      "collector": "AH"
+    },
+    "33": {
+      "source": "staff",
+      "original": "trial_33",
+      "collector": "AH"
+    },
+    "34": {
+      "source": "staff",
+      "original": "trial_34",
+      "collector": "KO"
+    },
+    "35": {
+      "source": "staff",
+      "original": "trial_35",
+      "collector": "KO"
+    },
+    "36": {
+      "source": "staff",
+      "original": "trial_36",
+      "collector": "KO"
+    },
+    "37": {
+      "source": "staff",
+      "original": "trial_37",
+      "collector": "KO"
+    },
+    "38": {
+      "source": "staff",
+      "original": "trial_38",
+      "collector": "KO"
+    },
+    "39": {
+      "source": "personal",
+      "original": "trial_01",
+      "collector": "personal"
+    },
+    "40": {
+      "source": "personal",
+      "original": "trial_02",
+      "collector": "personal"
+    },
+    "41": {
+      "source": "personal",
+      "original": "trial_03",
+      "collector": "personal"
+    },
+    "42": {
+      "source": "personal",
+      "original": "trial_04",
+      "collector": "personal"
+    },
+    "43": {
+      "source": "personal",
+      "original": "trial_05",
+      "collector": "personal"
+    },
+    "44": {
+      "source": "personal",
+      "original": "trial_06",
+      "collector": "personal"
+    },
+    "45": {
+      "source": "personal",
+      "original": "trial_07",
+      "collector": "personal"
+    },
+    "46": {
+      "source": "personal",
+      "original": "trial_08",
+      "collector": "personal"
+    },
+    "47": {
+      "source": "personal",
+      "original": "trial_09",
+      "collector": "personal"
+    },
+    "48": {
+      "source": "personal",
+      "original": "trial_10",
+      "collector": "personal"
+    },
+    "49": {
+      "source": "personal",
+      "original": "trial_11",
+      "collector": "personal"
+    },
+    "50": {
+      "source": "personal",
+      "original": "trial_12",
+      "collector": "personal"
+    },
+    "51": {
+      "source": "personal",
+      "original": "trial_13",
+      "collector": "personal"
+    },
+    "52": {
+      "source": "personal",
+      "original": "trial_14",
+      "collector": "personal"
+    },
+    "53": {
+      "source": "personal",
+      "original": "trial_15",
+      "collector": "personal"
+    },
+    "54": {
+      "source": "personal",
+      "original": "trial_16",
+      "collector": "personal"
+    },
+    "55": {
+      "source": "personal",
+      "original": "trial_17",
+      "collector": "personal"
+    },
+    "56": {
+      "source": "personal",
+      "original": "trial_18",
+      "collector": "personal"
+    },
+    "57": {
+      "source": "personal",
+      "original": "trial_19",
+      "collector": "personal"
+    },
+    "58": {
+      "source": "personal",
+      "original": "trial_20",
+      "collector": "personal"
+    },
+    "59": {
+      "source": "personal",
+      "original": "trial_21",
+      "collector": "personal"
+    }
+  }
+}

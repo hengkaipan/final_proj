@@ -1,0 +1,26 @@
+{
+  "selection": "Select on 8 validation flights only. Require clean exact agreement within four percentage points of the unweighted joint classifier in each source. Maximize the worst of six image conditions, where each condition scores the equal-source mean of macro left/straight/right recall. Prefer the lowest inference cost within one percentage point of the best eligible score.",
+  "conditions": [
+    "clean",
+    "red",
+    "green",
+    "dim",
+    "blur",
+    "red_dim"
+  ],
+  "models": [
+    "joint",
+    "weighted",
+    "spatial",
+    "source_balanced"
+  ],
+  "inference": [
+    "each classifier",
+    "uniform probability ensemble",
+    "with and without label-corrected horizontal reflection"
+  ],
+  "recommendation_rule": "Replace the previous eval recommendation only if personal clean exact agreement, personal clean turn direction, and worst-condition personal turn direction each fall by at most three percentage points, staff clean turn direction improves by at least five points, and the staff false-turn rate on straight commands increases by at most five points. If this gate fails, report the tradeoff.",
+  "old_personal_test_exposure": "All four personal comparison flights were used for validation in the previous study. New joint models use none of the twelve comparison flights for fitting or checkpoint or model selection. The staff collection was inspected in earlier experiments.",
+  "goal_distance": "Carry the previous recommended policy's saved goal distance into the exported checkpoint so a different pilot's course length cannot alter goal detection.",
+  "latency_gate": "Require 95th percentile camera preprocessing plus inference below 50 ms on this Mac, the nominal 20 Hz period. Receiver and radio I/O are outside this replay measurement."
+}
