@@ -8,13 +8,18 @@ Each checkpoint name links to its weights. Epoch and score links point to the tr
 
 ### All 74 flights
 
-The default is **bc_all74**, the compact discrete classifier. These three policies each trained on all 22,251 audited frames from 38 staff, 21 earlier team and 15 new team flights. The recipe and epoch count come from the linked development run. All 74 flights contributed to the final weights, so independent scores for these files require fresh flights.
+The default is **bc_all74**. Each of the six models below trained on all 22,251 audited frames from 38 staff, 21 earlier team and 15 new team flights. Independent scores require fresh flights.
 
-| Model | Development run | Epochs | Parameters | Training time |
-|---|---|---:|---:|---:|
-| [bc_all74](combined74/bc_all74/final.pt) | [bc_pole_camera_50](combined74/bc_pole_camera_50/best.pt) | [22](combined74/bc_all74/metrics.csv) | 204,280 | 8m 47s |
-| [flow_all74](combined74/flow_all74/final.pt) | [flow_pole_camera_50](combined74/flow_pole_camera_50/best.pt) | [37](combined74/flow_all74/metrics.csv) | 233,330 | 14m 43s |
-| [resnet18_all74](combined74/resnet18_all74/final.pt) | [resnet18_imagenet](combined74/resnet18_imagenet/best.pt) | [1](combined74/resnet18_all74/metrics.csv) | 11,184,712 | 0m 24s |
+Each pair uses the same architecture, seed, learning rate, batch size and epoch count. The `pole_camera` runs use the epoch selected by the linked development run. The `pole_mixed` runs reuse that budget and can assign different colors to separate poles within the same frame. [Augmentation details](../docs/POLICIES.md#image-augmentation)
+
+| Checkpoint | Augmentation | Epoch budget source | Epochs | Parameters | Training time |
+|---|---|---|---:|---:|---:|
+| [bc_all74](combined74/bc_all74/final.pt) | `pole_camera` | [bc_pole_camera_50](combined74/bc_pole_camera_50/best.pt) | [22](combined74/bc_all74/metrics.csv) | 204,280 | 8m 47s |
+| [bc_mixed_all74](combined74/bc_mixed_all74/final.pt) | `pole_mixed` | [bc_pole_camera_50](combined74/bc_pole_camera_50/best.pt) | [22](combined74/bc_mixed_all74/metrics.csv) | 204,280 | 8m 51s |
+| [flow_all74](combined74/flow_all74/final.pt) | `pole_camera` | [flow_pole_camera_50](combined74/flow_pole_camera_50/best.pt) | [37](combined74/flow_all74/metrics.csv) | 233,330 | 14m 43s |
+| [flow_mixed_all74](combined74/flow_mixed_all74/final.pt) | `pole_mixed` | [flow_pole_camera_50](combined74/flow_pole_camera_50/best.pt) | [37](combined74/flow_mixed_all74/metrics.csv) | 233,330 | 14m 51s |
+| [resnet18_all74](combined74/resnet18_all74/final.pt) | `pole_camera` | [resnet18_imagenet](combined74/resnet18_imagenet/best.pt) | [1](combined74/resnet18_all74/metrics.csv) | 11,184,712 | 0m 24s |
+| [resnet18_mixed_all74](combined74/resnet18_mixed_all74/final.pt) | `pole_mixed` | [resnet18_imagenet](combined74/resnet18_imagenet/best.pt) | [1](combined74/resnet18_mixed_all74/metrics.csv) | 11,184,712 | 0m 27s |
 
 The action table has eight commands. Nine retained examples added a backward-right command. Horizontal mirroring added its backward-left counterpart. All commands have zero vertical velocity and zero yaw rate. The two horizontal components each have magnitude at most 0.20 m/s.
 

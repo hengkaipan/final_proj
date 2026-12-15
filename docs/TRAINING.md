@@ -32,9 +32,12 @@ Restore the [74 flights](../data/README.md#combined-74-flight-dataset) first. Th
 python scripts/retrain.py combined74_bc_all74 --out runs/full/bc
 python scripts/retrain.py combined74_flow_all74 --out runs/full/flow
 python scripts/retrain.py combined74_resnet18_all74 --out runs/full/resnet
+python scripts/retrain.py combined74_bc_mixed_all74 --out runs/full/bc_mixed
+python scripts/retrain.py combined74_flow_mixed_all74 --out runs/full/flow_mixed
+python scripts/retrain.py combined74_resnet18_mixed_all74 --out runs/full/resnet_mixed
 ```
 
-These commands use `--all-trials` and write `final.pt` and a training-only `metrics.csv`. The three budgets are 22 epochs for the classifier, 37 for flow and one for pretrained ResNet-18. Each comes from its development run’s minimum validation loss. ResNet-18 training downloads the official ImageNet weights on first use. The saved model includes the whole encoder for offline inference.
+These commands use `--all-trials` and write `final.pt` and a training-only `metrics.csv`. The three budgets are 22 epochs for the classifier, 37 for flow and one for pretrained ResNet-18. The first three recipes use `pole_camera`. Each takes its epoch count from the minimum validation loss of its development run. The three `pole_mixed` recipes reuse those epoch counts to compare the augmentation profiles. ResNet-18 training downloads the official ImageNet weights on first use. The saved model includes the whole encoder for offline inference.
 
 For a development run with a separate validation split, use the recipe name from [the catalog](../checkpoints/catalog.json). The example below refits the compact classifier over a 50-epoch budget. Its output is `best.pt` at the minimum validation loss. GPU and loader differences can affect the selected epoch even with a fixed seed.
 
@@ -51,7 +54,7 @@ python -m crazyflie_il.evaluate_policies --data data/combined74 \
   --checkpoints checkpoints/combined74/*/best.pt --out runs/eval/combined74.json
 ```
 
-For the three full fits, collect fresh demonstrations in a separate directory, audit them, and supply that audit with `--split external`. Use `checkpoints/combined74/*/final.pt` as the checkpoint list. Results on flights already seen during training measure training-set performance.
+For the six full-data fits, collect fresh demonstrations in a separate directory, audit them, and supply that audit with `--split external`. Use `checkpoints/combined74/*/final.pt` as the checkpoint list. Results on flights already seen during training measure training-set performance.
 
 ## Refit an archived recipe
 

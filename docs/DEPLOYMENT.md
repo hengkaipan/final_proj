@@ -25,7 +25,13 @@ crazyflie-policy --checkpoint checkpoints/combined74/flow_all74/final.pt --trial
 crazyflie-policy --checkpoint checkpoints/combined74/resnet18_all74/final.pt --trial examples/replay
 ```
 
-The first command uses the default compact classifier, `checkpoints/combined74/bc_all74/final.pt`. Every command prints a command-agreement count and runtime. The example is a consecutive 24-frame excerpt for installation checks. For full-flight replay, replace `examples/replay` with a restored trial such as `data/personal/trial_11`. The three all-flight models emit commands from the recorded vocabulary, in the order forward, left, up (m/s), and yaw rate (deg/s).
+The first command uses the default compact classifier, `checkpoints/combined74/bc_all74/final.pt`. Every command prints a command-agreement count and runtime. The example is a consecutive 24-frame excerpt for installation checks. For full-flight replay, replace `examples/replay` with a restored trial such as `data/personal/trial_11`. The six all-flight models emit commands from the recorded vocabulary, in the order forward, left, up (m/s), and yaw rate (deg/s).
+
+For a mixed-color run, choose `bc_mixed_all74`, `flow_mixed_all74` or `resnet18_mixed_all74`. Pass the same checkpoint path for replay, preview and supervised flight.
+
+```sh
+crazyflie-policy --checkpoint checkpoints/combined74/bc_mixed_all74/final.pt --trial examples/replay
+```
 
 ## Connect and identify the receiver
 
@@ -37,7 +43,7 @@ For a camera-only setup check in Jupyter, run `python -m pip install jupyterlab`
 
 ## Preview live commands
 
-Replace `CAMERA_INDEX` with the identified integer. Example commands below use this shell variable so the same selection carries over to the flight command.
+Replace `CAMERA_INDEX` with the identified integer and set `CHECKPOINT` to the file you replayed. Example commands below use this shell variable so the same selection carries over to the flight command.
 
 ```sh
 CAMERA_INDEX=0  # replace with the verified receiver index
@@ -45,7 +51,7 @@ CHECKPOINT=checkpoints/combined74/bc_all74/final.pt
 crazyflie-policy --checkpoint "$CHECKPOINT" --camera "$CAMERA_INDEX" --max-seconds 30
 ```
 
-The preview prints predictions with the radio closed. The input is a raw 640 × 480 BGR receiver frame. The checkpoint supplies the top crop (110 rows for the all-flight weights), the resize (144 × 256), and the command table. For these weights the pilot used horizontal velocities up to 0.20 m/s per axis. All three full-data policies can also command backward diagonals. Check the live picture and verify the receiver responds to movement before takeoff. The image-loss heuristic can miss analog interference or flag an unusually dark scene.
+The preview prints predictions with the radio closed. The input is a raw 640 × 480 BGR receiver frame. The checkpoint supplies the top crop (110 rows for the all-flight weights), the resize (144 × 256), and the command table. For these weights the pilot used horizontal velocities up to 0.20 m/s per axis. All six full-data policies can also command backward diagonals. Check the live picture and verify the receiver responds to movement before takeoff. The image-loss heuristic can miss analog interference or flag an unusually dark scene.
 
 ## Supervised flight and landing
 

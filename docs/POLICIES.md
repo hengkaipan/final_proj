@@ -37,13 +37,15 @@ Pole recoloring uses an HSV and shape heuristic to find tall colored regions. Th
 
 ## ResNet-18 encoder
 
-Both [resnet18_imagenet](../checkpoints/combined74/resnet18_imagenet/best.pt) and [resnet18_all74](../checkpoints/combined74/resnet18_all74/final.pt) started from ImageNet-1K weights. The compact classifier and flow policies use the four-layer project encoder.
+The [development model](../checkpoints/combined74/resnet18_imagenet/best.pt) and the full-data [pole_camera](../checkpoints/combined74/resnet18_all74/final.pt) and [pole_mixed](../checkpoints/combined74/resnet18_mixed_all74/final.pt) ResNet-18 models all started from ImageNet-1K weights. The compact classifier and flow policies use the four-layer project encoder.
 
 Train with `--policy resnet18` to fine-tune the entire residual encoder from torchvision’s ImageNet-1K weights. The model uses the project’s 144 × 256 camera view and ImageNet RGB normalization. A 1 × 2 pooling grid preserves left and right image features for a linear command classifier. Saved checkpoints contain the full network and load offline through the usual replay and deployment commands. [Torchvision ResNet-18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 
 ## Augmentation results
 
-All three full-data checkpoints use `pole_camera`. We compared four augmentation profiles and a later unaugmented control on the same compact classifier with 49 training flights, ten validation flights, seed 0, batch size 64, AdamW at 0.001 and a 25-epoch budget. Each row uses the epoch with the lowest validation command loss. Worst turn is the lowest turn-direction agreement across clean, red, green, dim, blurred and red-plus-dim views.
+The [full-data checkpoints](../checkpoints/README.md#all-74-flights) include a `pole_camera` and a `pole_mixed` version of each architecture. They use all 74 flights.
+
+For the development comparison, we tested four augmentation profiles and a later unaugmented control on the same compact classifier with 49 training flights, ten validation flights, seed 0, batch size 64, AdamW at 0.001 and a 25-epoch budget. Each row uses the epoch with the lowest validation command loss. Worst turn is the lowest turn-direction agreement across clean, red, green, dim, blurred and red-plus-dim views.
 
 | Profile | Clean exact | Clean turn | Red-pole turn | Worst turn |
 |---|---:|---:|---:|---:|
