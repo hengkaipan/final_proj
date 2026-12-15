@@ -18,7 +18,7 @@ The `spatial` variant keeps a 4 × 8 grid. Two joint-training experiments give r
 
 `FlowPolicy` uses the same 96-value image embedding. In these recordings the varying command axes are forward and lateral velocity. During training, it scales each varying axis by its maximum absolute training command, draws Gaussian noise and a random time between zero and one, and interpolates between the noise and the pilot command. A two-hidden-layer network with 128 units per layer learns the velocity along that interpolation using mean squared error.
 
-At inference, 32 fixed Gaussian starting points each take eight Euler steps through the learned field. Each endpoint votes for nearby commands in the saved action table. The policy averages those votes and selects the highest-scoring command. The fixed starting points make replay deterministic. The trainer selects both discrete and flow checkpoints by validation command negative log likelihood. [Flow checkpoints](../checkpoints/README.md) · [Flow evaluation](../results/flow_appearance.json)
+At inference, 32 fixed Gaussian starting points each take eight Euler steps through the learned field. Each endpoint votes for nearby commands in the saved action table. The policy averages those votes and selects the highest-scoring command. The fixed starting points make replay deterministic. On a development split, the trainer selects both discrete and flow checkpoints by validation command negative log likelihood. Full-data fits save their final epoch. [Flow checkpoints](../checkpoints/README.md) · [Flow evaluation](../results/flow_appearance.json)
 
 ## Image augmentation
 
@@ -37,17 +37,20 @@ Pole recoloring uses an HSV and shape heuristic to find tall colored regions. Th
 
 ## ResNet-18 encoder
 
+Both [resnet18_imagenet](../checkpoints/combined74/resnet18_imagenet/best.pt) and [resnet18_all74](../checkpoints/combined74/resnet18_all74/final.pt) started from ImageNet-1K weights. The compact classifier and flow policies use the four-layer project encoder.
+
 Train with `--policy resnet18` to fine-tune the entire residual encoder from torchvision’s ImageNet-1K weights. The model uses the project’s 144 × 256 camera view and ImageNet RGB normalization. A 1 × 2 pooling grid preserves left and right image features for a linear command classifier. Saved checkpoints contain the full network and load offline through the usual replay and deployment commands. [Torchvision ResNet-18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 
 ## Augmentation results
 
-All three full-data checkpoints use `pole_camera`. We compared four augmentation profiles on the same compact classifier with 49 training flights, ten validation flights, seed 0, batch size 64, AdamW at 0.001 and a 25-epoch budget. Each row uses the epoch with the lowest validation command loss. Worst turn is the lowest turn-direction agreement across clean, red, green, dim, blurred and red-plus-dim views.
+All three full-data checkpoints use `pole_camera`. We compared four augmentation profiles and a later unaugmented control on the same compact classifier with 49 training flights, ten validation flights, seed 0, batch size 64, AdamW at 0.001 and a 25-epoch budget. Each row uses the epoch with the lowest validation command loss. Worst turn is the lowest turn-direction agreement across clean, red, green, dim, blurred and red-plus-dim views.
 
 | Profile | Clean exact | Clean turn | Red-pole turn | Worst turn |
 |---|---:|---:|---:|---:|
+| No augmentation | 66.7% | 38.2% | 36.6% | 16.0% |
 | Standard | 69.9% | 56.8% | 42.5% | 27.0% |
 | Wide hue | 70.0% | 43.8% | 42.2% | 40.2% |
 | Pole and camera | 69.5% | 48.0% | 45.9% | 42.5% |
 | Mixed poles and camera | 71.3% | 51.8% | 53.7% | 46.7% |
 
-Augmentation helped most under color changes. Standard augmentation had the highest clean turn score in this set. Mixed poles gave the highest worst-condition turn agreement. In a separate run using the pole-camera profile, the compact model selected epoch 22 and scored 73.3% clean exact and 56.2% worst turn. Run-to-run variation makes the size of the benefit uncertain. The synthetic conditions estimate color sensitivity. The original 25-epoch flow comparison favored standard augmentation on both clean exact agreement and worst-condition turns. [All conditions and sources](../results/combined74.json)
+Compared with the unaugmented control, the pole-and-camera profile raised clean agreement from 66.7% to 69.5% and worst-condition turn agreement from 16.0% to 42.5%. Standard augmentation had the highest clean turn score in this set. Mixed poles gave the highest worst-condition turn agreement. In a separate run using the pole-camera profile, the compact model selected epoch 22 and scored 73.3% clean exact and 56.2% worst turn. Run-to-run variation makes the size of the benefit uncertain. The synthetic conditions estimate color sensitivity. The original 25-epoch flow comparison favored standard augmentation on both clean exact agreement and worst-condition turns. [All conditions and sources](../results/combined74.json)

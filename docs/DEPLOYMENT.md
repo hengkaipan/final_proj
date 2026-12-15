@@ -13,6 +13,8 @@ shasum -a 256 -c checkpoints/SHA256SUMS
 python -m unittest discover -s tests -q
 ```
 
+With an existing project environment, activate it and run `python -m pip install -e .` from the checkout to register the commands. `python -m crazyflie_il.run_policy` also accepts the same arguments as `crazyflie-policy`.
+
 Allow Camera access for the terminal or IDE in macOS System Settings → Privacy & Security. The desktop collection console uses focused key events. The separate terminal keyboard recorder uses global keys and may need Input Monitoring and Accessibility. Restart the app after granting access.
 
 ## Replay before connecting

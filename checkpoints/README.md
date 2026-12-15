@@ -34,7 +34,8 @@ These models trained on 49 flights (14,393 frames). Validation used ten flights 
 | 8 | [flow_standard](combined74/flow_standard/best.pt) | 69.38% | 32.3% | 15.8% | [17 / 25](combined74/flow_standard/metrics.csv) |
 | 9 | [spatial_pole_camera_25](combined74/spatial_pole_camera_25/best.pt) | 69.08% | 36.2% | 25.4% | [5 / 25](combined74/spatial_pole_camera_25/metrics.csv) |
 | 10 | [spatial_pole_camera_50](combined74/spatial_pole_camera_50/best.pt) | 69.08% | 36.2% | 25.4% | [5 / 50](combined74/spatial_pole_camera_50/metrics.csv) |
-| 11 | [flow_pole_camera](combined74/flow_pole_camera/best.pt) | 66.15% | 17.3% | 13.2% | [8 / 25](combined74/flow_pole_camera/metrics.csv) |
+| 11 | [bc_no_aug](combined74/bc_no_aug/best.pt) | 66.66% | 38.2% | 16.0% | [4 / 25](combined74/bc_no_aug/metrics.csv) |
+| 12 | [flow_pole_camera](combined74/flow_pole_camera/best.pt) | 66.15% | 17.3% | 13.2% | [8 / 25](combined74/flow_pole_camera/metrics.csv) |
 
 Each row uses the checkpoint with the lowest validation loss for that budget. The 25- and 50-epoch spatial runs selected identical weights at epoch 5. For the compact classifier, an independent 50-epoch run selected epoch 22. Its 25-epoch snapshot chose the same weights. Flow improved from 65.6% at its 25-epoch snapshot to 71.7% at epoch 37. The snapshots share the same training trajectory within each pair.
 
@@ -42,7 +43,7 @@ The compact classifier, spatial variant and pretrained ResNet-18 scored 73.3%, 6
 
 ### Combined test flights
 
-The first eleven configurations established the selection before the test run. The compact classifier led both clean agreement and worst-condition turn agreement. The table shows the selected discrete and flow checkpoints on 15 reserved flights (4,889 frames). The three new test flights contribute 751 frames.
+The original eleven configurations determined the selection before the test run. The later `bc_no_aug` control appears in the validation table only. The compact classifier led both clean agreement and worst-condition turn agreement. The table shows the selected discrete and flow checkpoints on 15 reserved flights (4,889 frames). The three new test flights contribute 751 frames.
 
 | Model | Exact | Correct turn | False turns on straight frames | Exact on three new flights |
 |---|---:|---:|---:|---:|

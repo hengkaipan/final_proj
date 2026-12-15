@@ -34,6 +34,6 @@ crazyflie-policy --trial examples/replay
 | Evaluate a trained model against recorded pilots | [Offline evaluation](docs/TRAINING.md#evaluate-on-recorded-flights) |
 | Inspect the implementation or run the offline tests | [Python package](crazyflie_il/) · [Tests](tests/) |
 
-A clone includes all 31 checkpoints, their training recipes, and the replay example. To train, collect your own flights or restore the separately distributed team archive. Princeton course members can also download the 38 staff flights. [Dataset instructions](data/README.md)
+A clone includes all 32 checkpoints, their training recipes, and the replay example. To train, collect your own flights or restore the separately distributed team archive. Princeton course members can also download the 38 staff flights. [Dataset instructions](data/README.md)
 
 The course starter code is from Princeton Introduction to Robotics, Fall 2026, revision `285cee57535aa8cedfc8966e4f39ffcd5e5dd529`. The team’s additions cover recording controls, frame audits, the discrete and flow policies, training experiments and policy deployment. [Upstream repository](https://github.com/Princeton-Introduction-to-Robotics/F2026) · [License](LICENSE)

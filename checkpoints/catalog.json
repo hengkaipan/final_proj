@@ -3217,7 +3217,7 @@
     "sha256": "4c23787001cc199437cdca0f5365caf3939d86d642320c92347b4bed66004476",
     "parameters": 233330,
     "validation_loss": 1.013823636184842,
-    "validation_rank": 11,
+    "validation_rank": 12,
     "validation_exact": 0.661502189289323,
     "validation_turn": 0.17288801571709234,
     "worst_condition_turn": 0.13163064833005894
@@ -3710,5 +3710,144 @@
     "selection_parent": "combined74_resnet18_imagenet",
     "independent_validation": false,
     "fit_seconds": 24.46429921896197
+  },
+  "combined74_bc_no_aug": {
+    "path": "checkpoints/combined74/bc_no_aug/best.pt",
+    "family": "discrete",
+    "architecture": "classifier",
+    "origin": "runs/combined74_20261215/models/bc_no_aug/best.pt",
+    "purpose": "No-augmentation control added after model selection.",
+    "dataset": "combined74",
+    "training_trials": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      55,
+      57,
+      59,
+      60,
+      62,
+      64,
+      65,
+      66,
+      68,
+      69,
+      70,
+      72,
+      74
+    ],
+    "validation_trials": [
+      3,
+      8,
+      12,
+      17,
+      26,
+      31,
+      42,
+      54,
+      63,
+      71
+    ],
+    "epoch": 4,
+    "goal_distance_m": 2.9700525237237843,
+    "image_size": [
+      144,
+      256
+    ],
+    "crop_top": 110,
+    "action_set": [
+      [
+        0.0,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2,
+        0.0,
+        0.0
+      ]
+    ],
+    "training_recipe": {
+      "policy": "classifier",
+      "epochs": 25,
+      "batch_size": 64,
+      "lr": 0.001,
+      "seed": 0,
+      "workers": 8,
+      "no_augment": true,
+      "augmentation": "standard",
+      "balance_steering": false,
+      "source_balanced": false,
+      "imagenet": false
+    },
+    "quality_manifest": "manifests/combined74/quality.json",
+    "quality_manifest_sha256": "4af8c43fda7bf0579459eaaf6a14edd8a3427c07c90c5b0a8a51ddf795a76812",
+    "sha256": "9e002de89a320d69ca02ead2fae065e424c7de528fea1bc6e1620c43de045b41",
+    "parameters": 204086,
+    "validation_loss": 0.9195275807388706,
+    "validation_rank": 11,
+    "validation_exact": 0.6665543954193331,
+    "validation_turn": 0.38212180746561886,
+    "worst_condition_turn": 0.16011787819253437,
+    "post_selection_control": true
   }
 }
