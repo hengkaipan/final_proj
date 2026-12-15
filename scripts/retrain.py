@@ -25,16 +25,21 @@ def main():
     manifest = ROOT / model["quality_manifest"]
     if hashlib.sha256(manifest.read_bytes()).hexdigest() != model["quality_manifest_sha256"]:
         parser.error(f"Recorded frame audit differs from {manifest}")
-    joint = model["dataset"] == "joint"
-    data = ROOT / ("data/joint/data" if joint else "data/personal")
+    data = ROOT / "data" / model["dataset"]
+    if model["dataset"] == "joint":
+        data = data / "data"
     command = [
         sys.executable, "-m", "crazyflie_il.train_policy", "--data", str(data), "--out", str(args.out.resolve()),
         "--quality-manifest", str(manifest), "--policy", recipe["policy"], "--device", args.device,
         "--epochs", str(recipe["epochs"]), "--batch-size", str(recipe["batch_size"]),
         "--lr", str(recipe["lr"]), "--seed", str(recipe["seed"]),
         "--workers", str(recipe["workers"] if args.workers is None else args.workers),
-        "--train-trials", *map(str, model["training_trials"]), "--val-trials", *map(str, model["validation_trials"])
     ]
+    if model["validation_trials"]:
+        command.extend(["--train-trials", *map(str, model["training_trials"]),
+                        "--val-trials", *map(str, model["validation_trials"])])
+    else:
+        command.append("--all-trials")
     if recipe["no_augment"]:
         command.append("--no-augment")
     else:

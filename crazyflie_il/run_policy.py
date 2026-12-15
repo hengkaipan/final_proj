@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 import torch
 
+from crazyflie_il.audit_demos import camera_loss
 from crazyflie_il.dataloader import preprocess_frame
 from crazyflie_il.policy import load_policy
 from crazyflie_il.return_path import PoseStream, ReturnPath
@@ -18,6 +19,7 @@ from crazyflie_il.return_path import PoseStream, ReturnPath
 RATE_HZ = 20
 MAX_SAMPLE_AGE = 0.5
 GOAL_REACHED = "Reached the goal distance"
+DEFAULT_CHECKPOINT = Path(__file__).resolve().parents[1] / "checkpoints/combined74/bc_all74/final.pt"
 
 
 @torch.inference_mode()
@@ -61,34 +63,62 @@ class CameraPredictions:
         self.model = model
         self.stats = stats
         self.latest = None
+        self.previous_image = None
+        self.holding = False
         self.error = None
         self.ready = Event()
         self.stop = Event()
         self.worker = Thread(target=self._run, daemon=True)
 
+    def _observe(self, frame, started):
+        if frame is None or frame.shape != (480, 640, 3):
+            self.latest = None
+            return
+        image = frame[self.stats["crop_top"]:]
+        lost, _ = camera_loss(image)
+        if lost or np.array_equal(image, self.previous_image):
+            self.latest = None
+            return
+        self.previous_image = image.copy()
+        self.latest = (started, predict(self.model, self.stats, frame))
+        self.ready.set()
+
     def _run(self):
-        cap = cv2.VideoCapture(self.camera)
+        cap = None
         try:
+            cap = cv2.VideoCapture(self.camera)
+            if not cap.isOpened():
+                raise RuntimeError(f"Could not open camera {self.camera}")
             while not self.stop.is_set():
                 start = monotonic()
-                ok, frame = cap.read()
-                if not ok:
-                    raise RuntimeError(f"Camera {self.camera} gave no frame. Check the receiver and close its preview.")
-                self.latest = (start, predict(self.model, self.stats, frame))
-                self.ready.set()
+                try:
+                    ok, frame = cap.read()
+                except cv2.error:
+                    ok, frame = False, None
+                # Check the native size before accepting this device as a receiver.
+                if ok and frame is not None and not self.ready.is_set() and frame.shape != (480, 640, 3):
+                    raise RuntimeError("Select the 640x480 receiver camera in the collection console")
+                self._observe(frame if ok else None, start)
                 self.stop.wait(max(0, 1 / RATE_HZ - (monotonic() - start)))
         except Exception as exc:
             self.error = exc
         finally:
             self.ready.set()
-            cap.release()
+            if cap is not None:
+                cap.release()
 
-    def action(self):
+    def action(self, *, preflight=False):
         if self.error is not None:
             raise RuntimeError("Camera prediction failed") from self.error
         sample = self.latest
-        if sample is None or monotonic() - sample[0] > MAX_SAMPLE_AGE:
-            raise RuntimeError("No fresh camera prediction")
+        unavailable = sample is None or monotonic() - sample[0] >= MAX_SAMPLE_AGE
+        if unavailable and preflight:
+            raise RuntimeError("A fresh receiver picture is required before takeoff")
+        if unavailable != self.holding:
+            print("Video unavailable. Requesting hover." if unavailable else "Video restored. Resuming predictions.")
+            self.holding = unavailable
+        if unavailable:
+            return [0., 0., 0., 0.]
         return sample[1]
 
 
@@ -115,6 +145,12 @@ def fly(predictions, channel, goal, seconds, return_home=False):
     poses = PoseStream()
     route = ReturnPath() if return_home else None
 
+    def check_inputs():
+        # Raising here interrupts FlightMotionCommander's cancellable climb.
+        poses.read()
+        predictions.action()
+        return False
+
     def outbound_x():
         pose = poses.read()
         if route is not None:
@@ -133,13 +169,18 @@ def fly(predictions, channel, goal, seconds, return_home=False):
         try:
             input(f"Goal {goal:.2f} m, time limit {seconds:g} s. Enter to take off; Ctrl-C to cancel or land: ")
             poses.read()
-            predictions.action()
+            predictions.action(preflight=True)
             motion = FlightMotionCommander(scf)
-            scf.cf.platform.send_arming_request(True)
             try:
+                scf.cf.platform.send_arming_request(True)
                 sleep(1)
-                motion.take_off(TAKEOFF_HEIGHT, velocity=VELOCITY)
-                sleep(3)  # Match the stable hover at the start of each demonstration.
+                poses.read()
+                predictions.action(preflight=True)
+                motion.take_off(TAKEOFF_HEIGHT, velocity=VELOCITY, cancelled=check_inputs)
+                # Match the three-second hover while watching camera and telemetry.
+                for _ in range(3 * RATE_HZ):
+                    check_inputs()
+                    sleep(1 / RATE_HZ)
                 result = follow_course(motion, predictions, outbound_x, goal, seconds)
                 print(result)
                 if result == GOAL_REACHED and route is not None:
@@ -156,7 +197,8 @@ def fly(predictions, channel, goal, seconds, return_home=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", required=True, type=Path)
+    parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT,
+                        help="Policy weights, defaults to the compact classifier fitted on all 74 flights")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--trial", type=Path, help="Replay a saved trial without hardware")
     source.add_argument("--camera", type=int, help="Receiver index; defaults to prediction-only operation")
@@ -172,6 +214,9 @@ def main():
         parser.error("--fly requires --camera and a --group radio channel from 0 to 125")
     if not 0 < args.max_seconds < math.inf:
         parser.error("--max-seconds must be positive and finite")
+    if not args.checkpoint.is_file():
+        parser.error(f"Missing weights at {args.checkpoint}. Supply --checkpoint with a local .pt file.")
+    print(f"Using {args.checkpoint}")
     model, saved = load_policy(args.checkpoint)
     stats = saved["stats"]
     if args.trial is not None:
@@ -185,7 +230,7 @@ def main():
     try:
         if not predictions.ready.wait(10):
             raise RuntimeError("Timed out waiting for the first receiver frame")
-        predictions.action()
+        predictions.action(preflight=True)
         if args.fly:
             fly(predictions, args.group, goal, args.max_seconds, args.return_home)
         else:

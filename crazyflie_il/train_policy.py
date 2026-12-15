@@ -79,7 +79,7 @@ def main():
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--out", type=Path, default=Path("runs/baseline"), help="New output directory")
     parser.add_argument("--quality-manifest", type=Path, help="Frame exclusions from audit_demos.py")
-    parser.add_argument("--policy", choices=["classifier", "spatial", "flow"], default="classifier")
+    parser.add_argument("--policy", choices=["classifier", "spatial", "flow", "resnet18"], default="classifier")
     parser.add_argument("--balance-steering", action="store_true",
                         help="Weight left, straight and right training commands by inverse square-root frequency")
     parser.add_argument("--sampling-groups", type=Path, help="Joint split JSON for equal source and flight sampling")
@@ -91,6 +91,8 @@ def main():
     parser.add_argument("--val-fraction", type=float, default=0.2)
     parser.add_argument("--train-trials", nargs="+", type=int, help="Explicit training IDs for a group holdout")
     parser.add_argument("--val-trials", nargs="+", type=int, help="Checkpoint-selection IDs for a group holdout")
+    parser.add_argument("--all-trials", action="store_true",
+                        help="Fit every trial for a fixed epoch count and write final.pt")
     parser.add_argument("--workers", type=int, default=0)
     augmentation = parser.add_mutually_exclusive_group()
     augmentation.add_argument("--no-augment", action="store_true")
@@ -115,7 +117,11 @@ def main():
     split_seed = args.seed if args.split_seed is None else args.split_seed
     if (args.train_trials is None) != (args.val_trials is None):
         parser.error("Pass --train-trials and --val-trials together")
-    if args.train_trials is None:
+    if args.all_trials and args.train_trials is not None:
+        parser.error("--all-trials cannot be combined with explicit trial splits")
+    if args.all_trials:
+        train_ids, val_ids = None, None
+    elif args.train_trials is None:
         train_ids, val_ids = split_trials(args.data, args.val_fraction, split_seed)
     else:
         train_ids, val_ids = args.train_trials, args.val_trials
@@ -125,43 +131,59 @@ def main():
     train, val = create_dataloaders(args.data, train_ids, val_ids, batch_size=args.batch_size,
                                     num_workers=args.workers, augment_train=not args.no_augment,
                                     quality_manifest=args.quality_manifest, augmentation_profile=args.augmentation,
-                                    sampling_groups=groups)
+                                    sampling_groups=groups, all_trials=args.all_trials)
     train_ids = [trial["trial_number"] for trial in train.dataset.trials]
-    val_ids = [trial["trial_number"] for trial in val.dataset.trials]
+    val_ids = [] if val is None else [trial["trial_number"] for trial in val.dataset.trials]
     stats = train.dataset.get_stats()
     goal_distance = mean_forward_distance(args.data, train_ids)
-    model = make_policy(args.policy, stats["action_set"]).to(device)
+    model = make_policy(args.policy, stats["action_set"], imagenet=(args.policy == "resnet18")).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     class_weights = (steering_weights(train.dataset, getattr(train.sampler, "weights", None)).to(device)
                      if args.balance_steering else None)
     manifest_hash = hashlib.sha256(args.quality_manifest.read_bytes()).hexdigest() if args.quality_manifest else None
-    print(f"Training on {device}, {len(train.dataset)} train frames, {len(val.dataset)} validation frames")
+    validation_size = 0 if val is None else len(val.dataset)
+    print(f"Training on {device}, {len(train.dataset)} train frames, {validation_size} validation frames")
     args.out.mkdir(parents=True)
+    config = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
+    config["imagenet"] = args.policy == "resnet18"
+    target = args.out / ("final.pt" if val is None else "best.pt")
     best = math.inf
     with (args.out / "metrics.csv").open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["epoch", "train_loss", "train_accuracy", "val_loss", "val_accuracy", "val_macro_recall"])
+        header = ["epoch", "train_loss", "train_accuracy"]
+        if val is not None:
+            header.extend(["val_loss", "val_accuracy", "val_macro_recall"])
+        writer.writerow(header)
         for epoch in range(1, args.epochs + 1):
             train_loss, train_acc, _, _ = run_epoch(model, train, device, optimizer, class_weights)
-            val_loss, val_acc, macro, confusion = run_epoch(model, val, device)
-            writer.writerow([epoch, train_loss, train_acc, val_loss, val_acc, macro])
+            row = [epoch, train_loss, train_acc]
+            message = f"{epoch:3d}  train loss {train_loss:.4f}"
+            validation = {}
+            save = epoch == args.epochs
+            if val is not None:
+                val_loss, val_acc, macro, confusion = run_epoch(model, val, device)
+                row.extend([val_loss, val_acc, macro])
+                message += f"  val loss {val_loss:.4f}  val accuracy {val_acc:.1%}  macro recall {macro:.1%}"
+                save = val_loss < best
+                best = min(best, val_loss)
+                validation = {"val_confusion": confusion, "val_loss": val_loss}
+            writer.writerow(row)
             f.flush()
-            print(f"{epoch:3d}  train loss {train_loss:.4f}  val loss {val_loss:.4f}  "
-                  f"val accuracy {val_acc:.1%}  macro recall {macro:.1%}", flush=True)
-            if val_loss < best:
-                best = val_loss
+            print(message, flush=True)
+            if save:
                 checkpoint = {
                     "model": model.state_dict(), "stats": stats, "epoch": epoch, "policy_type": args.policy,
                     "train_trials": train_ids, "val_trials": val_ids, "goal_distance_m": goal_distance,
-                    "val_confusion": confusion, "val_loss": val_loss,
-                    "quality_manifest_sha256": manifest_hash,
+                    "quality_manifest_sha256": manifest_hash, "independent_validation": val is not None,
                     "class_weights": class_weights.cpu() if class_weights is not None else None,
-                    "config": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
+                    "config": config, **validation,
                 }
-                tmp = args.out / "best.pt.tmp"
-                torch.save(checkpoint, tmp)
-                tmp.replace(args.out / "best.pt")
-    print(f"Lowest validation loss {best:.4f}. Checkpoint: {args.out / 'best.pt'}")
+                temp = target.with_suffix(".pt.tmp")
+                torch.save(checkpoint, temp)
+                temp.replace(target)
+    if val is not None:
+        print(f"Lowest validation loss {best:.4f}")
+    print(f"Checkpoint: {target}")
 
 
 if __name__ == "__main__":

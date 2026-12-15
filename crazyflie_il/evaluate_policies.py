@@ -132,6 +132,8 @@ def evaluate(checkpoints, data, manifest, split, device, batch_size, suite=False
         raise ValueError('Validation always scores the saved validation split')
     if split == 'validation':
         trial_numbers = first['val_trials']
+        if not trial_numbers:
+            raise ValueError('Full-data checkpoints require new flights and --split external')
     ds = CrazyflieILDataset(data_dir=data, trial_numbers=trial_numbers,
                             stats=stats, image_size=tuple(stats['image_size']), quality_manifest=audit,
                             allow_unseen_actions=True)

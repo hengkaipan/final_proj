@@ -88,7 +88,18 @@ class FlowPolicy(nn.Module):
         return self.command_scores(self.encoder(image))
 
 
-def make_policy(kind, actions):
+def make_policy(kind, actions, *, imagenet=False):
+    if imagenet and kind != "resnet18":
+        raise ValueError("ImageNet initialization is available for ResNet-18.")
+    if kind == "resnet18":
+        from torchvision.models import ResNet18_Weights, resnet18
+
+        weights = ResNet18_Weights.IMAGENET1K_V1 if imagenet else None
+        model = resnet18(weights=weights)
+        # Keep left and right features separate for steering decisions.
+        model.avgpool = CameraGridPool((1, 2))
+        model.fc = nn.Linear(model.fc.in_features * 2, len(actions))
+        return model
     if kind == "classifier":
         return CameraPolicy(len(actions))
     if kind == "spatial":

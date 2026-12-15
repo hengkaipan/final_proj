@@ -34,3 +34,20 @@ The training loader samples transforms online. With augmentation enabled, it hor
 | `--augmentation pole_mixed` | Uses the pole-and-camera recipe. On half of recoloring attempts it assigns separate hues to horizontally separated groups of pole pixels. |
 
 Pole recoloring uses an HSV and shape heuristic to find tall colored regions. The normal validation and deployment transforms are deterministic. The optional appearance evaluation compares each held-out image with fixed red-pole, green-pole, dim, blurred, and red-plus-dim versions of that same image. This tests sensitivity to a controlled image change. Actual clearance and course completion require a supervised flight. [Augmentation implementation](../crazyflie_il/camera_augmentation.py) · [Evaluation commands](TRAINING.md#evaluate-on-recorded-flights)
+
+## ResNet-18 encoder
+
+Train with `--policy resnet18` to fine-tune the entire residual encoder from torchvision’s ImageNet-1K weights. The model uses the project’s 144 × 256 camera view and ImageNet RGB normalization. A 1 × 2 pooling grid preserves left and right image features for a linear command classifier. Saved checkpoints contain the full network and load offline through the usual replay and deployment commands. [Torchvision ResNet-18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
+
+## Augmentation results
+
+All three full-data checkpoints use `pole_camera`. We compared four augmentation profiles on the same compact classifier with 49 training flights, ten validation flights, seed 0, batch size 64, AdamW at 0.001 and a 25-epoch budget. Each row uses the epoch with the lowest validation command loss. Worst turn is the lowest turn-direction agreement across clean, red, green, dim, blurred and red-plus-dim views.
+
+| Profile | Clean exact | Clean turn | Red-pole turn | Worst turn |
+|---|---:|---:|---:|---:|
+| Standard | 69.9% | 56.8% | 42.5% | 27.0% |
+| Wide hue | 70.0% | 43.8% | 42.2% | 40.2% |
+| Pole and camera | 69.5% | 48.0% | 45.9% | 42.5% |
+| Mixed poles and camera | 71.3% | 51.8% | 53.7% | 46.7% |
+
+Augmentation helped most under color changes. Standard augmentation had the highest clean turn score in this set. Mixed poles gave the highest worst-condition turn agreement. In a separate run using the pole-camera profile, the compact model selected epoch 22 and scored 73.3% clean exact and 56.2% worst turn. Run-to-run variation makes the size of the benefit uncertain. The synthetic conditions estimate color sensitivity. The original 25-epoch flow comparison favored standard augmentation on both clean exact agreement and worst-condition turns. [All conditions and sources](../results/combined74.json)

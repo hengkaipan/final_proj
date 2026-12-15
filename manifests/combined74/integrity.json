@@ -1,0 +1,19 @@
+{
+  "trials": 74,
+  "unique_log_hashes": 74,
+  "raw": 24122,
+  "kept": 22251,
+  "frames": {
+    "train_staff": 7766,
+    "val_staff": 1999,
+    "test_staff": 3011,
+    "train_personal": 4237,
+    "val_personal": 489,
+    "test_personal": 1127,
+    "train_new": 2390,
+    "test_new": 751,
+    "val_new": 481
+  },
+  "retained_frame_sha256": "63b9f849ddb784b696b9471d2f83cd022ac31ef03166cd087a4c1efcafe559ad",
+  "cross_partition_duplicate_image_hashes": 0
+}

@@ -4,9 +4,9 @@ A camera-only policy for the Princeton MAE 345 indoor obstacle course. The Mac r
 
 ## Checkpoint validation rankings
 
-On four personal validation flights (1,127 frames), **wide_hue** ranked first for exact pilot-command agreement at **78.79%**. **flow_pole_camera** led the two flow models at **74.80%**. On the eight-flight joint validation split, **source_balanced** led the shipped checkpoints at **73.51%**.
+The default policy is [bc_all74](checkpoints/combined74/bc_all74/final.pt). It uses all 74 demonstrations (22,251 retained frames). The [flow](checkpoints/combined74/flow_all74/final.pt) and [ImageNet-pretrained ResNet-18](checkpoints/combined74/resnet18_all74/final.pt) refits use the same data. Each needs new flights for an independent score.
 
-The original experiments also scored steering under changes in pole color, lighting and blur. **pole_camera** won the original four-profile personal classifier comparison with **70.9%** correct turn direction in its lowest-scoring condition. **spatial_mirror** won the joint robustness comparison with **70.3%** on its source-balanced steering metric. These scores measure recorded pilot agreement. Closed-loop course completion is unmeasured. [All 17 checkpoints ranked by validation split](checkpoints/README.md#validation-rankings) · [Model selection metrics](checkpoints/README.md#robustness-across-camera-conditions)
+On the ten-flight combined validation split, the compact classifier ranked first with **73.3%** exact command agreement and **58.8%** correct turn direction. The best flow run scored **71.7%** and **40.6%**, respectively. These scores belong to the development models trained on 49 flights. [Rankings by split and held-out results](checkpoints/README.md#validation-rankings) · [Augmentation results](docs/POLICIES.md#augmentation-results)
 
 ## First replay
 
@@ -18,7 +18,7 @@ cd final_proj
 conda create -y -n crazyflie-il -c conda-forge python=3.11 pip tk libusb
 conda activate crazyflie-il
 python -m pip install -c constraints-macos.txt -e .
-crazyflie-policy --checkpoint checkpoints/discrete/pole_camera/best.pt --trial examples/replay
+crazyflie-policy --trial examples/replay
 ```
 
 ## Where to go
@@ -34,6 +34,6 @@ crazyflie-policy --checkpoint checkpoints/discrete/pole_camera/best.pt --trial e
 | Evaluate a trained model against recorded pilots | [Offline evaluation](docs/TRAINING.md#evaluate-on-recorded-flights) |
 | Inspect the implementation or run the offline tests | [Python package](crazyflie_il/) · [Tests](tests/) |
 
-A clone includes all 17 checkpoints, their training recipes, and the replay example. To train, collect your own flights or restore the separately distributed team archive. Princeton course members can also download the 38 staff flights. [Dataset instructions](data/README.md)
+A clone includes all 31 checkpoints, their training recipes, and the replay example. To train, collect your own flights or restore the separately distributed team archive. Princeton course members can also download the 38 staff flights. [Dataset instructions](data/README.md)
 
 The course starter code is from Princeton Introduction to Robotics, Fall 2026, revision `285cee57535aa8cedfc8966e4f39ffcd5e5dd529`. The team’s additions cover recording controls, frame audits, the discrete and flow policies, training experiments and policy deployment. [Upstream repository](https://github.com/Princeton-Introduction-to-Robotics/F2026) · [License](LICENSE)

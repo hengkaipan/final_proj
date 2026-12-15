@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
 
 import cv2
 import numpy as np
@@ -11,7 +12,7 @@ import torch
 
 from crazyflie_il.audit_demos import audit_trial, camera_loss
 from crazyflie_il.dataloader import create_dataloaders
-from crazyflie_il.policy import CameraPolicy, FlowPolicy, load_policy
+from crazyflie_il.policy import CameraPolicy, FlowPolicy, load_policy, make_policy
 
 
 class TrainingTests(unittest.TestCase):
@@ -79,6 +80,19 @@ class TrainingTests(unittest.TestCase):
             torch.testing.assert_close(model(x).exp().sum(1), torch.ones(3))
             self.assertTrue(torch.equal(model(x),model(x)))
 
+    def test_resnet_checkpoint_replays_without_network_or_original_weights(self):
+        actions = [[.2, 0., 0., 0.], [.2, .2, 0., 0.]]
+        model = make_policy("resnet18", actions).eval()
+        image = torch.randn(1, 3, 144, 256)
+        with TemporaryDirectory() as directory, torch.inference_mode():
+            path = Path(directory) / "resnet.pt"
+            torch.save({"policy_type": "resnet18", "model": model.state_dict(),
+                        "stats": {"action_set": actions}, "config": {"imagenet": True}}, path)
+            with patch("torch.hub.download_url_to_file", side_effect=AssertionError("Network access")):
+                restored, _ = load_policy(path)
+                self.assertEqual(restored(image).shape, (1, len(actions)))
+                torch.testing.assert_close(restored(image), model(image))
+
     def test_heldout_only_action_is_scored_outside_training_vocabulary(self):
         scene = np.zeros((370,640,3), np.uint8)
         scene[:, :320] = (160,80,40)
@@ -103,6 +117,13 @@ class TrainingTests(unittest.TestCase):
             self.assertEqual(len(train.dataset.action_set), 1)
             self.assertEqual(val.dataset[0]['action_class'].item(), 1)
             self.assertEqual(train.dataset.action_set, val.dataset.action_set)
+            full, validation = create_dataloaders(root, all_trials=True, quality_manifest=manifest, num_workers=0)
+            self.assertIsNone(validation)
+            self.assertEqual(len(full.dataset), 2)
+            self.assertEqual(len(full.dataset.action_set), 2)
+            with self.assertRaisesRegex(ValueError, "all_trials"):
+                create_dataloaders(root, [1], [2], all_trials=True)
+
 
 
 if __name__ == '__main__':

@@ -4,7 +4,53 @@
 
 Rank is by **clean exact-command agreement** within each flight split. A frame counts as correct when all four predicted command components match the pilot’s command on the original image. The denominator is the number of audited validation frames. Each trained run contributes its saved minimum-validation-loss epoch. The mirrored export inherits its member’s epoch.
 
-Each checkpoint name links to its weights. Each score links to the training metrics or, for the mirrored export, the validation report used to compute it.
+Each checkpoint name links to its weights. Epoch and score links point to the training history or export report.
+
+### All 74 flights
+
+The default is **bc_all74**, the compact discrete classifier. These three policies each trained on all 22,251 audited frames from 38 staff, 21 earlier team and 15 new team flights. The recipe and epoch count come from the linked development run. All 74 flights contributed to the final weights, so independent scores for these files require fresh flights.
+
+| Model | Development run | Epochs | Parameters | Training time |
+|---|---|---:|---:|---:|
+| [bc_all74](combined74/bc_all74/final.pt) | [bc_pole_camera_50](combined74/bc_pole_camera_50/best.pt) | [22](combined74/bc_all74/metrics.csv) | 204,280 | 8m 47s |
+| [flow_all74](combined74/flow_all74/final.pt) | [flow_pole_camera_50](combined74/flow_pole_camera_50/best.pt) | [37](combined74/flow_all74/metrics.csv) | 233,330 | 14m 43s |
+| [resnet18_all74](combined74/resnet18_all74/final.pt) | [resnet18_imagenet](combined74/resnet18_imagenet/best.pt) | [1](combined74/resnet18_all74/metrics.csv) | 11,184,712 | 0m 24s |
+
+The action table has eight commands. Nine retained examples added a backward-right command. Horizontal mirroring added its backward-left counterpart. All commands have zero vertical velocity and zero yaw rate. The two horizontal components each have magnitude at most 0.20 m/s.
+
+### Combined development split
+
+These models trained on 49 flights (14,393 frames). Validation used ten flights (2,969 frames). Exact command agreement is pooled over all frames. Correct turn measures lateral direction on frames where the pilot turned. Worst turn is the lowest turn agreement across original, red poles, green poles, dim light, blur, and red poles in dim light. Ties use worst turn, then filename. Always moving forward scores 64.8% exact agreement and 0% correct turns.
+
+| Rank | Checkpoint | Exact | Correct turn | Worst turn | Epoch / budget |
+|---:|---|---:|---:|---:|---:|
+| 1 | [bc_pole_camera_50](combined74/bc_pole_camera_50/best.pt) | 73.29% | 58.8% | 56.2% | [22 / 50](combined74/bc_pole_camera_50/metrics.csv) |
+| 2 | [flow_pole_camera_50](combined74/flow_pole_camera_50/best.pt) | 71.71% | 40.6% | 35.7% | [37 / 50](combined74/flow_pole_camera_50/metrics.csv) |
+| 3 | [bc_pole_mixed](combined74/bc_pole_mixed/best.pt) | 71.34% | 51.8% | 46.7% | [14 / 25](combined74/bc_pole_mixed/metrics.csv) |
+| 4 | [resnet18_imagenet](combined74/resnet18_imagenet/best.pt) | 70.70% | 48.3% | 45.6% | [1 / 25](combined74/resnet18_imagenet/metrics.csv) |
+| 5 | [bc_wide_hue](combined74/bc_wide_hue/best.pt) | 69.99% | 43.8% | 40.2% | [14 / 25](combined74/bc_wide_hue/metrics.csv) |
+| 6 | [bc_standard](combined74/bc_standard/best.pt) | 69.86% | 56.8% | 27.0% | [13 / 25](combined74/bc_standard/metrics.csv) |
+| 7 | [bc_pole_camera](combined74/bc_pole_camera/best.pt) | 69.45% | 48.0% | 42.5% | [11 / 25](combined74/bc_pole_camera/metrics.csv) |
+| 8 | [flow_standard](combined74/flow_standard/best.pt) | 69.38% | 32.3% | 15.8% | [17 / 25](combined74/flow_standard/metrics.csv) |
+| 9 | [spatial_pole_camera_25](combined74/spatial_pole_camera_25/best.pt) | 69.08% | 36.2% | 25.4% | [5 / 25](combined74/spatial_pole_camera_25/metrics.csv) |
+| 10 | [spatial_pole_camera_50](combined74/spatial_pole_camera_50/best.pt) | 69.08% | 36.2% | 25.4% | [5 / 50](combined74/spatial_pole_camera_50/metrics.csv) |
+| 11 | [flow_pole_camera](combined74/flow_pole_camera/best.pt) | 66.15% | 17.3% | 13.2% | [8 / 25](combined74/flow_pole_camera/metrics.csv) |
+
+Each row uses the checkpoint with the lowest validation loss for that budget. The 25- and 50-epoch spatial runs selected identical weights at epoch 5. For the compact classifier, an independent 50-epoch run selected epoch 22. Its 25-epoch snapshot chose the same weights. Flow improved from 65.6% at its 25-epoch snapshot to 71.7% at epoch 37. The snapshots share the same training trajectory within each pair.
+
+The compact classifier, spatial variant and pretrained ResNet-18 scored 73.3%, 69.1% and 70.7% on the matched pole-camera comparison. ResNet-18 used a smaller learning rate and reached minimum validation loss at epoch 1. With ten validation flights and a single seed, these results describe this split. The comparison includes uncertainty intervals from resampling whole flights. [Performance by source, condition, model and budget](../results/combined74.json)
+
+### Combined test flights
+
+The first eleven configurations established the selection before the test run. The compact classifier led both clean agreement and worst-condition turn agreement. The table shows the selected discrete and flow checkpoints on 15 reserved flights (4,889 frames). The three new test flights contribute 751 frames.
+
+| Model | Exact | Correct turn | False turns on straight frames | Exact on three new flights |
+|---|---:|---:|---:|---:|
+| bc_pole_camera_50 | 69.2% | 45.8% | 10.6% | 76.6% |
+| flow_pole_camera_50 | 69.5% | 32.9% | 4.6% | 78.4% |
+| always_forward | 62.1% | 0.0% | 0.0% | 71.4% |
+
+Course completion and obstacle clearance require supervised flight evaluation. [Deployment and controls](../docs/DEPLOYMENT.md) · [Combined dataset](../data/README.md#combined-74-flight-dataset) · [Augmentation comparison](../docs/POLICIES.md#augmentation-results)
 
 ### Personal flights
 

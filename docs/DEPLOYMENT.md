@@ -18,11 +18,12 @@ Allow Camera access for the terminal or IDE in macOS System Settings → Privacy
 ## Replay before connecting
 
 ```sh
-crazyflie-policy --checkpoint checkpoints/discrete/pole_camera/best.pt --trial examples/replay
-crazyflie-policy --checkpoint checkpoints/flow/flow_standard/best.pt --trial examples/replay
+crazyflie-policy --trial examples/replay
+crazyflie-policy --checkpoint checkpoints/combined74/flow_all74/final.pt --trial examples/replay
+crazyflie-policy --checkpoint checkpoints/combined74/resnet18_all74/final.pt --trial examples/replay
 ```
 
-Both commands print a command-agreement count and runtime. The example is a consecutive 24-frame excerpt for installation checks. For full-flight replay, replace `examples/replay` with a restored trial such as `data/personal/trial_11`. The pole_camera classifier and both flow models emit commands from the recorded vocabulary, in the order forward, left, up (m/s), and yaw rate (deg/s).
+The first command uses the default compact classifier, `checkpoints/combined74/bc_all74/final.pt`. Every command prints a command-agreement count and runtime. The example is a consecutive 24-frame excerpt for installation checks. For full-flight replay, replace `examples/replay` with a restored trial such as `data/personal/trial_11`. The three all-flight models emit commands from the recorded vocabulary, in the order forward, left, up (m/s), and yaw rate (deg/s).
 
 ## Connect and identify the receiver
 
@@ -38,11 +39,11 @@ Replace `CAMERA_INDEX` with the identified integer. Example commands below use t
 
 ```sh
 CAMERA_INDEX=0  # replace with the verified receiver index
-CHECKPOINT=checkpoints/discrete/pole_camera/best.pt
+CHECKPOINT=checkpoints/combined74/bc_all74/final.pt
 crazyflie-policy --checkpoint "$CHECKPOINT" --camera "$CAMERA_INDEX" --max-seconds 30
 ```
 
-The preview prints predictions with the radio closed. The input is a raw 640 × 480 BGR receiver frame. The checkpoint supplies the top crop (110 rows for pole_camera), the resize (144 × 256), and the command table. For these weights the pilot used horizontal velocities up to 0.20 m/s per axis. A fresh frame of analog static can still pass a timestamp check. Inspect the picture before takeoff.
+The preview prints predictions with the radio closed. The input is a raw 640 × 480 BGR receiver frame. The checkpoint supplies the top crop (110 rows for the all-flight weights), the resize (144 × 256), and the command table. For these weights the pilot used horizontal velocities up to 0.20 m/s per axis. All three full-data policies can also command backward diagonals. Check the live picture and verify the receiver responds to movement before takeoff. The image-loss heuristic can miss analog interference or flag an unusually dark scene.
 
 ## Supervised flight and landing
 
@@ -57,8 +58,16 @@ crazyflie-policy --checkpoint "$CHECKPOINT" --camera "$CAMERA_INDEX" \
   --group "$RADIO_CHANNEL" --goal-distance "$GOAL_METRES" --max-seconds 30 --fly
 ```
 
-The runner displays the goal before arming and waits for **Enter**. It climbs to 0.5 m, settles for three seconds, then sends policy commands. It uses estimated forward displacement to determine arrival. Without an override the pole_camera checkpoint stores 2.71 m. The four underlying joint-training weights store 2.96 m. Confirm the distance for the actual course.
+The runner displays the goal before arming and waits for **Enter**. It climbs to 0.5 m, settles for three seconds, then sends policy commands. It uses estimated forward displacement to determine arrival. The all-flight checkpoints store the training-set mean of 2.97 m. Supply the measured length for the current course. Estimator drift can affect both the goal and return position. [Bitcraze MotionCommander](https://www.bitcraze.io/documentation/repository/crazyflie-lib-python/master/api/cflib/positioning/motion_commander/)
 
-**Press Ctrl-C in the flight terminal to request landing.** Reaching the goal, hitting the time limit, or receiving an error from camera or pose updates during policy control also leads to a landing attempt. Landing needs a working radio link. For a practice round trip, append `--return-home` to the flight command. After goal arrival it retraces recorded estimator waypoints before landing. Drift affects the return position and the route must stay clear.
+**Press Ctrl-C in the flight terminal to request landing.** Keep the terminal focused. Landing requires a working radio link. The runner also requests landing at the flight time limit, when pose estimates go stale or become nonfinite, or if model inference fails. At the goal it lands by default.
+
+**When video drops out during policy control**, the runner commands zero velocity and keeps reading from the receiver. Failed reads, lost-picture detections, repeated cropped images and predictions at least 0.5 seconds old trigger this hover request. The next usable image resumes policy control automatically. The original flight timer keeps running. Before takeoff the runner requires a usable frame. Hover can drift and a physical disconnect may require restarting the receiver after landing.
+
+**Optional return.** For a practice round trip, append `--return-home` to the flight command. After goal arrival it retraces recorded estimator waypoints before landing. Drift affects the return position and the route must stay clear.
 
 The desktop console is for manual demonstrations. Its **Land / L** button initiates descent. **Return to start + land / R** retraces the manual outbound path. **Cut motors / Esc** immediately stops the motors and can drop the drone. The autonomous policy runner uses the terminal controls above. [Collection and training](TRAINING.md)
+
+## Evaluation record
+
+The course describes two nominal flights, one lighting change and one obstacle-color change. Record the checkpoint filename, actual course length, condition, goal arrival, contacts, manual intervention and video interruptions for each flight. The runner ends the outbound leg using estimated forward displacement. Verify that the drone reached the end box visually. [Course instructions](https://github.com/Princeton-Introduction-to-Robotics/F2026/tree/main/FinalProject)

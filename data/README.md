@@ -70,3 +70,17 @@ cmp data/joint/split.json manifests/joint/split.json
 ```
 
 Staff flight IDs are 1–38 and personal IDs are offset by 38. There are 39 training, eight validation and 12 comparison flights. The retained images had zero exact duplicates across partitions. [Split and pilot IDs](../manifests/joint/split.json) · [Dataset integrity](../manifests/joint/integrity.json)
+
+## Combined 74-flight dataset
+
+The full fits use 38 staff flights, 21 earlier team flights and 15 additional team flights. The combined audit retains 22,251 of 24,122 rows. It excludes 1,598 endpoint hovers, 60 stationary pauses, 56 lost pictures, 150 repeated frames and seven severely torn images. No exact retained JPEG occurs in multiple development partitions. [Frame exclusions](../manifests/combined74/quality.json) · [Image integrity](../manifests/combined74/integrity.json)
+
+For the 15 newer flights, the audit retained 3,622 of 3,864 frames after removing 175 endpoint hovers, 12 lost pictures and 55 duplicates. The median frame interval is about 62 ms. No interval exceeded 73 ms. The dataset has one image path per commanded action. The timestamps cannot measure physical sensor-to-command delay. [New batch timing checks](../manifests/combined74/new_data_checks.json)
+
+Restore the staff and personal directories as above. Extract the additional team archive separately and pass the folder containing its 15 `trial_XX` directories. From the project root, for example, run the following with the new batch in `data/new`.
+
+```sh
+python scripts/prepare_combined74.py --staff data/staff --personal data/personal --new data/new
+```
+
+The preparation script verifies the logged data, metadata and retained image hashes, then builds `data/combined74` with relative symbolic links. Keep the original folders available. Staff trials keep IDs 1–38, the earlier team trials use 39–59 and the newer ones use 60–74. The development comparison uses 49 training flights, ten validation flights and 15 reserved test flights. The three final fits use all of them. [Source mapping](../manifests/combined74/split.json) · [Training commands](../docs/TRAINING.md#combined-training)

@@ -406,15 +406,22 @@ def create_dataloaders(
     quality_manifest: Optional[Path] = None,
     augmentation_profile: str = "standard",
     sampling_groups: Optional[Dict[int, str]] = None,
-) -> Tuple[DataLoader, DataLoader]:
+    all_trials: bool = False,
+) -> Tuple[DataLoader, Optional[DataLoader]]:
     """
-    Train (augmented) and validation dataloaders. With no trial lists given,
+    With all_trials=True, return a full training loader and None for validation.
+    Otherwise, with no trial lists given,
     trials are split at random (seeded) with `val_fraction` held out.
     crop_top=None uses the largest crop any trial (train or val) was recorded
     with, so both splits see the same rows. Validation uses the training set's
     crop, normalization stats and action set.
     """
-    if train_trials is not None or val_trials is not None:
+    if all_trials:
+        if train_trials is not None or val_trials is not None:
+            raise ValueError("Use all_trials without a separate train or validation split")
+        train_trials = sorted(int(d.name.split('_')[1]) for d in Path(data_dir).glob('trial_*') if d.is_dir())
+        val_trials = []
+    elif train_trials is not None or val_trials is not None:
         available = {int(d.name.split('_')[1]) for d in Path(data_dir).glob('trial_*') if d.is_dir()}
         train_trials = sorted(available - set(val_trials)) if train_trials is None else list(train_trials)
         val_trials = sorted(available - set(train_trials)) if val_trials is None else list(val_trials)
@@ -444,21 +451,26 @@ def create_dataloaders(
     # an action the classifier has no output for.
     # For audited experiments determine the vocabulary from retained training commands only.
     action_set = None
-    if audit is None:
+    if audit is None and not all_trials:
         all_actions = [CrazyflieILDataset(trial_numbers=trials, verbose=False, **common).all_actions()
                        for trials in (train_trials, val_trials)]
         action_set = build_action_set(np.concatenate(all_actions))
     train_dataset = CrazyflieILDataset(trial_numbers=train_trials, augment=augment_train,
                                        action_set=action_set, augmentation_profile=augmentation_profile, **common)
-    val_dataset = CrazyflieILDataset(trial_numbers=val_trials, augment=False,
-                                     stats=train_dataset.get_stats(), allow_unseen_actions=audit is not None, **common)
-
     loader_kw = dict(batch_size=batch_size, num_workers=num_workers,
                      worker_init_fn=_init_image_worker,
                      pin_memory=torch.cuda.is_available(),  # only useful (and warning-free) on CUDA
                      persistent_workers=num_workers > 0)
     sampler = group_sampler(train_dataset, sampling_groups) if sampling_groups is not None else None
     train_loader = DataLoader(train_dataset, shuffle=shuffle_train and sampler is None, sampler=sampler, **loader_kw)
+    if all_trials:
+        actual_ids = [trial["trial_number"] for trial in train_dataset.trials]
+        if sorted(actual_ids) != train_trials or (audit and "kept" in audit and len(train_dataset) != audit["kept"]):
+            raise ValueError("Full-data fit requires every requested trial and audited sample")
+        return train_loader, None
+    val_dataset = CrazyflieILDataset(trial_numbers=val_trials, augment=False,
+                                     stats=train_dataset.get_stats(), allow_unseen_actions=audit is not None, **common)
+
     val_loader = DataLoader(val_dataset, shuffle=False, **loader_kw)
     return train_loader, val_loader
 

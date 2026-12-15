@@ -1,0 +1,177 @@
+{
+  "checks": {
+    "identical_training_live_tensors": 212,
+    "consecutive_duplicate_decodes": 56,
+    "jpeg_bytes_verified_and_decoded": 3864,
+    "metadata_and_log_files_verified": 30
+  },
+  "trials": {
+    "trial_01": {
+      "retained_hover_rows": 1,
+      "slow_while_commanding_horizontal_motion": 3,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 243,
+      "kept": 224,
+      "median_interval_ms": 62.32750415802002,
+      "max_gap_ms": 67.46459007263184,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_02": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 3,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 277,
+      "kept": 256,
+      "median_interval_ms": 62.27993965148926,
+      "max_gap_ms": 66.99466705322266,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_03": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 4,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 277,
+      "kept": 273,
+      "median_interval_ms": 62.181830406188965,
+      "max_gap_ms": 64.43452835083008,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_04": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 2,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 255,
+      "kept": 242,
+      "median_interval_ms": 62.340378761291504,
+      "max_gap_ms": 64.74900245666504,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_05": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 4,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 242,
+      "kept": 241,
+      "median_interval_ms": 62.33501434326172,
+      "max_gap_ms": 64.70155715942383,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_06": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 2,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 264,
+      "kept": 239,
+      "median_interval_ms": 62.32142448425293,
+      "max_gap_ms": 72.2343921661377,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_07": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 4,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 246,
+      "kept": 235,
+      "median_interval_ms": 62.30306625366211,
+      "max_gap_ms": 64.37468528747559,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_08": {
+      "retained_hover_rows": 8,
+      "slow_while_commanding_horizontal_motion": 3,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 291,
+      "kept": 274,
+      "median_interval_ms": 62.28959560394287,
+      "max_gap_ms": 67.02232360839844,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_09": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 2,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 271,
+      "kept": 258,
+      "median_interval_ms": 62.43467330932617,
+      "max_gap_ms": 65.77110290527344,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_10": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 2,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 250,
+      "kept": 233,
+      "median_interval_ms": 62.3326301574707,
+      "max_gap_ms": 64.36681747436523,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_11": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 3,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 227,
+      "kept": 211,
+      "median_interval_ms": 62.29102611541748,
+      "max_gap_ms": 64.26358222961426,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_12": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 2,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 264,
+      "kept": 239,
+      "median_interval_ms": 62.24346160888672,
+      "max_gap_ms": 65.13547897338867,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_13": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 0,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 252,
+      "kept": 231,
+      "median_interval_ms": 62.203168869018555,
+      "max_gap_ms": 64.99385833740234,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_14": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 2,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 241,
+      "kept": 221,
+      "median_interval_ms": 62.29138374328613,
+      "max_gap_ms": 64.28766250610352,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    },
+    "trial_15": {
+      "retained_hover_rows": 0,
+      "slow_while_commanding_horizontal_motion": 3,
+      "continuous_slow_motion_at_least_500ms": [],
+      "rows": 264,
+      "kept": 245,
+      "median_interval_ms": 62.21747398376465,
+      "max_gap_ms": 66.46323204040527,
+      "gaps_over_100ms": 0,
+      "frozen_state_at_least_250ms_retained": []
+    }
+  },
+  "distinct_new_valid_actions": 6,
+  "alignment_scope": "one unique relative image and monotone timestamp for each commanded action; physical sensor-to-command latency cannot be measured retrospectively"
+}

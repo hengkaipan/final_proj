@@ -24,6 +24,35 @@ The split is by complete flight and needs at least two usable trials. The audit 
 
 For a first visual check after landing, run `python -m crazyflie_il.analyze_il_data data/recordings/trial_01` and open `trajectory.mp4` in that folder. Review the view through turns and the corresponding command plot. The audit also accepts `--review-sheet runs/new/candidates.jpg` to surface possible camera artifacts. [Fields and exclusion rules](../data/README.md#frame-cleaning) · [Model classes and augmentation profiles](POLICIES.md)
 
+## Combined training
+
+Restore the [74 flights](../data/README.md#combined-74-flight-dataset) first. The recipe launcher verifies the frame audit and reads the recorded training settings from the checkpoint catalog. Use a fresh output directory for each run.
+
+```sh
+python scripts/retrain.py combined74_bc_all74 --out runs/full/bc
+python scripts/retrain.py combined74_flow_all74 --out runs/full/flow
+python scripts/retrain.py combined74_resnet18_all74 --out runs/full/resnet
+```
+
+These commands use `--all-trials` and write `final.pt` and a training-only `metrics.csv`. The three budgets are 22 epochs for the classifier, 37 for flow and one for pretrained ResNet-18. Each comes from its development run’s minimum validation loss. ResNet-18 training downloads the official ImageNet weights on first use. The saved model includes the whole encoder for offline inference.
+
+For a development run with a separate validation split, use the recipe name from [the catalog](../checkpoints/catalog.json). The example below refits the compact classifier over a 50-epoch budget. Its output is `best.pt` at the minimum validation loss. GPU and loader differences can affect the selected epoch even with a fixed seed.
+
+```sh
+python scripts/retrain.py combined74_bc_pole_camera_50 --out runs/dev/bc
+```
+
+To reproduce the validation comparison for the published development checkpoints, use the same audit and six camera conditions.
+
+```sh
+mkdir -p runs/eval
+python -m crazyflie_il.evaluate_policies --data data/combined74 \
+  --quality-manifest manifests/combined74/quality.json --split validation --appearance-suite \
+  --checkpoints checkpoints/combined74/*/best.pt --out runs/eval/combined74.json
+```
+
+For the three full fits, collect fresh demonstrations in a separate directory, audit them, and supply that audit with `--split external`. Use `checkpoints/combined74/*/final.pt` as the checkpoint list. Results on flights already seen during training measure training-set performance.
+
 ## Refit an archived recipe
 
 The recipe launcher reads the recorded seed, model, optimizer settings, augmentation, weighting, sampling and explicit flight IDs from the checkpoint catalog. Run each experiment into a new directory. These commands reproduce the selected discrete recipe and the two flow recipes.
@@ -34,7 +63,7 @@ python scripts/retrain.py flow_standard --out runs/flow_standard
 python scripts/retrain.py flow_pole_camera --out runs/flow_pole_camera
 ```
 
-Use `--dry-run` to inspect the full command and `--workers 0` for a single-process loader on a laptop. Runs select the epoch with minimum validation command loss and write `best.pt` plus `metrics.csv`. The discrete classifier predicts a per-command probability. The flow model encodes the image, integrates 32 fixed Gaussian probes for eight steps, and maps their endpoints to the same command vocabulary. Both deploy through `crazyflie-policy`. [All recipes and checkpoint origins](../checkpoints/README.md)
+Use `--dry-run` to inspect the full command and `--workers 0` for a single-process loader on a laptop. Runs with a validation split select the epoch with minimum validation command loss and write `best.pt` plus `metrics.csv`. The discrete classifier predicts a per-command probability. The flow model encodes the image, integrates 32 fixed Gaussian probes for eight steps, and maps their endpoints to the same command vocabulary. Both deploy through `crazyflie-policy`. [All recipes and checkpoint origins](../checkpoints/README.md)
 
 ## Evaluate on recorded flights
 
