@@ -84,3 +84,18 @@ python scripts/prepare_combined74.py --staff data/staff --personal data/personal
 ```
 
 The preparation script verifies the logged data, metadata and retained image hashes, then builds `data/combined74` with relative symbolic links. Keep the original folders available. Staff trials keep IDs 1–38, the earlier team trials use 39–59 and the newer ones use 60–74. The development comparison uses 49 training flights, ten validation flights and 15 reserved test flights. All six full-data models use every flight. [Source mapping](../manifests/combined74/split.json) · [Training commands](../docs/TRAINING.md#combined-training)
+
+## Combined 97-flight dataset
+
+Restore [the first 74 flights](#combined-74-flight-dataset) and obtain `raw_drone_recordings_trials_69-91.zip` from the team. Extract it into a separate folder. Original trial numbers 69–74 overlap with earlier combined IDs. The preparation script maps the entire new batch to 75–97 and checks log, metadata and retained image hashes before creating `data/combined97`.
+
+```sh
+unzip -n "$HOME/Downloads/raw_drone_recordings_trials_69-91.zip" -d data/dec18
+python scripts/prepare_combined97.py --base data/combined74 --dec18 data/dec18
+```
+
+Use a fresh output directory. Keep the source directories in place because the combined trials are symbolic links. The resulting dataset has **28,460 training frames from 30,817 recorded rows**, including 6,209 of the 6,695 new rows. No two flights shared an identical JPEG.
+
+For the new batch, the standard audit removed 128 repeats, 9 lost pictures, 91 endpoint hovers and 40 stationary frames. Visual review excluded 5 more corrupted pictures. We also excluded both sides of two timestamp gaps longer than 0.5 seconds in trial 85. Six flights (86–91) contained 212 yaw commands, three of which had already been excluded. We masked the remaining 209 to preserve the eight-command vocabulary. Zero-yaw examples from those flights remain, including off-axis views. The original actions and images are unchanged.
+
+Use the archived audit when reproducing these checkpoints. The standard audit alone cannot reproduce the manual, timing and yaw exclusions. [Source mapping](../manifests/combined97/sources.json) · [Frame exclusions](../manifests/combined97/quality.json) · [Integrity checks](../manifests/combined97/integrity.json) · [Training commands](../docs/TRAINING.md#97-flight-training-and-replay)

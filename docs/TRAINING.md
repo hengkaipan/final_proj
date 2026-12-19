@@ -24,6 +24,49 @@ The split is by complete flight and needs at least two usable trials. The audit 
 
 For a first visual check after landing, run `python -m crazyflie_il.analyze_il_data data/recordings/trial_01` and open `trajectory.mp4` in that folder. Review the view through turns and the corresponding command plot. The audit also accepts `--review-sheet runs/new/candidates.jpg` to surface possible camera artifacts. [Fields and exclusion rules](../data/README.md#frame-cleaning) · [Model classes and augmentation profiles](POLICIES.md)
 
+## 97-flight training and replay
+
+To **run a published model**, use the [deployment guide](DEPLOYMENT.md#replay-before-connecting). Only retraining and full-dataset replay need the [97 restored flights](../data/README.md#combined-97-flight-dataset). Run the commands below from the repository root.
+
+### Refit a new ResNet-18
+
+Choose a name from the [December 18 table](../checkpoints/README.md#new-97-flight-replay-ranking). The catalog uses the prefix `combined97_`. The first command below previews the recipe and the second starts training. Choose a fresh output directory each time.
+
+```sh
+MODEL=resnet18_mixed_slow_all97
+python scripts/retrain.py "combined97_$MODEL" --out "runs/refit/$MODEL" --dry-run
+python scripts/retrain.py "combined97_$MODEL" --out "runs/refit/$MODEL"
+```
+
+Each recipe uses `--all-trials`, fine-tunes ImageNet-pretrained ResNet-18 and saves `final.pt` plus `metrics.csv`. Training may download the official ImageNet weights on first use. On an Apple Silicon Mac, you can add `--device mps --workers 0`. [Encoder and augmentation](POLICIES.md#resnet-18-encoder)
+
+### Reproduce the replay ranking
+
+This command scores the original images from the saved training IDs using the archived exclusions and final weights. It sorts the results by exact command agreement and includes a forward-only baseline. The replay scores measure fit to recorded pilots. They cannot estimate success on new flights.
+
+```sh
+mkdir -p runs/eval
+python -m crazyflie_il.evaluate_policies --data data/combined97 \
+  --quality-manifest manifests/combined97/quality.json --split training_replay \
+  --checkpoints checkpoints/combined97/*/final.pt --out runs/eval/combined97-replay.json
+```
+
+For a faster run, add `--device cuda` or `--device mps` if available. For simulated pole colors, exposure and blur, add `--appearance-suite --include-mixed-poles` and choose a different output file. The [archived replay results](../results/combined97.json) include clean, red, mixed and dim views for the full set and the two batches separately.
+
+### Evaluate on fresh flights
+
+For an independent comparison, use whole flights that none of the five models saw in training. Put only those trials under `data/fresh`. The external mode relies on you to choose a separate collection. The evaluator counts commands outside the model vocabulary as misses.
+
+```sh
+mkdir -p runs/eval
+python -m crazyflie_il.audit_demos --data data/fresh --out runs/eval/fresh-quality.json
+python -m crazyflie_il.evaluate_policies --data data/fresh \
+  --quality-manifest runs/eval/fresh-quality.json --split external \
+  --checkpoints checkpoints/combined97/*/final.pt --out runs/eval/fresh-results.json
+```
+
+The [earlier comparison on the 23 December 18 flights](../results/combined74_on_dec18.json) used only the two 74-flight ResNets. To reproduce it, supply `--data data/dec18 --quality-manifest manifests/combined97/dec18_quality.json --split external` with `--checkpoints checkpoints/combined74/resnet18*all74/final.pt` and a new output file.
+
 ## Combined training
 
 Restore the [74 flights](../data/README.md#combined-74-flight-dataset) first. The recipe launcher verifies the frame audit and reads the recorded training settings from the checkpoint catalog. Use a fresh output directory for each run.
@@ -70,7 +113,7 @@ Use `--dry-run` to inspect the full command and `--workers 0` for a single-proce
 
 ## Evaluate on recorded flights
 
-The evaluator uses the trained model’s validation IDs and checks the audit digest. Models compared in the same invocation need the same training/validation split and action vocabulary. The six-view suite covers clean images, red and green poles, dim exposure, blur, and red poles with dim exposure.
+In validation mode the evaluator uses the saved validation IDs and checks the audit digest. Models compared in the same invocation need the same training/validation split and action vocabulary. The six-view suite covers clean images, red and green poles, dim exposure, blur, and red poles with dim exposure.
 
 For the two **new models** trained above, score them against the reserved flights from your own collection.
 

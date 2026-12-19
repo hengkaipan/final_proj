@@ -19,19 +19,26 @@ Allow Camera access for the terminal or IDE in macOS System Settings → Privacy
 
 ## Replay before connecting
 
-```sh
-crazyflie-policy --trial examples/replay
-crazyflie-policy --checkpoint checkpoints/combined74/flow_all74/final.pt --trial examples/replay
-crazyflie-policy --checkpoint checkpoints/combined74/resnet18_all74/final.pt --trial examples/replay
-```
-
-The first command uses the default compact classifier, `checkpoints/combined74/bc_all74/final.pt`. Every command prints a command-agreement count and runtime. The example is a consecutive 24-frame excerpt for installation checks. For full-flight replay, replace `examples/replay` with a restored trial such as `data/personal/trial_11`. The six all-flight models emit commands from the recorded vocabulary, in the order forward, left, up (m/s), and yaw rate (deg/s).
-
-For a mixed-color run, choose `bc_mixed_all74`, `flow_mixed_all74` or `resnet18_mixed_all74`. Pass the same checkpoint path for replay, preview and supervised flight.
+For the [five new 97-flight ResNets](../checkpoints/README.md#new-97-flight-replay-ranking), choose a directory name from the ranking and set `MODEL` below. Run all three lines again whenever you switch models. The example uses the two-epoch mixed-color run. All five include the trained encoder and run offline.
 
 ```sh
-crazyflie-policy --checkpoint checkpoints/combined74/bc_mixed_all74/final.pt --trial examples/replay
+MODEL=resnet18_mixed_slow_all97
+CHECKPOINT="checkpoints/combined97/$MODEL/final.pt"
+crazyflie-policy --checkpoint "$CHECKPOINT" --trial examples/replay
 ```
+
+Check the printed path. The replay prints the number of matching commands and the time per frame on the included 24-frame excerpt. For full-flight replay, replace `examples/replay` with a restored trial such as `data/combined97/trial_75`. Keep the same terminal open for [ground preview](#preview-live-commands) and flight.
+
+### Earlier checkpoints
+
+Without `--checkpoint`, the runner still uses the compact classifier `checkpoints/combined74/bc_all74/final.pt`. To replay one of the older models, set `CHECKPOINT` to its path instead.
+
+```sh
+CHECKPOINT=checkpoints/combined74/flow_all74/final.pt
+crazyflie-policy --checkpoint "$CHECKPOINT" --trial examples/replay
+```
+
+The [74-flight table](../checkpoints/README.md#all-74-flights) lists the older classifier, flow and ResNet-18 paths.
 
 ## Connect and identify the receiver
 
@@ -43,15 +50,15 @@ For a camera-only setup check in Jupyter, run `python -m pip install jupyterlab`
 
 ## Preview live commands
 
-Replace `CAMERA_INDEX` with the identified integer and set `CHECKPOINT` to the file you replayed. Example commands below use this shell variable so the same selection carries over to the flight command.
+Use the same terminal and checkpoint as the replay. Enter the receiver index you identified. Check the printed model path and camera view before any flight.
 
 ```sh
-CAMERA_INDEX=0  # replace with the verified receiver index
-CHECKPOINT=checkpoints/combined74/bc_all74/final.pt
+printf 'Receiver camera index: '
+read -r CAMERA_INDEX
 crazyflie-policy --checkpoint "$CHECKPOINT" --camera "$CAMERA_INDEX" --max-seconds 30
 ```
 
-The preview prints predictions with the radio closed. The input is a raw 640 × 480 BGR receiver frame. The checkpoint supplies the top crop (110 rows for the all-flight weights), the resize (144 × 256), and the command table. For these weights the pilot used horizontal velocities up to 0.20 m/s per axis. All six full-data policies can also command backward diagonals. Check the live picture and verify the receiver responds to movement before takeoff. The image-loss heuristic can miss analog interference or flag an unusually dark scene.
+The preview prints predictions with the radio closed in the order forward, left, up (m/s) and yaw rate (deg/s). Input is a raw 640 × 480 BGR receiver frame. The 74- and 97-flight refits crop 110 rows, resize to 144 × 256 and use the same eight commands. Horizontal velocities reach 0.20 m/s per axis, including backward diagonals. Vertical speed and yaw rate are zero. Confirm the receiver responds to movement before takeoff. The image-loss heuristic can miss analog interference or flag an unusually dark scene.
 
 ## Supervised flight and landing
 
@@ -78,4 +85,4 @@ The desktop console is for manual demonstrations. Its **Land / L** button initia
 
 ## Evaluation record
 
-The course describes two nominal flights, one lighting change and one obstacle-color change. Record the checkpoint filename, actual course length, condition, goal arrival, contacts, manual intervention and video interruptions for each flight. The runner ends the outbound leg using estimated forward displacement. Verify that the drone reached the end box visually. [Course instructions](https://github.com/Princeton-Introduction-to-Robotics/F2026/tree/main/FinalProject)
+The course describes two nominal flights, one lighting change and one obstacle-color change. Record the **full checkpoint path** (all five new files are named `final.pt`), actual course length, condition, goal arrival, contacts, manual intervention and video interruptions for each flight. The runner ends the outbound leg using estimated forward displacement. Verify that the drone reached the end box visually. [Course instructions](https://github.com/Princeton-Introduction-to-Robotics/F2026/tree/main/FinalProject)

@@ -12,19 +12,30 @@ MANIFESTS = ROOT / "manifests/combined74"
 
 
 def prepare(sources, out):
-    if out.exists():
-        raise FileExistsError(f"Choose a new destination for the combined flights: {out}")
     split = json.loads((MANIFESTS / "split.json").read_bytes())
-    audit = json.loads((MANIFESTS / "quality.json").read_bytes())
-    integrity = json.loads((MANIFESTS / "integrity.json").read_bytes())
+    trials = {int(i): sources[s["source"]] / s["original"] for i, s in split["sources"].items()}
+    verify_and_link(trials, out, MANIFESTS)
+
+
+def verify_and_link(trials, out, manifests):
+    """Check logs, metadata and retained JPEGs before exposing the combined directory."""
+    if out.exists() or out.is_symlink():
+        raise FileExistsError(f"Choose a new destination for the combined flights: {out}")
+    quality = (manifests / "quality.json").read_bytes()
+    audit = json.loads(quality)
+    integrity = json.loads((manifests / "integrity.json").read_bytes())
+    expected = integrity.get("quality_manifest_sha256")
+    if expected and hashlib.sha256(quality).hexdigest() != expected:
+        raise ValueError("The frame audit differs from the training run")
+    if set(trials) != set(range(1, len(audit["trials"]) + 1)):
+        raise ValueError("Flight IDs do not match the frame audit")
     fingerprint = hashlib.sha256()
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as temp:
-        staging = Path(temp) / "combined74"
+        staging = Path(temp) / "flights"
         staging.mkdir()
-        for number in range(1, integrity["trials"] + 1):
-            source = split["sources"][str(number)]
-            trial = (sources[source["source"]] / source["original"]).resolve(strict=True)
+        for number, path in sorted(trials.items()):
+            trial = path.resolve(strict=True)
             name = f"trial_{number:02d}"
             record = audit["trials"][name]
             for filename, field in [("data_log.json", "log_sha256"), ("metadata.json", "metadata_sha256")]:

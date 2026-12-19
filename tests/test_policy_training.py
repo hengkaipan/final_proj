@@ -12,10 +12,46 @@ import torch
 
 from crazyflie_il.audit_demos import audit_trial, camera_loss
 from crazyflie_il.dataloader import create_dataloaders
+from crazyflie_il.evaluate_policies import evaluate, summarize
 from crazyflie_il.policy import CameraPolicy, FlowPolicy, load_policy, make_policy
 
 
 class TrainingTests(unittest.TestCase):
+    def test_turn_and_extra_turn_denominators(self):
+        actions = np.array([[.2, 0, 0, 0], [0, 0, 0, 0], [.2, .2, 0, 0]])
+        confusion = np.array([[6, 0, 2], [1, 0, 1], [2, 0, 3]])
+        result = summarize(confusion, actions)
+        self.assertAlmostEqual(result["turn_direction_accuracy"], 3 / 5)
+        self.assertAlmostEqual(result["lateral_on_nonlateral"], 3 / 10)
+        self.assertIsNone(summarize(np.diag([0, 0, 1]), actions)["lateral_on_nonlateral"])
+        self.assertIsNone(summarize(np.diag([1, 0, 0]), actions)["turn_direction_accuracy"])
+
+    def test_replay_uses_saved_training_ids_and_cannot_be_called_validation(self):
+        example = Path(__file__).resolve().parents[1] / "examples/replay"
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "trial_11").symlink_to(example, target_is_directory=True)
+            manifest = root / "audit.json"
+            manifest.write_text(json.dumps({"version": 1, "trials": {"trial_11": audit_trial(example)}}))
+            train, _ = create_dataloaders(root, all_trials=True, quality_manifest=manifest, num_workers=0)
+            stats = train.dataset.get_stats()
+            model = CameraPolicy(len(stats["action_set"])).eval()
+            saved = {"stats": stats, "train_trials": [11], "val_trials": [], "epoch": 1,
+                     "quality_manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest()}
+            args = dict(checkpoints=[root / "test/final.pt"], data=root, manifest=manifest,
+                        device="cpu", batch_size=8)
+            with patch("crazyflie_il.evaluate_policies.load_policy", return_value=(model, saved)):
+                result = evaluate(split="training_replay", **args)
+                self.assertEqual(result["split"], "training_replay")
+                self.assertEqual(result["results"]["test"]["frames"], len(train.dataset))
+                with self.assertRaisesRegex(ValueError, "No flights"):
+                    evaluate(split="validation", **args)
+                with self.assertRaisesRegex(ValueError, "complete saved split"):
+                    evaluate(split="training_replay", trial_numbers=[11], **args)
+                saved["quality_manifest_sha256"] = "different audit"
+                with self.assertRaisesRegex(ValueError, "original audit"):
+                    evaluate(split="training_replay", **args)
+
     def test_lost_signal_and_repeats_have_priority_over_pauses(self):
         rng = np.random.default_rng(1)
         scene = np.zeros((50, 80, 3), np.uint8)

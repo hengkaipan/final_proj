@@ -1,0 +1,28 @@
+{
+  "unique_flights": 97,
+  "cross_flight_duplicate_jpegs": 0,
+  "raw": 30817,
+  "kept": 28460,
+  "retained_frame_sha256": "213670e6aa7bd9cd815233f1462ade9dba573ef7a575807248a3fe2f5068ba3a",
+  "actions_kept": {
+    "0.2,0,0,0": 18027,
+    "0.2,0.2,0,0": 3534,
+    "0.2,-0.2,0,0": 3871,
+    "0,0,0,0": 295,
+    "0,-0.2,0,0": 1691,
+    "0,0.2,0,0": 1033,
+    "-0.2,-0.2,0,0": 9
+  },
+  "quality_manifest_sha256": "7fb1851ee23281c361530330897361c761a406bf80388cb1a43bd4aa25abc43c",
+  "new_raw_yaw_frames": 212,
+  "new_exclusions": {
+    "repeated_image": 128,
+    "reviewed_severe_corruption": 5,
+    "endpoint_idle": 91,
+    "lost_picture": 9,
+    "stationary_pause": 40,
+    "timing_gap": 4,
+    "yaw_command": 209
+  },
+  "new_kept": 6209
+}

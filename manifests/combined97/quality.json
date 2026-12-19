@@ -1,0 +1,5184 @@
+{
+  "version": 1,
+  "trials": {
+    "trial_01": {
+      "log_sha256": "ea3b23ae9bb97c6de05c178f61fd9ebd0158c3285cd41ac86f54d4c2c7ca0309",
+      "metadata_sha256": "b1cab1618e874448adb052d5eeb62769d866655f052b6aaeb8512ada4d0553e2",
+      "raw": 336,
+      "kept": 240,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            61
+          ],
+          [
+            302,
+            318
+          ],
+          [
+            320,
+            335
+          ]
+        ],
+        "lost_picture": [
+          [
+            319,
+            319
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06250786781311035,
+      "observed_hz": 18.064173274315046,
+      "forward_distance_m": 3.056793548166752,
+      "actions_kept": {
+        "0.2,0,0,0": 145,
+        "0.2,0.2,0,0": 36,
+        "0.2,-0.2,0,0": 59
+      }
+    },
+    "trial_02": {
+      "log_sha256": "06a9be0d5a209bbc8b443eac8d876bd9e5c23cbdfee2fcf5f3243daa2a307d90",
+      "metadata_sha256": "fa158a3c4e093c30fafc01b8117312e304b5a836ed122a661e90e853f1e21cd2",
+      "raw": 271,
+      "kept": 253,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            2,
+            12
+          ],
+          [
+            267,
+            270
+          ]
+        ],
+        "lost_picture": [
+          [
+            0,
+            1
+          ],
+          [
+            67,
+            67
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 3
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07489681243896484,
+      "observed_hz": 18.1386972071157,
+      "forward_distance_m": 3.080950364470482,
+      "actions_kept": {
+        "0.2,0,0,0": 141,
+        "0.2,-0.2,0,0": 54,
+        "0.2,0.2,0,0": 58
+      }
+    },
+    "trial_03": {
+      "log_sha256": "096db4e5141d3755abd4d5bd669193131c43dd60dba09fef7d2bfe321c3d7f49",
+      "metadata_sha256": "209802339890d45004835761ebd37e1ddcc39570d45b5b40502069bcdde01dad",
+      "raw": 259,
+      "kept": 250,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            6
+          ],
+          [
+            257,
+            258
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 7,
+      "internal_idle_kept": 7,
+      "slow_while_commanded": 8,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.08425116539001465,
+      "observed_hz": 18.13384826808102,
+      "forward_distance_m": 2.937186524271965,
+      "actions_kept": {
+        "0.2,0,0,0": 136,
+        "0.2,0.2,0,0": 51,
+        "0.2,-0.2,0,0": 56,
+        "0,0,0,0": 7
+      }
+    },
+    "trial_04": {
+      "log_sha256": "9b9335a0b517324ed1d521db1752c8a50e9b8b2e6d3e9661f2f1f88794c07975",
+      "metadata_sha256": "024525ba1fae3e80ddb5e636389346795aab05637b0573a45a7ba366eab4a366",
+      "raw": 293,
+      "kept": 254,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            27
+          ],
+          [
+            282,
+            292
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06960511207580566,
+      "observed_hz": 18.162955182329345,
+      "forward_distance_m": 3.0559597685933113,
+      "actions_kept": {
+        "0.2,0,0,0": 133,
+        "0.2,0.2,0,0": 62,
+        "0.2,-0.2,0,0": 59
+      }
+    },
+    "trial_05": {
+      "log_sha256": "0087d148bbc4c4501d24582eaef38c97ff75a8a3cce80176f47c8e93f2a8ef7f",
+      "metadata_sha256": "67163f06408f57baa4b8e509983c8d3db6214dee2cb1ba3063324d3963a0f63e",
+      "raw": 286,
+      "kept": 258,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            16
+          ],
+          [
+            278,
+            285
+          ]
+        ],
+        "lost_picture": [
+          [
+            225,
+            226
+          ],
+          [
+            264,
+            264
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 3
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.08431291580200195,
+      "observed_hz": 18.123712446839964,
+      "forward_distance_m": 2.8338759541511536,
+      "actions_kept": {
+        "0,-0.2,0,0": 27,
+        "0.2,0,0,0": 178,
+        "0.2,-0.2,0,0": 15,
+        "0.2,0.2,0,0": 38
+      }
+    },
+    "trial_06": {
+      "log_sha256": "22f317fd73c2fb7f8f057b0f0e5da6775f42547bfada9e1af5c557238944c44f",
+      "metadata_sha256": "7f02c40e9b4a98440f0a6f6bf8ea9cb6f04fd62290cfb66e25fcabb53f93cca9",
+      "raw": 293,
+      "kept": 277,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            10
+          ],
+          [
+            288,
+            292
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06914091110229492,
+      "observed_hz": 18.09894394273487,
+      "forward_distance_m": 3.0385645888745785,
+      "actions_kept": {
+        "0.2,0,0,0": 189,
+        "0.2,0.2,0,0": 32,
+        "0.2,-0.2,0,0": 56
+      }
+    },
+    "trial_07": {
+      "log_sha256": "32979c57e8740d34a2bdd4817294a81011f2611280bbb2ca6e641bbfbb865659",
+      "metadata_sha256": "af7ed49836a4fa00768f513e03db19995913ba42bc1e3cb1e19c95c9a744edab",
+      "raw": 343,
+      "kept": 315,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            14
+          ],
+          [
+            330,
+            342
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07393407821655273,
+      "observed_hz": 18.074843015771545,
+      "forward_distance_m": 2.9745652060955763,
+      "actions_kept": {
+        "0,-0.2,0,0": 56,
+        "0.2,-0.2,0,0": 27,
+        "0.2,0,0,0": 175,
+        "0.2,0.2,0,0": 57
+      }
+    },
+    "trial_08": {
+      "log_sha256": "7fb1826ac43613fd1f4810ad21d9344302e8fda9a2a58baaba2e9bf8d2d1927b",
+      "metadata_sha256": "9e2c45595cc9beeb662cf22ee9f5053f1941b869a62d6c557b459b6a6b6a3cdb",
+      "raw": 286,
+      "kept": 267,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            8
+          ],
+          [
+            280,
+            285
+          ]
+        ],
+        "lost_picture": [
+          [
+            83,
+            85
+          ],
+          [
+            264,
+            264
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 4
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06592583656311035,
+      "observed_hz": 18.143499979289537,
+      "forward_distance_m": 3.033838846720755,
+      "actions_kept": {
+        "0.2,0,0,0": 141,
+        "0.2,0.2,0,0": 64,
+        "0.2,-0.2,0,0": 62
+      }
+    },
+    "trial_09": {
+      "log_sha256": "40420c6b82daf12c3cb1278519c5a1e39551469d10d6561a2157d48eaf3132f8",
+      "metadata_sha256": "2ab472ad98ee9aaa8a18522d2cc4b025eee29c27f8d81840ea32f0256c876258",
+      "raw": 287,
+      "kept": 264,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            15
+          ],
+          [
+            280,
+            286
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06773710250854492,
+      "observed_hz": 18.139539290814238,
+      "forward_distance_m": 3.033578031696379,
+      "actions_kept": {
+        "0.2,0,0,0": 167,
+        "0.2,0.2,0,0": 42,
+        "0.2,-0.2,0,0": 55
+      }
+    },
+    "trial_10": {
+      "log_sha256": "69a6a28d029f59375d2ef6d70c18ca28cbdb05707ddf29dbcfea1b843441b37d",
+      "metadata_sha256": "9aa7ade1655457701d54fce276e365daf0af13a80a0b4021198bc4bab6189c25",
+      "raw": 306,
+      "kept": 281,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            16
+          ],
+          [
+            299,
+            305
+          ]
+        ],
+        "lost_picture": [
+          [
+            143,
+            143
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07572412490844727,
+      "observed_hz": 18.147249310070926,
+      "forward_distance_m": 3.014990873634815,
+      "actions_kept": {
+        "0.2,0,0,0": 127,
+        "0.2,-0.2,0,0": 65,
+        "0,-0.2,0,0": 25,
+        "0.2,0.2,0,0": 64
+      }
+    },
+    "trial_11": {
+      "log_sha256": "bbb691687fd3e78ee9c308f8ab507c9d7c442084eddaa1923bc579da8fd8baf4",
+      "metadata_sha256": "78568d94699fd7f3f02c7ab694e9ec227cebf0dadcd35f3a75d40def8dc9fec9",
+      "raw": 293,
+      "kept": 265,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            2
+          ],
+          [
+            274,
+            292
+          ]
+        ],
+        "repeated_image": [
+          [
+            40,
+            40
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            202,
+            202
+          ],
+          [
+            216,
+            216
+          ],
+          [
+            236,
+            236
+          ],
+          [
+            262,
+            262
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 6
+      },
+      "internal_idle_before": 9,
+      "internal_idle_kept": 9,
+      "slow_while_commanded": 6,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06617999076843262,
+      "observed_hz": 17.192427731503752,
+      "forward_distance_m": 2.6696114242076874,
+      "actions_kept": {
+        "0.2,0,0,0": 196,
+        "0.2,-0.2,0,0": 4,
+        "0,0,0,0": 9,
+        "0,0.2,0,0": 56
+      }
+    },
+    "trial_12": {
+      "log_sha256": "1544709d5dc54a60c6e5f550f08f86ac0d15059264935e2c407da6f1b29999cf",
+      "metadata_sha256": "c826021b551477dfff91d249909992bbd5b656ac4bb6125d4744a2278ae75d8d",
+      "raw": 382,
+      "kept": 364,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            372,
+            381
+          ]
+        ],
+        "lost_picture": [
+          [
+            11,
+            11
+          ],
+          [
+            89,
+            89
+          ]
+        ],
+        "repeated_image": [
+          [
+            20,
+            20
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            116,
+            116
+          ],
+          [
+            140,
+            140
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            349,
+            349
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 2,
+        "repeated_image": 6
+      },
+      "internal_idle_before": 1,
+      "internal_idle_kept": 1,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06623172760009766,
+      "observed_hz": 17.185319988611443,
+      "forward_distance_m": 3.1145678907632828,
+      "actions_kept": {
+        "0,-0.2,0,0": 62,
+        "0.2,-0.2,0,0": 3,
+        "0.2,0,0,0": 243,
+        "0,0,0,0": 1,
+        "0,0.2,0,0": 54,
+        "0.2,0.2,0,0": 1
+      }
+    },
+    "trial_13": {
+      "log_sha256": "e164f6a82f7cc46363d4bec819fe755c14ff4045f697fb98baaec0f91df8887b",
+      "metadata_sha256": "d7257235ed486a19f0837b1d9f6e4c371c536176808426401951ad337659db8f",
+      "raw": 359,
+      "kept": 335,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            5
+          ],
+          [
+            351,
+            358
+          ]
+        ],
+        "lost_picture": [
+          [
+            280,
+            280
+          ]
+        ],
+        "repeated_image": [
+          [
+            34,
+            34
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            175,
+            175
+          ],
+          [
+            195,
+            195
+          ],
+          [
+            210,
+            210
+          ],
+          [
+            285,
+            285
+          ],
+          [
+            305,
+            305
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 9,
+        "lost_picture": 1
+      },
+      "internal_idle_before": 1,
+      "internal_idle_kept": 1,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06607818603515625,
+      "observed_hz": 17.332287643695754,
+      "forward_distance_m": 3.172795347869396,
+      "actions_kept": {
+        "0,0.2,0,0": 29,
+        "0.2,0.2,0,0": 13,
+        "0.2,0,0,0": 245,
+        "0,0,0,0": 1,
+        "0.2,-0.2,0,0": 1,
+        "0,-0.2,0,0": 46
+      }
+    },
+    "trial_14": {
+      "log_sha256": "66dcc2011dd03f90dc425a8f9924d079bf6fb48a25eeceff5c2fab3f1de06f1a",
+      "metadata_sha256": "5d6718f693e45ba0ae93e34d6f79656825ff33be30f4b75f07c08029d8bc68a8",
+      "raw": 405,
+      "kept": 344,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            15
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            380,
+            384
+          ],
+          [
+            386,
+            390
+          ],
+          [
+            392,
+            404
+          ]
+        ],
+        "repeated_image": [
+          [
+            16,
+            16
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            189,
+            189
+          ],
+          [
+            215,
+            215
+          ],
+          [
+            229,
+            229
+          ],
+          [
+            264,
+            264
+          ],
+          [
+            289,
+            289
+          ],
+          [
+            304,
+            304
+          ],
+          [
+            310,
+            310
+          ],
+          [
+            350,
+            350
+          ],
+          [
+            371,
+            371
+          ],
+          [
+            385,
+            385
+          ],
+          [
+            391,
+            391
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 14
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07385849952697754,
+      "observed_hz": 17.156680494586187,
+      "forward_distance_m": 3.3730208459310234,
+      "actions_kept": {
+        "0.2,0,0,0": 283,
+        "0.2,-0.2,0,0": 4,
+        "0,-0.2,0,0": 25,
+        "0,0.2,0,0": 30,
+        "0.2,0.2,0,0": 2
+      }
+    },
+    "trial_15": {
+      "log_sha256": "1a40eb0f1e3a424af44635909f8d44222d02cca7845e95ea37042c6ae2cd88b4",
+      "metadata_sha256": "11de43cfa8e85ef66dc7b84a89bcff4ebcae1c128b263283b545b1f4a2639fd8",
+      "raw": 415,
+      "kept": 392,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            402,
+            414
+          ]
+        ],
+        "lost_picture": [
+          [
+            79,
+            79
+          ],
+          [
+            132,
+            132
+          ]
+        ],
+        "repeated_image": [
+          [
+            161,
+            161
+          ],
+          [
+            181,
+            181
+          ],
+          [
+            201,
+            201
+          ],
+          [
+            236,
+            236
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            340,
+            340
+          ],
+          [
+            360,
+            360
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 2,
+        "repeated_image": 8
+      },
+      "internal_idle_before": 1,
+      "internal_idle_kept": 1,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07394599914550781,
+      "observed_hz": 17.556797342447847,
+      "forward_distance_m": 3.1291999518871307,
+      "actions_kept": {
+        "0.2,0,0,0": 266,
+        "0,0,0,0": 1,
+        "0,-0.2,0,0": 89,
+        "0,0.2,0,0": 34,
+        "0.2,-0.2,0,0": 2
+      }
+    },
+    "trial_16": {
+      "log_sha256": "deab68f62b8fea5b29f991563ebd1884c2ecb9434e10e52c8eae7c9917d042aa",
+      "metadata_sha256": "ebf6b25a6d7d4443a92d2e77278dde382c5ca7ad9f696d9bc5f3294066387f6c",
+      "raw": 420,
+      "kept": 399,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            7
+          ],
+          [
+            409,
+            411
+          ],
+          [
+            413,
+            419
+          ]
+        ],
+        "repeated_image": [
+          [
+            378,
+            378
+          ],
+          [
+            398,
+            398
+          ],
+          [
+            412,
+            412
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 3
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07019710540771484,
+      "observed_hz": 17.759211201949,
+      "forward_distance_m": 3.302494113566354,
+      "actions_kept": {
+        "0.2,0,0,0": 288,
+        "0.2,-0.2,0,0": 6,
+        "0,-0.2,0,0": 61,
+        "0,0.2,0,0": 44
+      }
+    },
+    "trial_17": {
+      "log_sha256": "c22617f2b0ef67e189aea235f2fe1c1df6018aa8313539efe760376e8ed78340",
+      "metadata_sha256": "f36cb9623518c3d68fb8c83d488296b809a452409c99e0fdf2df2228cd476402",
+      "raw": 473,
+      "kept": 401,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            45
+          ],
+          [
+            451,
+            472
+          ]
+        ],
+        "lost_picture": [
+          [
+            52,
+            52
+          ]
+        ],
+        "repeated_image": [
+          [
+            65,
+            65
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            379,
+            379
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1,
+        "repeated_image": 3
+      },
+      "internal_idle_before": 5,
+      "internal_idle_kept": 5,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.0666351318359375,
+      "observed_hz": 17.78716696908209,
+      "forward_distance_m": 3.1502778148278594,
+      "actions_kept": {
+        "0.2,0,0,0": 279,
+        "0.2,0.2,0,0": 1,
+        "0,0.2,0,0": 55,
+        "0,0,0,0": 5,
+        "0,-0.2,0,0": 61
+      }
+    },
+    "trial_18": {
+      "log_sha256": "faaf32993f9ccb744461d162c60a38d14ea3fa452b7720f653bac4b83b7463ad",
+      "metadata_sha256": "96109381eee7a5ec0856b93da607fda2c5718bc88206e24f5ba8ff4efdaebc7e",
+      "raw": 437,
+      "kept": 400,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            14
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            430,
+            436
+          ]
+        ],
+        "lost_picture": [
+          [
+            15,
+            15
+          ]
+        ],
+        "repeated_image": [
+          [
+            114,
+            114
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            341,
+            341
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1,
+        "repeated_image": 3
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07414841651916504,
+      "observed_hz": 17.41707756482981,
+      "forward_distance_m": 3.2498429380357265,
+      "actions_kept": {
+        "0,0.2,0,0": 54,
+        "0.2,0,0,0": 297,
+        "0,-0.2,0,0": 48,
+        "0.2,-0.2,0,0": 1
+      }
+    },
+    "trial_19": {
+      "log_sha256": "f30e669d850ed24a2f7a7c4f008688ce32e664577e4a90f40db33d3490eaf69c",
+      "metadata_sha256": "3ffa52fbd795d3e10aec90aac949f98643c3060d842dfbaaa46167ad4e034aa9",
+      "raw": 560,
+      "kept": 514,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            27
+          ],
+          [
+            550,
+            559
+          ]
+        ],
+        "repeated_image": [
+          [
+            170,
+            170
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            216,
+            216
+          ],
+          [
+            236,
+            236
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            394,
+            394
+          ],
+          [
+            501,
+            501
+          ],
+          [
+            547,
+            547
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 8
+      },
+      "internal_idle_before": 9,
+      "internal_idle_kept": 9,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07290291786193848,
+      "observed_hz": 17.253541400336648,
+      "forward_distance_m": 3.167042711749673,
+      "actions_kept": {
+        "0,-0.2,0,0": 110,
+        "0.2,0,0,0": 293,
+        "0.2,-0.2,0,0": 1,
+        "0,0,0,0": 9,
+        "0,0.2,0,0": 100,
+        "0.2,0.2,0,0": 1
+      }
+    },
+    "trial_20": {
+      "log_sha256": "49d6d1ebb8603f1103ba9cffa040d1326d25364fe13ef1f5efcaeee1e4051940",
+      "metadata_sha256": "df976c0e2bf3d1c94fddab0fa63e598be0cc27388e8060495c996637a5a42072",
+      "raw": 451,
+      "kept": 421,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            439,
+            450
+          ]
+        ],
+        "lost_picture": [
+          [
+            94,
+            94
+          ],
+          [
+            158,
+            158
+          ]
+        ],
+        "repeated_image": [
+          [
+            6,
+            6
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            101,
+            101
+          ],
+          [
+            121,
+            121
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            210,
+            210
+          ],
+          [
+            216,
+            216
+          ],
+          [
+            331,
+            331
+          ]
+        ],
+        "stationary_pause": [
+          [
+            7,
+            10
+          ],
+          [
+            12,
+            12
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 11,
+        "lost_picture": 2
+      },
+      "internal_idle_before": 13,
+      "internal_idle_kept": 6,
+      "slow_while_commanded": 6,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07395124435424805,
+      "observed_hz": 17.33544283881896,
+      "forward_distance_m": 3.280652979388833,
+      "actions_kept": {
+        "0,0.2,0,0": 56,
+        "0,0,0,0": 6,
+        "0.2,0,0,0": 298,
+        "0,-0.2,0,0": 56,
+        "0.2,-0.2,0,0": 2,
+        "0.2,0.2,0,0": 3
+      }
+    },
+    "trial_21": {
+      "log_sha256": "6ba34f58b5eeaf94ace2579af25babd4558b8eae5e43ab5bd0957bd78307bd02",
+      "metadata_sha256": "985a0e19a59f1cd27bca7c53fbd03ecae0db23c0be6a1199f62b11bdde3e6b2b",
+      "raw": 369,
+      "kept": 331,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            6
+          ],
+          [
+            350,
+            368
+          ]
+        ],
+        "repeated_image": [
+          [
+            27,
+            27
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            107,
+            107
+          ],
+          [
+            133,
+            133
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            229,
+            229
+          ],
+          [
+            243,
+            243
+          ],
+          [
+            255,
+            255
+          ],
+          [
+            263,
+            263
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            298,
+            298
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 12
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06615710258483887,
+      "observed_hz": 17.50266433880492,
+      "forward_distance_m": 3.2008486851118505,
+      "actions_kept": {
+        "0.2,0,0,0": 284,
+        "0,-0.2,0,0": 25,
+        "0.2,0.2,0,0": 2,
+        "0,0.2,0,0": 20
+      }
+    },
+    "trial_22": {
+      "log_sha256": "27ab425454a2199a0929cc6f774616f0d68a566637d93bb1e9e2377659a02e81",
+      "metadata_sha256": "a879120e10ee9de6a41c3f4c41ee019157086a26e1af42345395be8c390631b4",
+      "raw": 430,
+      "kept": 411,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            6
+          ],
+          [
+            421,
+            429
+          ]
+        ],
+        "repeated_image": [
+          [
+            209,
+            209
+          ],
+          [
+            295,
+            295
+          ],
+          [
+            347,
+            347
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 3
+      },
+      "internal_idle_before": 1,
+      "internal_idle_kept": 1,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06610774993896484,
+      "observed_hz": 17.274647570508794,
+      "forward_distance_m": 3.379664495587349,
+      "actions_kept": {
+        "0.2,0,0,0": 303,
+        "0.2,0.2,0,0": 3,
+        "0,0.2,0,0": 56,
+        "0,0,0,0": 1,
+        "0,-0.2,0,0": 48
+      }
+    },
+    "trial_23": {
+      "log_sha256": "d0873c41a05f53a03717c12f739a349e07b0285caa4865e57986af4df7a65757",
+      "metadata_sha256": "ec5cc96218c6ec530ea976198373ba321ec9a58f49ffb1922746a6fc6d444219",
+      "raw": 443,
+      "kept": 390,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            36
+          ],
+          [
+            436,
+            440
+          ],
+          [
+            442,
+            442
+          ]
+        ],
+        "lost_picture": [
+          [
+            307,
+            307
+          ]
+        ],
+        "repeated_image": [
+          [
+            69,
+            69
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            208,
+            208
+          ],
+          [
+            248,
+            248
+          ],
+          [
+            262,
+            262
+          ],
+          [
+            421,
+            421
+          ],
+          [
+            441,
+            441
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 9,
+        "lost_picture": 1
+      },
+      "internal_idle_before": 3,
+      "internal_idle_kept": 3,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06746029853820801,
+      "observed_hz": 17.540141187416314,
+      "forward_distance_m": 3.4025183618068695,
+      "actions_kept": {
+        "0.2,0,0,0": 304,
+        "0,0,0,0": 3,
+        "0,0.2,0,0": 47,
+        "0.2,-0.2,0,0": 2,
+        "0,-0.2,0,0": 34
+      }
+    },
+    "trial_24": {
+      "log_sha256": "2ccfe1152ffcd11125c1cf607a0d0794b99caa08670756f641f77d82d2e9e554",
+      "metadata_sha256": "9852479767747186837acd39e37c10c591d9338589a120e24102b35e809f5ec1",
+      "raw": 332,
+      "kept": 309,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            18
+          ],
+          [
+            330,
+            331
+          ]
+        ],
+        "lost_picture": [
+          [
+            266,
+            266
+          ],
+          [
+            328,
+            328
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 2
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07048296928405762,
+      "observed_hz": 18.01491325326066,
+      "forward_distance_m": 2.9781195987015963,
+      "actions_kept": {
+        "0.2,0,0,0": 205,
+        "0.2,-0.2,0,0": 45,
+        "0,-0.2,0,0": 12,
+        "0.2,0.2,0,0": 47
+      }
+    },
+    "trial_25": {
+      "log_sha256": "25ee0c65672235c5af8bfb3b47f21ec309580b1b25075eedca38f655cf51555d",
+      "metadata_sha256": "2dd11d37dd92659c351fa21ce0baad79ca401aba272383ea9fd5441948eb1965",
+      "raw": 358,
+      "kept": 343,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            13
+          ],
+          [
+            357,
+            357
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 8,
+      "internal_idle_kept": 8,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07846927642822266,
+      "observed_hz": 18.10218609032905,
+      "forward_distance_m": 3.191657528281212,
+      "actions_kept": {
+        "0,0.2,0,0": 19,
+        "0,0,0,0": 8,
+        "0.2,0,0,0": 269,
+        "0.2,-0.2,0,0": 34,
+        "0.2,0.2,0,0": 13
+      }
+    },
+    "trial_26": {
+      "log_sha256": "2fc98f748a511dabfcc0bea4547a9db2c94847d7b7f1c43e26c382151f9e398b",
+      "metadata_sha256": "aaf72a2ac6b845e43c6fce50e31d48115180c9c5f2308be85c30c070e7fb7438",
+      "raw": 386,
+      "kept": 351,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            31
+          ],
+          [
+            383,
+            385
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06829071044921875,
+      "observed_hz": 18.06988386334402,
+      "forward_distance_m": 3.2552320659160614,
+      "actions_kept": {
+        "0,-0.2,0,0": 14,
+        "0.2,-0.2,0,0": 25,
+        "0.2,0,0,0": 269,
+        "0.2,0.2,0,0": 43
+      }
+    },
+    "trial_27": {
+      "log_sha256": "4eaee134d719d3a8a3167d40014a13464c37e911bd9c6d83eaf256d03dd01e1c",
+      "metadata_sha256": "07eb34cbd0b509e012a4d2fe934f417a1ab06cea7d29c94c4566f2c98b1defb9",
+      "raw": 382,
+      "kept": 311,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            62
+          ],
+          [
+            374,
+            381
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06787300109863281,
+      "observed_hz": 18.126432912868054,
+      "forward_distance_m": 3.0365364030003548,
+      "actions_kept": {
+        "0,-0.2,0,0": 10,
+        "0.2,-0.2,0,0": 90,
+        "0.2,0,0,0": 118,
+        "0.2,0.2,0,0": 93
+      }
+    },
+    "trial_28": {
+      "log_sha256": "87df6e4bc649271d4b1163f6c784107b8648a6954a3d2690c47ad66cf19bebf6",
+      "metadata_sha256": "fbd4013fc0e7250566f89fd7fdc584ad6d6d6d3479e2b9ca24fb4c410574f56f",
+      "raw": 361,
+      "kept": 339,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            17
+          ],
+          [
+            357,
+            360
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07374691963195801,
+      "observed_hz": 18.148151348775507,
+      "forward_distance_m": 3.2712648287415504,
+      "actions_kept": {
+        "0.2,0,0,0": 183,
+        "0.2,-0.2,0,0": 83,
+        "0.2,0.2,0,0": 73
+      }
+    },
+    "trial_29": {
+      "log_sha256": "3342f5a0145ef14937876f2cda2e415923508c33b077aa32e8fb2379379e6ab7",
+      "metadata_sha256": "609352fd82341e7d9b950094f046e5455d1dd0c29745a1526371157ef63ebb84",
+      "raw": 325,
+      "kept": 321,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            321,
+            324
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07009315490722656,
+      "observed_hz": 18.080634426667366,
+      "forward_distance_m": 3.323705527931452,
+      "actions_kept": {
+        "0.2,0,0,0": 267,
+        "0.2,0.2,0,0": 32,
+        "0.2,-0.2,0,0": 22
+      }
+    },
+    "trial_30": {
+      "log_sha256": "50be6ed66d08dee69d1435869d58f539c8169d1efd17ebf183a7526b7668f866",
+      "metadata_sha256": "6815719aff2adcf78f4f0c9302bc3eec2f36825816e368046d0d2b616f5f6d63",
+      "raw": 308,
+      "kept": 306,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            307,
+            307
+          ]
+        ],
+        "lost_picture": [
+          [
+            302,
+            302
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06938004493713379,
+      "observed_hz": 18.04421620862632,
+      "forward_distance_m": 3.106922771781683,
+      "actions_kept": {
+        "0.2,0,0,0": 170,
+        "0.2,-0.2,0,0": 69,
+        "0.2,0.2,0,0": 67
+      }
+    },
+    "trial_31": {
+      "log_sha256": "8e1bf9967c55b4d6854130bbf75ffa51c3aebd856b3733a81f9f3e90d223ba30",
+      "metadata_sha256": "d4a6d39f72fce4d47de98a40e8754e03e420c36a411a3bbcaa8bf9633cf4e920",
+      "raw": 368,
+      "kept": 366,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            367,
+            367
+          ]
+        ],
+        "lost_picture": [
+          [
+            220,
+            220
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06967020034790039,
+      "observed_hz": 18.055133346412365,
+      "forward_distance_m": 3.0745932292193174,
+      "actions_kept": {
+        "0.2,0,0,0": 202,
+        "0.2,-0.2,0,0": 45,
+        "0,-0.2,0,0": 43,
+        "0.2,0.2,0,0": 64,
+        "0,0.2,0,0": 12
+      }
+    },
+    "trial_32": {
+      "log_sha256": "d11ce42ddea4e3abe6b3403a5699a580212942d74600f386aad9e8c1ba579177",
+      "metadata_sha256": "d8b8b340e8783e30df76bb3ef9ca258c62288c5a9f333ea1f65b1c4481f56832",
+      "raw": 330,
+      "kept": 329,
+      "excluded_ranges_inclusive": {
+        "lost_picture": [
+          [
+            100,
+            100
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.0690920352935791,
+      "observed_hz": 18.02885754358958,
+      "forward_distance_m": 3.178686998784542,
+      "actions_kept": {
+        "0.2,0,0,0": 202,
+        "0.2,0.2,0,0": 65,
+        "0.2,-0.2,0,0": 51,
+        "0,-0.2,0,0": 11
+      }
+    },
+    "trial_33": {
+      "log_sha256": "e67dba8dd5ecac8866ebf4c03903fc82946a81345d315b2ada99c1a9f1221bce",
+      "metadata_sha256": "4389d7fb156e2e32f1c8d96244d5fee4fc1db3b0fd691e39bc59a4ff6c0aced7",
+      "raw": 303,
+      "kept": 296,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ],
+          [
+            302,
+            302
+          ]
+        ],
+        "lost_picture": [
+          [
+            164,
+            164
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.0873250961303711,
+      "observed_hz": 18.021348047630326,
+      "forward_distance_m": 2.990204891189933,
+      "actions_kept": {
+        "0.2,0,0,0": 166,
+        "0.2,0.2,0,0": 72,
+        "0.2,-0.2,0,0": 58
+      }
+    },
+    "trial_34": {
+      "log_sha256": "b6c242aa1762123347f6dc26c39239df3de1f1c645bf2a2db8a73ebc825c660b",
+      "metadata_sha256": "75180272ac0e0f7b4cdfc98573e6aaa760e6fdec3025063ebdf0261fa9dbd50d",
+      "raw": 327,
+      "kept": 327,
+      "excluded_ranges_inclusive": {},
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 7,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        18,
+        92
+      ],
+      "max_interval_s": 0.4344449043273926,
+      "observed_hz": 17.572181942288314,
+      "forward_distance_m": 3.163755476474762,
+      "actions_kept": {
+        "0,-0.2,0,0": 38,
+        "0.2,0,0,0": 266,
+        "0.2,-0.2,0,0": 6,
+        "0.2,0.2,0,0": 17
+      }
+    },
+    "trial_35": {
+      "log_sha256": "fbb3813043d03191612893c236da9d96dbdda460f1559c598cf5dcf2babf7a8a",
+      "metadata_sha256": "fc962613569fc47142db16c7ca43cd04f7093ffb9f03eb0b4bd267d140977128",
+      "raw": 371,
+      "kept": 371,
+      "excluded_ranges_inclusive": {},
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 8,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        197,
+        230,
+        235,
+        238,
+        240,
+        243,
+        249,
+        252,
+        260,
+        262,
+        272,
+        275,
+        355,
+        357,
+        360,
+        364,
+        367
+      ],
+      "max_interval_s": 0.6122779846191406,
+      "observed_hz": 15.738230271392842,
+      "forward_distance_m": 3.0310996994376183,
+      "actions_kept": {
+        "0.2,0,0,0": 262,
+        "0.2,0.2,0,0": 35,
+        "0.2,-0.2,0,0": 29,
+        "0,-0.2,0,0": 40,
+        "0,0.2,0,0": 5
+      }
+    },
+    "trial_36": {
+      "log_sha256": "71aeaf052fa258f0624868fd1477acd2c050613e380c07e53249d630e576e836",
+      "metadata_sha256": "c31f79f723ab333f82f6f208ecef65f711946a0696519b8b1b27137728a82e71",
+      "raw": 405,
+      "kept": 403,
+      "excluded_ranges_inclusive": {
+        "lost_picture": [
+          [
+            293,
+            293
+          ],
+          [
+            367,
+            367
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 2
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        5,
+        48,
+        90,
+        95,
+        305,
+        391
+      ],
+      "max_interval_s": 0.984745979309082,
+      "observed_hz": 16.909955635809737,
+      "forward_distance_m": 3.191483534872532,
+      "actions_kept": {
+        "0.2,0,0,0": 171,
+        "0.2,-0.2,0,0": 127,
+        "0,-0.2,0,0": 60,
+        "0.2,0.2,0,0": 34,
+        "0,0.2,0,0": 11
+      }
+    },
+    "trial_37": {
+      "log_sha256": "f13d1b747a54f57e95017f963b31b57f158c40a051634e2041ebfe28054c7527",
+      "metadata_sha256": "406101e80896a53e9484828002a93642f857bbf9e7086b864f8736b3e24bfd03",
+      "raw": 335,
+      "kept": 335,
+      "excluded_ranges_inclusive": {},
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 10,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        28,
+        330
+      ],
+      "max_interval_s": 1.4860801696777344,
+      "observed_hz": 16.33728938457536,
+      "forward_distance_m": 3.0622338876128197,
+      "actions_kept": {
+        "0.2,0,0,0": 185,
+        "0.2,-0.2,0,0": 80,
+        "0.2,0.2,0,0": 70
+      }
+    },
+    "trial_38": {
+      "log_sha256": "bdc8a4fc402122fb25738fae82593466b7b133b0d126833ffd7d7d16019a4033",
+      "metadata_sha256": "aeaf1a62bc7b684955c99ec3a9a778d1bba78acea657f277cb34e93031eb7010",
+      "raw": 445,
+      "kept": 443,
+      "excluded_ranges_inclusive": {
+        "lost_picture": [
+          [
+            344,
+            344
+          ],
+          [
+            352,
+            352
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 2
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 6,
+      "slow_commanded_intervals_over_half_second": [
+        [
+          0,
+          5
+        ]
+      ],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        0,
+        29,
+        53,
+        64,
+        207,
+        209,
+        214,
+        241,
+        247,
+        394,
+        396,
+        417,
+        427,
+        430,
+        432,
+        437,
+        440
+      ],
+      "max_interval_s": 1.8177051544189453,
+      "observed_hz": 14.437038854310588,
+      "forward_distance_m": 2.0265167504549026,
+      "actions_kept": {
+        "0.2,0,0,0": 149,
+        "0.2,-0.2,0,0": 40,
+        "0,-0.2,0,0": 163,
+        "0.2,0.2,0,0": 33,
+        "0,0.2,0,0": 58
+      }
+    },
+    "trial_39": {
+      "log_sha256": "045b09f0f043afba45ad0357a1f600847b7e8b4278d71e7bb9ef7c68260e815e",
+      "metadata_sha256": "bd10f0196621464996f16dc7afb4a36ea215792b98261f0e1845c11bbe1664db",
+      "raw": 372,
+      "kept": 242,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            60
+          ],
+          [
+            331,
+            371
+          ]
+        ],
+        "lost_picture": [
+          [
+            193,
+            193
+          ],
+          [
+            263,
+            263
+          ]
+        ],
+        "stationary_pause": [
+          [
+            303,
+            328
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 2
+      },
+      "internal_idle_before": 35,
+      "internal_idle_kept": 9,
+      "slow_while_commanded": 6,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.0731668472290039,
+      "observed_hz": 18.16416781461657,
+      "forward_distance_m": 2.651992589235306,
+      "actions_kept": {
+        "0,0.2,0,0": 22,
+        "0.2,0.2,0,0": 6,
+        "0.2,0,0,0": 175,
+        "0.2,-0.2,0,0": 30,
+        "0,0,0,0": 9
+      }
+    },
+    "trial_40": {
+      "log_sha256": "a45c3a055d28f6138dafb14bcf6886d887310d9f3823700135b0acd300848cc8",
+      "metadata_sha256": "e5a8bf3b0e051d3fea93d8ad38426cc5d4ff5c45293583ba8e5097a21a568a19",
+      "raw": 306,
+      "kept": 251,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            20
+          ],
+          [
+            285,
+            305
+          ]
+        ],
+        "stationary_pause": [
+          [
+            219,
+            222
+          ],
+          [
+            271,
+            279
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 37,
+      "internal_idle_kept": 24,
+      "slow_while_commanded": 18,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06250691413879395,
+      "observed_hz": 18.207891071365996,
+      "forward_distance_m": 2.6727867275476456,
+      "actions_kept": {
+        "0.2,0,0,0": 179,
+        "0.2,0.2,0,0": 24,
+        "0.2,-0.2,0,0": 19,
+        "0,0,0,0": 24,
+        "0,0.2,0,0": 5
+      }
+    },
+    "trial_41": {
+      "log_sha256": "c154f872cd322af4ae87e44fc9073d71cac82567cdd091452cc7100a6d59978a",
+      "metadata_sha256": "1fb34682a8c57145079cfaa6daed7ffbda7269f54ee053becff26edadf9a19df",
+      "raw": 309,
+      "kept": 269,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            6
+          ],
+          [
+            276,
+            308
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 25,
+      "internal_idle_kept": 25,
+      "slow_while_commanded": 15,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06248283386230469,
+      "observed_hz": 18.23598593233302,
+      "forward_distance_m": 2.4349584579467773,
+      "actions_kept": {
+        "0.2,0,0,0": 172,
+        "0,0,0,0": 25,
+        "0,0.2,0,0": 27,
+        "0.2,0.2,0,0": 18,
+        "0.2,-0.2,0,0": 27
+      }
+    },
+    "trial_42": {
+      "log_sha256": "97387b5263e3474d0269fabae10f878c5745e2ebbd11a6a931b36be2782268b3",
+      "metadata_sha256": "a50b10324d294946105de47aa47637e51cad247c9bffd09dbad32c08ce3ffa9e",
+      "raw": 286,
+      "kept": 253,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            10
+          ],
+          [
+            264,
+            285
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 14,
+      "internal_idle_kept": 14,
+      "slow_while_commanded": 7,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062480926513671875,
+      "observed_hz": 18.14834994661967,
+      "forward_distance_m": 2.6950228214263916,
+      "actions_kept": {
+        "0.2,0,0,0": 201,
+        "0.2,0.2,0,0": 4,
+        "0,0.2,0,0": 12,
+        "0,0,0,0": 14,
+        "0.2,-0.2,0,0": 22
+      }
+    },
+    "trial_43": {
+      "log_sha256": "53c22b0778a921e5ca904e1b068e4bc4bed979be00bd55b919c21b6e7964e3b9",
+      "metadata_sha256": "4cb9f0c20670afb062ab763ed6d9d01631b5344d774371789373285fdcfe544a",
+      "raw": 256,
+      "kept": 230,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            12
+          ],
+          [
+            243,
+            255
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06244373321533203,
+      "observed_hz": 18.176013486529616,
+      "forward_distance_m": 2.623502492904663,
+      "actions_kept": {
+        "0.2,0,0,0": 164,
+        "0.2,0.2,0,0": 27,
+        "0.2,-0.2,0,0": 39
+      }
+    },
+    "trial_44": {
+      "log_sha256": "1b78023b40b33532780171ec882bc8ecf34167bd32951e1e9405421c4fd4531c",
+      "metadata_sha256": "4812b17b137ef713fbd2dcf0980beaf58576e681dea1f8bdf40994cad8c5f51e",
+      "raw": 255,
+      "kept": 226,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            11
+          ],
+          [
+            238,
+            254
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06248116493225098,
+      "observed_hz": 18.177285179509596,
+      "forward_distance_m": 2.6359825804829597,
+      "actions_kept": {
+        "0.2,0,0,0": 162,
+        "0.2,0.2,0,0": 23,
+        "0.2,-0.2,0,0": 41
+      }
+    },
+    "trial_45": {
+      "log_sha256": "78425c264f5a19d4940a1535b81a009b32f8e6b42f1f9bc6ddac9860d4a0b4a0",
+      "metadata_sha256": "9dce156cb2fa6c0be80abed7d608f3a2dec347015adc127b79888fcd7bcfe939",
+      "raw": 245,
+      "kept": 220,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            7
+          ],
+          [
+            229,
+            244
+          ]
+        ],
+        "reviewed_severe_tearing": [
+          [
+            164,
+            164
+          ]
+        ]
+      },
+      "image_issues": {
+        "reviewed_severe_tearing": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06248903274536133,
+      "observed_hz": 18.221049578993608,
+      "forward_distance_m": 2.591032534837723,
+      "actions_kept": {
+        "0.2,0,0,0": 166,
+        "0.2,0.2,0,0": 19,
+        "0.2,-0.2,0,0": 35
+      }
+    },
+    "trial_46": {
+      "log_sha256": "1fdd614764415e526e646438d7dd8d15136d55feb839a0c06b63f9cb5d3a8009",
+      "metadata_sha256": "ad279f315115ddec2ab7c99c5add2c2a9d0de1ece90d0bd6630418d6e1005dc2",
+      "raw": 457,
+      "kept": 412,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            10
+          ],
+          [
+            430,
+            456
+          ]
+        ],
+        "stationary_pause": [
+          [
+            415,
+            421
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 15,
+      "internal_idle_kept": 8,
+      "slow_while_commanded": 7,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06250882148742676,
+      "observed_hz": 18.1171792653402,
+      "forward_distance_m": 2.759696964174509,
+      "actions_kept": {
+        "0.2,0,0,0": 205,
+        "0.2,0.2,0,0": 39,
+        "0,0.2,0,0": 25,
+        "0.2,-0.2,0,0": 10,
+        "0,-0.2,0,0": 125,
+        "0,0,0,0": 8
+      }
+    },
+    "trial_47": {
+      "log_sha256": "1a8a751ab34cf4757b269dacbb647e566a4550ee23b72250883df705219fb4fd",
+      "metadata_sha256": "54df3bf9f85d54065f07d4d5b74c737ab5db20ea1baf2fc40276f26d7b0c1e5a",
+      "raw": 365,
+      "kept": 349,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            7
+          ],
+          [
+            357,
+            364
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06248283386230469,
+      "observed_hz": 18.205148202486747,
+      "forward_distance_m": 2.7809168696403503,
+      "actions_kept": {
+        "0.2,0,0,0": 142,
+        "0.2,0.2,0,0": 59,
+        "0,0.2,0,0": 13,
+        "0.2,-0.2,0,0": 52,
+        "0,-0.2,0,0": 83
+      }
+    },
+    "trial_48": {
+      "log_sha256": "83ece8366874367c73bbc62d1af380dfa75e80f2df8154313b456bc61ba99ee2",
+      "metadata_sha256": "ce131eceb4919382a11fa43db3c4a8c65f197f6a44a84902ccfce2c4c305665f",
+      "raw": 415,
+      "kept": 400,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ],
+          [
+            406,
+            414
+          ]
+        ],
+        "lost_picture": [
+          [
+            168,
+            168
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062480926513671875,
+      "observed_hz": 18.26252478577888,
+      "forward_distance_m": 2.9091750606894493,
+      "actions_kept": {
+        "0.2,0,0,0": 234,
+        "0,0.2,0,0": 30,
+        "0.2,0.2,0,0": 20,
+        "0.2,-0.2,0,0": 18,
+        "0,-0.2,0,0": 98
+      }
+    },
+    "trial_49": {
+      "log_sha256": "d4a6d6ece06cb2a325372d972584d5df60b2dcbb3df40a1a9dd6effbcce16ea6",
+      "metadata_sha256": "2c0bb8b5983e98122bd418bb8ee11cd16f69d87fbe8c0527e4d2c33cf0e5412b",
+      "raw": 362,
+      "kept": 327,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            3
+          ],
+          [
+            332,
+            361
+          ]
+        ],
+        "reviewed_severe_tearing": [
+          [
+            213,
+            213
+          ]
+        ]
+      },
+      "image_issues": {
+        "reviewed_severe_tearing": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062381744384765625,
+      "observed_hz": 18.18258539792161,
+      "forward_distance_m": 2.7807726711034775,
+      "actions_kept": {
+        "0.2,0,0,0": 128,
+        "0.2,0.2,0,0": 44,
+        "0,0.2,0,0": 12,
+        "0.2,-0.2,0,0": 87,
+        "0,-0.2,0,0": 56
+      }
+    },
+    "trial_50": {
+      "log_sha256": "44c5ac5cbc68ff26f10d815f1391206a72933bbe582bdbeb5f70c57939b6444b",
+      "metadata_sha256": "c617ada2d42f25806f24c2490dca955738e37f7fe8c347aa4982230fd176e851",
+      "raw": 315,
+      "kept": 292,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            293,
+            314
+          ]
+        ],
+        "reviewed_severe_tearing": [
+          [
+            196,
+            196
+          ]
+        ]
+      },
+      "image_issues": {
+        "reviewed_severe_tearing": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062487125396728516,
+      "observed_hz": 18.203871497155333,
+      "forward_distance_m": 2.9175060158595443,
+      "actions_kept": {
+        "0.2,0,0,0": 134,
+        "0.2,0.2,0,0": 49,
+        "0,0.2,0,0": 14,
+        "0.2,-0.2,0,0": 95
+      }
+    },
+    "trial_51": {
+      "log_sha256": "8fb2504fc9f73daca2cca7f4ade4da7d3796b33ea87f1df700c779a41f5af8a8",
+      "metadata_sha256": "f73fc2a497d241351ddcdf6bfc63ed5092f30e5e0352839ffbc6239ee1a84d8f",
+      "raw": 326,
+      "kept": 299,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ],
+          [
+            304,
+            325
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 10,
+      "internal_idle_kept": 10,
+      "slow_while_commanded": 8,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062394142150878906,
+      "observed_hz": 18.187440596236367,
+      "forward_distance_m": 2.7190395444631577,
+      "actions_kept": {
+        "0.2,0,0,0": 99,
+        "0.2,0.2,0,0": 54,
+        "0,0.2,0,0": 14,
+        "0.2,-0.2,0,0": 99,
+        "0,-0.2,0,0": 23,
+        "0,0,0,0": 10
+      }
+    },
+    "trial_52": {
+      "log_sha256": "f0eba99345de8432755fd808a6e8e3664c4e94de7d9e86fdc182386d704cc9fc",
+      "metadata_sha256": "0dc7db119abb3c08ffe000cf5b5d85c729f4af95a6cadd0e15e300f64e43482d",
+      "raw": 312,
+      "kept": 293,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            3
+          ],
+          [
+            306,
+            311
+          ]
+        ],
+        "stationary_pause": [
+          [
+            292,
+            300
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 17,
+      "internal_idle_kept": 8,
+      "slow_while_commanded": 9,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062403202056884766,
+      "observed_hz": 18.216788389037397,
+      "forward_distance_m": 2.8843106143176556,
+      "actions_kept": {
+        "0.2,0,0,0": 119,
+        "0.2,0.2,0,0": 64,
+        "0.2,-0.2,0,0": 86,
+        "0,-0.2,0,0": 16,
+        "0,0,0,0": 8
+      }
+    },
+    "trial_53": {
+      "log_sha256": "8401bfbbc1f5afa12654606d84f0a1a2e87f7fed6a33c2419af3e4dc0b5013d5",
+      "metadata_sha256": "97f4e9be362fdf3d04091295bc937c4451882d1862725a30638d6850f426a9af",
+      "raw": 321,
+      "kept": 307,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            309,
+            320
+          ]
+        ],
+        "lost_picture": [
+          [
+            247,
+            247
+          ]
+        ],
+        "reviewed_severe_tearing": [
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      "image_issues": {
+        "reviewed_severe_tearing": 1,
+        "lost_picture": 1
+      },
+      "internal_idle_before": 1,
+      "internal_idle_kept": 1,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06244301795959473,
+      "observed_hz": 18.193292514802767,
+      "forward_distance_m": 2.775727078318596,
+      "actions_kept": {
+        "0.2,0,0,0": 107,
+        "0.2,0.2,0,0": 74,
+        "0.2,-0.2,0,0": 88,
+        "0,-0.2,0,0": 18,
+        "-0.2,-0.2,0,0": 9,
+        "0,0,0,0": 1,
+        "0,0.2,0,0": 10
+      }
+    },
+    "trial_54": {
+      "log_sha256": "035b3265474d956a8dae5e093bca3be7c4c5aca1fb37a6731e1602a905b68862",
+      "metadata_sha256": "1e3febaac4f6e787eb12e23e1d2e89f31f16cbaea870350b2de17a1a4aa45ac2",
+      "raw": 284,
+      "kept": 236,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            2
+          ],
+          [
+            239,
+            283
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062367916107177734,
+      "observed_hz": 18.15176792661902,
+      "forward_distance_m": 2.575437068939209,
+      "actions_kept": {
+        "0.2,0,0,0": 132,
+        "0.2,0.2,0,0": 42,
+        "0.2,-0.2,0,0": 62
+      }
+    },
+    "trial_55": {
+      "log_sha256": "34bf35d4a8f490549f0b848d74936d95cfbafa8615176b7f97816f6f2c9a6fea",
+      "metadata_sha256": "1ec482fa20112856ec0b82f6df547d8ad52c1b5af9e9d89dd9757eb28c25a97d",
+      "raw": 277,
+      "kept": 259,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            260,
+            276
+          ]
+        ],
+        "reviewed_severe_tearing": [
+          [
+            121,
+            121
+          ]
+        ]
+      },
+      "image_issues": {
+        "reviewed_severe_tearing": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.062415122985839844,
+      "observed_hz": 18.190810719245682,
+      "forward_distance_m": 2.803467090241611,
+      "actions_kept": {
+        "0.2,0,0,0": 136,
+        "0.2,0.2,0,0": 30,
+        "0.2,-0.2,0,0": 93
+      }
+    },
+    "trial_56": {
+      "log_sha256": "602d4f09305c9a67770d07a7e101a4ea2c886496b4e4660564da10b5572c59ab",
+      "metadata_sha256": "bc32a55708f71ef1e54252c636967ff9c3f4c02de5a06cd777c18569e61ab9b3",
+      "raw": 262,
+      "kept": 250,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ],
+          [
+            255,
+            261
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06233692169189453,
+      "observed_hz": 18.07706323085446,
+      "forward_distance_m": 2.6300942450761795,
+      "actions_kept": {
+        "0.2,0,0,0": 169,
+        "0.2,0.2,0,0": 18,
+        "0.2,-0.2,0,0": 63
+      }
+    },
+    "trial_57": {
+      "log_sha256": "fcad6ad9009998dd79a89a891c70a83a2a8557a1464ebc1e31172d97df3a2c12",
+      "metadata_sha256": "681b8ee96c0ed01b748972ce29842be409eb6271b571cc50b139b5dcc418b3fe",
+      "raw": 264,
+      "kept": 254,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ],
+          [
+            259,
+            263
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06237077713012695,
+      "observed_hz": 18.11040097975602,
+      "forward_distance_m": 2.8130555637180805,
+      "actions_kept": {
+        "0.2,0,0,0": 169,
+        "0.2,0.2,0,0": 25,
+        "0.2,-0.2,0,0": 60
+      }
+    },
+    "trial_58": {
+      "log_sha256": "d34cec4e5cf9b2b8083a018a1a05827e260c9fcdb9eae5f86923204a1143f52a",
+      "metadata_sha256": "15341c047dc5242368ff2c0f55b1fd03c3bf3020fba0e9a448348f3bdeedfeee",
+      "raw": 255,
+      "kept": 243,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            3
+          ]
+        ],
+        "lost_picture": [
+          [
+            148,
+            148
+          ],
+          [
+            249,
+            254
+          ]
+        ],
+        "reviewed_severe_tearing": [
+          [
+            248,
+            248
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 7,
+        "reviewed_severe_tearing": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06243705749511719,
+      "observed_hz": 18.255119420180705,
+      "forward_distance_m": 2.480554148554802,
+      "actions_kept": {
+        "0.2,0,0,0": 172,
+        "0.2,0.2,0,0": 11,
+        "0.2,-0.2,0,0": 60
+      }
+    },
+    "trial_59": {
+      "log_sha256": "0ef06d251fb1ec4209358ebb80abba8cd85c2320de29b88a790632c5db915df2",
+      "metadata_sha256": "3facd8d7479aee9ae0ec9f237cd825d7a92b0ace0ce5b61052b01f9ec6a434c7",
+      "raw": 281,
+      "kept": 241,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ],
+          [
+            248,
+            280
+          ]
+        ],
+        "lost_picture": [
+          [
+            61,
+            61
+          ]
+        ],
+        "reviewed_severe_tearing": [
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      "image_issues": {
+        "reviewed_severe_tearing": 1,
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06245112419128418,
+      "observed_hz": 18.23103221422077,
+      "forward_distance_m": 2.6609119325876236,
+      "actions_kept": {
+        "0.2,0,0,0": 128,
+        "0.2,0.2,0,0": 51,
+        "0.2,-0.2,0,0": 62
+      }
+    },
+    "trial_60": {
+      "log_sha256": "3691d629130f8e4261824675bee5c35c62eaac2ce370110d4391c8f49c225465",
+      "metadata_sha256": "718a0806b708a82dfea6f46fee645e3d952b0853b4872a5f7cbcd1f5e3542566",
+      "raw": 243,
+      "kept": 224,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            6
+          ],
+          [
+            240,
+            242
+          ]
+        ],
+        "lost_picture": [
+          [
+            34,
+            34
+          ],
+          [
+            203,
+            203
+          ]
+        ],
+        "repeated_image": [
+          [
+            67,
+            67
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            99,
+            99
+          ],
+          [
+            104,
+            104
+          ],
+          [
+            136,
+            136
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            173,
+            173
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 2,
+        "repeated_image": 7
+      },
+      "internal_idle_before": 1,
+      "internal_idle_kept": 1,
+      "slow_while_commanded": 3,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06746459007263184,
+      "observed_hz": 16.051902938751574,
+      "forward_distance_m": 3.0002942960709333,
+      "actions_kept": {
+        "0.2,0,0,0": 141,
+        "0.2,0.2,0,0": 43,
+        "0.2,-0.2,0,0": 38,
+        "0,0,0,0": 1,
+        "0,-0.2,0,0": 1
+      }
+    },
+    "trial_61": {
+      "log_sha256": "a3cb9151c4e919278be9c796b8aef33cf47a41775437e41eaf9f00b14250aead",
+      "metadata_sha256": "28b0aa09c87af7044b567b03a75efdc3116b0a85d8ae4c20050821c415d043fb",
+      "raw": 277,
+      "kept": 256,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            10
+          ],
+          [
+            273,
+            276
+          ]
+        ],
+        "lost_picture": [
+          [
+            171,
+            171
+          ]
+        ],
+        "repeated_image": [
+          [
+            20,
+            20
+          ],
+          [
+            51,
+            51
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            114,
+            114
+          ],
+          [
+            152,
+            152
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 5,
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06699466705322266,
+      "observed_hz": 16.06939858366158,
+      "forward_distance_m": 3.174283653497696,
+      "actions_kept": {
+        "0.2,0,0,0": 196,
+        "0.2,0.2,0,0": 24,
+        "0.2,-0.2,0,0": 36
+      }
+    },
+    "trial_62": {
+      "log_sha256": "37f7f03be44e4058bad3d2b2593a92a9e2bdcbbbdff82bee86ee1bf041ea2be7",
+      "metadata_sha256": "9bff98fa2f1593b093b0ed30792593cfb897d294007081aa7356c1ddcceeef99",
+      "raw": 277,
+      "kept": 273,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            276,
+            276
+          ]
+        ],
+        "repeated_image": [
+          [
+            226,
+            226
+          ],
+          [
+            232,
+            232
+          ],
+          [
+            263,
+            263
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 3
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06443452835083008,
+      "observed_hz": 16.07593010921773,
+      "forward_distance_m": 3.225152365863323,
+      "actions_kept": {
+        "0.2,0,0,0": 171,
+        "0.2,-0.2,0,0": 44,
+        "0.2,0.2,0,0": 57,
+        "0,0.2,0,0": 1
+      }
+    },
+    "trial_63": {
+      "log_sha256": "3d6777a16573d198d54f6ac69f624362124815cc214fe772949248d338788827",
+      "metadata_sha256": "6fd41a1683374d7425b71fea7e22b2a70a636d8926ba476fb6b81b055dec3392",
+      "raw": 255,
+      "kept": 242,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            247,
+            254
+          ]
+        ],
+        "repeated_image": [
+          [
+            55,
+            55
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            93,
+            93
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            193,
+            193
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 5
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06474900245666504,
+      "observed_hz": 16.049990669987125,
+      "forward_distance_m": 3.184190832078457,
+      "actions_kept": {
+        "0.2,0,0,0": 141,
+        "0.2,-0.2,0,0": 42,
+        "0.2,0.2,0,0": 56,
+        "0,0.2,0,0": 3
+      }
+    },
+    "trial_64": {
+      "log_sha256": "3d7b8c5930f22c6d76629787732c4e0b17a241048f2ac23745b5389ed78add9b",
+      "metadata_sha256": "5642ae11568b34b756912232ee89757684191c61462fa8b85a7dd18f23ae9d14",
+      "raw": 242,
+      "kept": 241,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            241,
+            241
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06470155715942383,
+      "observed_hz": 16.057973630843275,
+      "forward_distance_m": 2.9499015863984823,
+      "actions_kept": {
+        "0.2,0,0,0": 172,
+        "0,-0.2,0,0": 10,
+        "0.2,-0.2,0,0": 31,
+        "0.2,0.2,0,0": 28
+      }
+    },
+    "trial_65": {
+      "log_sha256": "aeee468067c782d31eaade5e79045789d2a8624b52e476a4355425d783ac8684",
+      "metadata_sha256": "711715a1bead05d2688954b147a6a8bc03e302183ebf934c131fb24c30f41d7b",
+      "raw": 264,
+      "kept": 239,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            20
+          ]
+        ],
+        "lost_picture": [
+          [
+            251,
+            251
+          ]
+        ],
+        "repeated_image": [
+          [
+            205,
+            205
+          ],
+          [
+            211,
+            211
+          ],
+          [
+            236,
+            236
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 3,
+        "lost_picture": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.0722343921661377,
+      "observed_hz": 16.045512562744264,
+      "forward_distance_m": 2.985073685646057,
+      "actions_kept": {
+        "0.2,0,0,0": 171,
+        "0.2,-0.2,0,0": 36,
+        "0.2,0.2,0,0": 32
+      }
+    },
+    "trial_66": {
+      "log_sha256": "055f40aded78e0735b76992a1664cad29e5841254a3cdc64a6d94f796676a0ce",
+      "metadata_sha256": "b1dca575503d63c441b46eca50d70bd928464e9cc1674181b2fb8e16e30c36a6",
+      "raw": 246,
+      "kept": 235,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            2
+          ],
+          [
+            243,
+            245
+          ]
+        ],
+        "repeated_image": [
+          [
+            14,
+            14
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            158,
+            158
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 5
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06437468528747559,
+      "observed_hz": 16.043196915597992,
+      "forward_distance_m": 2.8989257141947746,
+      "actions_kept": {
+        "0.2,0,0,0": 141,
+        "0.2,0.2,0,0": 43,
+        "0.2,-0.2,0,0": 51
+      }
+    },
+    "trial_67": {
+      "log_sha256": "5bb8707a278c7afd2ed3c5c7e2e046ab8d2e2f251a45813ff2ea4c5cf8cef861",
+      "metadata_sha256": "fdd7841d4b22f2ab3b63b47400739898deb3eaefb6ab55ade0bb4d632ddc3e3b",
+      "raw": 291,
+      "kept": 274,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ],
+          [
+            285,
+            290
+          ]
+        ],
+        "lost_picture": [
+          [
+            134,
+            134
+          ],
+          [
+            146,
+            147
+          ]
+        ],
+        "repeated_image": [
+          [
+            158,
+            158
+          ],
+          [
+            259,
+            259
+          ],
+          [
+            265,
+            265
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 3,
+        "repeated_image": 3
+      },
+      "internal_idle_before": 8,
+      "internal_idle_kept": 8,
+      "slow_while_commanded": 6,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06702232360839844,
+      "observed_hz": 16.049075001352435,
+      "forward_distance_m": 3.0296316668391228,
+      "actions_kept": {
+        "0,0.2,0,0": 19,
+        "0,0,0,0": 8,
+        "0.2,0,0,0": 184,
+        "0.2,0.2,0,0": 30,
+        "0.2,-0.2,0,0": 33
+      }
+    },
+    "trial_68": {
+      "log_sha256": "4691dda07a96276f7a7ae83b11caab601f4bbcb442dcfc983d46ad249c3f5d92",
+      "metadata_sha256": "3642505c67734b1911ee95a82c24ef6099a9d2bd78b94e8e990b435a5d469348",
+      "raw": 271,
+      "kept": 258,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            7
+          ],
+          [
+            267,
+            270
+          ]
+        ],
+        "repeated_image": [
+          [
+            261,
+            261
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 1
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06577110290527344,
+      "observed_hz": 16.01499160885332,
+      "forward_distance_m": 3.230848491191864,
+      "actions_kept": {
+        "0.2,0,0,0": 253,
+        "0.2,-0.2,0,0": 5
+      }
+    },
+    "trial_69": {
+      "log_sha256": "5efab2d73bf6a8fd674af384faa4ad3d4fd94b8be4458366815d754bc1d1cd41",
+      "metadata_sha256": "c1b18f6f6214d143bab199ed942ca13eabcd8d605b93383e7ebd5f8e7269dcc0",
+      "raw": 250,
+      "kept": 233,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            9
+          ],
+          [
+            243,
+            249
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06436681747436523,
+      "observed_hz": 16.05278908649437,
+      "forward_distance_m": 2.9390780851244926,
+      "actions_kept": {
+        "0.2,0,0,0": 170,
+        "0.2,0.2,0,0": 25,
+        "0.2,-0.2,0,0": 38
+      }
+    },
+    "trial_70": {
+      "log_sha256": "7b838f891b7879979697f408bf4a1a1b9245b9fdfdb4622bd3fbb51484e53af8",
+      "metadata_sha256": "23976e39b97d58a63b0554709e5a37ced7caa0533e7a54605a19e2047c634124",
+      "raw": 227,
+      "kept": 211,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            0
+          ],
+          [
+            219,
+            226
+          ]
+        ],
+        "lost_picture": [
+          [
+            206,
+            208
+          ]
+        ],
+        "repeated_image": [
+          [
+            138,
+            138
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 4,
+        "lost_picture": 3
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06426358222961426,
+      "observed_hz": 16.079290006150387,
+      "forward_distance_m": 2.893727295100689,
+      "actions_kept": {
+        "0.2,0,0,0": 150,
+        "0.2,0.2,0,0": 35,
+        "0.2,-0.2,0,0": 26
+      }
+    },
+    "trial_71": {
+      "log_sha256": "a54db17a2c347347bf6aca1ca82e9ae30b28016a226b5bca1a2d5c5b73fbcb95",
+      "metadata_sha256": "cc28eee66d780ea4094808048aa752784dadd26b340fe031271208700f99313b",
+      "raw": 264,
+      "kept": 239,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            15
+          ],
+          [
+            260,
+            263
+          ]
+        ],
+        "repeated_image": [
+          [
+            47,
+            47
+          ],
+          [
+            122,
+            122
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            160,
+            160
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 5
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 3,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06513547897338867,
+      "observed_hz": 16.062163886055377,
+      "forward_distance_m": 3.086283525452018,
+      "actions_kept": {
+        "0.2,0,0,0": 180,
+        "0.2,-0.2,0,0": 35,
+        "0.2,0.2,0,0": 24
+      }
+    },
+    "trial_72": {
+      "log_sha256": "e902ee28789da0ed038f3ede2cadbbb7c8f4c9137694cd2ba67093ee9d7cdaaf",
+      "metadata_sha256": "99cb079f6a29868b2f3f7caf530031743e5cba06df094ae7313ee8af8d446161",
+      "raw": 252,
+      "kept": 231,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            9
+          ],
+          [
+            246,
+            250
+          ]
+        ],
+        "repeated_image": [
+          [
+            18,
+            18
+          ],
+          [
+            24,
+            24
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            125,
+            125
+          ],
+          [
+            225,
+            225
+          ],
+          [
+            251,
+            251
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 6
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 3,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06499385833740234,
+      "observed_hz": 16.07272159004494,
+      "forward_distance_m": 2.970045804977417,
+      "actions_kept": {
+        "0,-0.2,0,0": 3,
+        "0.2,-0.2,0,0": 47,
+        "0.2,0,0,0": 120,
+        "0.2,0.2,0,0": 61
+      }
+    },
+    "trial_73": {
+      "log_sha256": "c67851771ed29c525d3c089aa006c315d88b8b6c59f26f7f783716ca6f8ea944",
+      "metadata_sha256": "ca6f2337eade865b9fcf6b9cdb884bcbf8b832f219474c6e679f867a8a137223",
+      "raw": 241,
+      "kept": 221,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            7
+          ],
+          [
+            231,
+            240
+          ]
+        ],
+        "repeated_image": [
+          [
+            10,
+            10
+          ],
+          [
+            149,
+            149
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 2
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 3,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06428766250610352,
+      "observed_hz": 16.080022665284634,
+      "forward_distance_m": 2.8357955012470484,
+      "actions_kept": {
+        "0.2,0,0,0": 156,
+        "0.2,-0.2,0,0": 16,
+        "0.2,0.2,0,0": 49
+      }
+    },
+    "trial_74": {
+      "log_sha256": "d407a0a8421a2a254a125d8a1e010ca0ef7ef244e4ee12658643e01ab6ab24c9",
+      "metadata_sha256": "ff0e83f7b3987203bc174103e43ed947b88bce58def19f1b9f80a28cfcd6a1cb",
+      "raw": 264,
+      "kept": 245,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            5
+          ],
+          [
+            259,
+            263
+          ]
+        ],
+        "lost_picture": [
+          [
+            181,
+            181
+          ],
+          [
+            196,
+            196
+          ]
+        ],
+        "repeated_image": [
+          [
+            100,
+            100
+          ],
+          [
+            106,
+            106
+          ],
+          [
+            132,
+            132
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            169,
+            169
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 6,
+        "lost_picture": 2
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06646323204040527,
+      "observed_hz": 16.068433605658644,
+      "forward_distance_m": 3.0701541025191545,
+      "actions_kept": {
+        "0.2,0,0,0": 181,
+        "0.2,-0.2,0,0": 23,
+        "0.2,0.2,0,0": 41
+      }
+    },
+    "trial_75": {
+      "log_sha256": "0612196301935acd3180d8e4e77d42dd85dd83f4d6637fbc0fe3e57841ac44ee",
+      "metadata_sha256": "8babd3b4d4678adf87a15397a3dc273d3bb5fd845e23531e2718f754d90e9a16",
+      "raw": 246,
+      "kept": 243,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            85,
+            85
+          ],
+          [
+            215,
+            215
+          ]
+        ],
+        "reviewed_severe_corruption": [
+          [
+            113,
+            113
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 2
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06066012382507324,
+      "observed_hz": 17.55234084024001,
+      "forward_distance_m": 2.804293544963002,
+      "actions_kept": {
+        "0.2,0,0,0": 132,
+        "0.2,-0.2,0,0": 74,
+        "0,-0.2,0,0": 2,
+        "0.2,0.2,0,0": 35
+      }
+    },
+    "trial_76": {
+      "log_sha256": "37c6bad37524fd2ea2109a80c8727723cdd27fb8f77f8ab4c5723a6f54af73eb",
+      "metadata_sha256": "0a783e1b308e36897caafb0cea60a85858f54cd03803e377cc7208f3c22b294d",
+      "raw": 269,
+      "kept": 255,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            6
+          ],
+          [
+            268,
+            268
+          ]
+        ],
+        "repeated_image": [
+          [
+            7,
+            7
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            105,
+            105
+          ],
+          [
+            120,
+            120
+          ],
+          [
+            244,
+            244
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 6
+      },
+      "internal_idle_before": 13,
+      "internal_idle_kept": 13,
+      "slow_while_commanded": 6,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        183
+      ],
+      "max_interval_s": 0.12446475028991699,
+      "observed_hz": 17.784095479415456,
+      "forward_distance_m": 2.722246304154396,
+      "actions_kept": {
+        "0.2,0,0,0": 177,
+        "0,0,0,0": 13,
+        "0,-0.2,0,0": 11,
+        "0.2,-0.2,0,0": 39,
+        "0.2,0.2,0,0": 15
+      }
+    },
+    "trial_77": {
+      "log_sha256": "de3bbd89554467a0c89c9746aabb3a6a364d8d8ab612ef8afd9ccbbaea43e13d",
+      "metadata_sha256": "d3a5e073f5adbe8184ee3b8243fbe85a6324560cb9c8067a050514e0529264aa",
+      "raw": 272,
+      "kept": 265,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "image_issues": {},
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 3,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        92
+      ],
+      "max_interval_s": 0.10510087013244629,
+      "observed_hz": 17.663041105619826,
+      "forward_distance_m": 2.9880889942869544,
+      "actions_kept": {
+        "0.2,0,0,0": 136,
+        "0.2,-0.2,0,0": 65,
+        "0.2,0.2,0,0": 57,
+        "0,0.2,0,0": 7
+      }
+    },
+    "trial_78": {
+      "log_sha256": "54b83481d1cf08e0fa6d2443a7a2dfac87e001bb07d97ed72de8b3a8c5dd5ede",
+      "metadata_sha256": "e35fb6b26d268df627563ace58608f6fdac9bd6961c5cdfbc2ec4ae1a61f3ab2",
+      "raw": 308,
+      "kept": 275,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            24
+          ]
+        ],
+        "repeated_image": [
+          [
+            32,
+            32
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            236,
+            236
+          ],
+          [
+            274,
+            274
+          ]
+        ],
+        "reviewed_severe_corruption": [
+          [
+            172,
+            172
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 7
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        117,
+        159
+      ],
+      "max_interval_s": 0.12306332588195801,
+      "observed_hz": 17.406012805048288,
+      "forward_distance_m": 3.0584979658015072,
+      "actions_kept": {
+        "0.2,0,0,0": 195,
+        "0.2,-0.2,0,0": 36,
+        "0.2,0.2,0,0": 40,
+        "0,0.2,0,0": 4
+      }
+    },
+    "trial_79": {
+      "log_sha256": "4acb232adb1aa31af80d03b6146fed45abd452e6b75e6e044fa5b6a6fa40a0bd",
+      "metadata_sha256": "e1225ea455fd0c075376eea7f5fbc7b366cafd6f86e3ecd572e3075697d592e3",
+      "raw": 270,
+      "kept": 265,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            0
+          ]
+        ],
+        "repeated_image": [
+          [
+            60,
+            60
+          ],
+          [
+            94,
+            94
+          ],
+          [
+            114,
+            114
+          ],
+          [
+            163,
+            163
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 4
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07244110107421875,
+      "observed_hz": 17.6006500461533,
+      "forward_distance_m": 2.888191055506468,
+      "actions_kept": {
+        "0.2,0,0,0": 191,
+        "0.2,-0.2,0,0": 33,
+        "0.2,0.2,0,0": 32,
+        "0,0.2,0,0": 9
+      }
+    },
+    "trial_80": {
+      "log_sha256": "b22b5543b9dd6acd63f66ecb262a53468ff1997bdc15d858e6688a6348f8edc2",
+      "metadata_sha256": "bfd992474da31dd6d2c78c7b467b9918955222c17e826890515085eee6c5272c",
+      "raw": 257,
+      "kept": 253,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            1
+          ]
+        ],
+        "lost_picture": [
+          [
+            7,
+            7
+          ]
+        ],
+        "repeated_image": [
+          [
+            194,
+            194
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1,
+        "repeated_image": 1
+      },
+      "internal_idle_before": 8,
+      "internal_idle_kept": 7,
+      "slow_while_commanded": 8,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06958460807800293,
+      "observed_hz": 17.621620658227318,
+      "forward_distance_m": 2.712686188519001,
+      "actions_kept": {
+        "0.2,0,0,0": 199,
+        "0,0,0,0": 7,
+        "0.2,0.2,0,0": 40,
+        "0.2,-0.2,0,0": 7
+      }
+    },
+    "trial_81": {
+      "log_sha256": "3b06da0d7a152ae4099fd57c172d220a2593b410b34922142ce7a76b76a53afb",
+      "metadata_sha256": "76eba3a298198d8d8893d0b2160a7d6c6c2672ead9d589203c33ab400eec7690",
+      "raw": 238,
+      "kept": 234,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            56,
+            56
+          ],
+          [
+            76,
+            76
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            206,
+            206
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 4
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.08810853958129883,
+      "observed_hz": 17.518036774570167,
+      "forward_distance_m": 2.6567518077790737,
+      "actions_kept": {
+        "0.2,0,0,0": 193,
+        "0.2,0.2,0,0": 3,
+        "0.2,-0.2,0,0": 38
+      }
+    },
+    "trial_82": {
+      "log_sha256": "6ff2b6223ca8e4d60413693c1eca7f1c28c5616e347bb51c8565000915aef460",
+      "metadata_sha256": "3bb481cf6ed96f5bde1cf1096512f4e60472b8eb8260adcabad051704f9d04c7",
+      "raw": 284,
+      "kept": 276,
+      "excluded_ranges_inclusive": {
+        "lost_picture": [
+          [
+            128,
+            128
+          ],
+          [
+            139,
+            139
+          ]
+        ],
+        "repeated_image": [
+          [
+            13,
+            13
+          ],
+          [
+            108,
+            108
+          ],
+          [
+            122,
+            122
+          ],
+          [
+            191,
+            191
+          ],
+          [
+            217,
+            217
+          ]
+        ],
+        "reviewed_severe_corruption": [
+          [
+            137,
+            137
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 5,
+        "lost_picture": 2
+      },
+      "internal_idle_before": 4,
+      "internal_idle_kept": 4,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        204,
+        205,
+        231
+      ],
+      "max_interval_s": 0.1099092960357666,
+      "observed_hz": 17.47294624091385,
+      "forward_distance_m": 2.951030608266592,
+      "actions_kept": {
+        "0.2,0,0,0": 185,
+        "0.2,-0.2,0,0": 47,
+        "0,0,0,0": 4,
+        "0.2,0.2,0,0": 40
+      }
+    },
+    "trial_83": {
+      "log_sha256": "ceb69b80545d7b8f54b89854d5310a0f7abff25e580ac0ba830a3058ca2de632",
+      "metadata_sha256": "1566987e0d5be8745567e6507de3cd5a138394a77b33bbf63664e2b65dc030a6",
+      "raw": 290,
+      "kept": 275,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            5,
+            6
+          ]
+        ],
+        "lost_picture": [
+          [
+            0,
+            4
+          ]
+        ],
+        "repeated_image": [
+          [
+            68,
+            68
+          ],
+          [
+            88,
+            88
+          ],
+          [
+            108,
+            108
+          ],
+          [
+            123,
+            123
+          ],
+          [
+            177,
+            177
+          ],
+          [
+            212,
+            212
+          ],
+          [
+            223,
+            223
+          ],
+          [
+            281,
+            281
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 5,
+        "repeated_image": 8
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07616996765136719,
+      "observed_hz": 17.657905310459558,
+      "forward_distance_m": 3.0918809408321977,
+      "actions_kept": {
+        "0.2,0,0,0": 177,
+        "0.2,-0.2,0,0": 43,
+        "0.2,0.2,0,0": 42,
+        "0,0.2,0,0": 13
+      }
+    },
+    "trial_84": {
+      "log_sha256": "74f68d8da6c201644ee7d93521b9587179fbe4d7565068117072dcc20e3fb917",
+      "metadata_sha256": "bd216f09fe47080a716d71bbfae6a461edad59e3d37fcf3ebb82435cae2666e6",
+      "raw": 295,
+      "kept": 284,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            22,
+            22
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            112,
+            112
+          ],
+          [
+            224,
+            224
+          ],
+          [
+            230,
+            230
+          ],
+          [
+            235,
+            235
+          ],
+          [
+            265,
+            265
+          ],
+          [
+            271,
+            271
+          ],
+          [
+            279,
+            279
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 11
+      },
+      "internal_idle_before": 6,
+      "internal_idle_kept": 5,
+      "slow_while_commanded": 6,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        224
+      ],
+      "max_interval_s": 0.1155087947845459,
+      "observed_hz": 17.76107824277401,
+      "forward_distance_m": 3.1523419804871082,
+      "actions_kept": {
+        "0.2,0,0,0": 201,
+        "0.2,-0.2,0,0": 32,
+        "0,-0.2,0,0": 12,
+        "0.2,0.2,0,0": 26,
+        "0,0,0,0": 5,
+        "0,0.2,0,0": 8
+      }
+    },
+    "trial_85": {
+      "log_sha256": "d7342cdd5d956cd0a558c6a288f657f7d82ba3828099a944c6e658e76a67ebcb",
+      "metadata_sha256": "62e38438b5cab5123afc43d2583d4f23d2bf40ade27f34d78a5efc8d645e6c9a",
+      "raw": 299,
+      "kept": 281,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "repeated_image": [
+          [
+            2,
+            2
+          ],
+          [
+            71,
+            71
+          ],
+          [
+            77,
+            77
+          ],
+          [
+            91,
+            91
+          ],
+          [
+            112,
+            112
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            201,
+            201
+          ],
+          [
+            221,
+            221
+          ]
+        ],
+        "stationary_pause": [
+          [
+            20,
+            22
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 9
+      },
+      "internal_idle_before": 22,
+      "internal_idle_kept": 19,
+      "slow_while_commanded": 12,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        175
+      ],
+      "max_interval_s": 0.12990808486938477,
+      "observed_hz": 17.579046326548806,
+      "forward_distance_m": 2.9933077841997147,
+      "actions_kept": {
+        "0,0.2,0,0": 13,
+        "0,0,0,0": 19,
+        "0.2,0,0,0": 172,
+        "0.2,0.2,0,0": 44,
+        "0.2,-0.2,0,0": 33
+      }
+    },
+    "trial_86": {
+      "log_sha256": "733868623177bfaf7342c915355db0e731bb1e5cc8f6d01f6630b73a9bdb4a26",
+      "metadata_sha256": "7886607aba6453239fa2764828a151da4d4ab85b256f3810b74b985a25204226",
+      "raw": 252,
+      "kept": 245,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            20,
+            20
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            124,
+            124
+          ],
+          [
+            130,
+            130
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            230,
+            230
+          ]
+        ],
+        "reviewed_severe_corruption": [
+          [
+            206,
+            206
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 6
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 5,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        134,
+        148
+      ],
+      "max_interval_s": 0.11736655235290527,
+      "observed_hz": 17.399922772442537,
+      "forward_distance_m": 2.90361250936985,
+      "actions_kept": {
+        "0,-0.2,0,0": 9,
+        "0.2,-0.2,0,0": 38,
+        "0.2,0,0,0": 137,
+        "0.2,0.2,0,0": 61
+      }
+    },
+    "trial_87": {
+      "log_sha256": "3634acdb3c686d3f27abba8df393b74fde5f649ec59c85ea2691d0649941d110",
+      "metadata_sha256": "259b0828fae881384f27150b21c781ea5e13ce8a35eec369c49139162dc2b77c",
+      "raw": 283,
+      "kept": 276,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            278,
+            280
+          ],
+          [
+            282,
+            282
+          ]
+        ],
+        "repeated_image": [
+          [
+            157,
+            157
+          ],
+          [
+            226,
+            226
+          ],
+          [
+            281,
+            281
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 3
+      },
+      "internal_idle_before": 15,
+      "internal_idle_kept": 15,
+      "slow_while_commanded": 12,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.09147191047668457,
+      "observed_hz": 17.669672563605072,
+      "forward_distance_m": 3.0503249391913414,
+      "actions_kept": {
+        "0.2,0,0,0": 169,
+        "0.2,-0.2,0,0": 39,
+        "0.2,0.2,0,0": 50,
+        "0,0,0,0": 15,
+        "0,-0.2,0,0": 3
+      }
+    },
+    "trial_88": {
+      "log_sha256": "490e7a6ccbbbb5f03f165c0438f352b5c5b4078a085610e92cb5001574a760f5",
+      "metadata_sha256": "7a1fa717a8cff39f3b6d51d3708a6291902a22babfd3ee98a96e2d6e1f39698b",
+      "raw": 345,
+      "kept": 329,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            5
+          ],
+          [
+            343,
+            344
+          ]
+        ],
+        "repeated_image": [
+          [
+            48,
+            48
+          ],
+          [
+            97,
+            97
+          ],
+          [
+            132,
+            132
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            221,
+            221
+          ],
+          [
+            290,
+            290
+          ],
+          [
+            310,
+            310
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 8
+      },
+      "internal_idle_before": 17,
+      "internal_idle_kept": 16,
+      "slow_while_commanded": 9,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07866287231445312,
+      "observed_hz": 17.631561513881408,
+      "forward_distance_m": 3.228635512292385,
+      "actions_kept": {
+        "0.2,-0.2,0,0": 54,
+        "0.2,0,0,0": 169,
+        "0,0,0,0": 16,
+        "0,-0.2,0,0": 16,
+        "0.2,0.2,0,0": 63,
+        "0,0.2,0,0": 11
+      }
+    },
+    "trial_89": {
+      "log_sha256": "57f6367c953d00619587331bd236604247b95b6e92c8c380df1071c2a9ca6dbb",
+      "metadata_sha256": "0daad7382f9f969df5cf336c20b17ac8f577d493129adceff02314830ef4a614",
+      "raw": 304,
+      "kept": 294,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            73,
+            73
+          ],
+          [
+            94,
+            94
+          ],
+          [
+            108,
+            108
+          ],
+          [
+            246,
+            246
+          ],
+          [
+            266,
+            266
+          ],
+          [
+            295,
+            295
+          ]
+        ],
+        "stationary_pause": [
+          [
+            15,
+            18
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 6
+      },
+      "internal_idle_before": 13,
+      "internal_idle_kept": 9,
+      "slow_while_commanded": 8,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06474971771240234,
+      "observed_hz": 17.71754468724439,
+      "forward_distance_m": 3.016739599406719,
+      "actions_kept": {
+        "0.2,0,0,0": 147,
+        "0,0,0,0": 9,
+        "0,-0.2,0,0": 1,
+        "0.2,-0.2,0,0": 58,
+        "0.2,0.2,0,0": 79
+      }
+    },
+    "trial_90": {
+      "log_sha256": "15b622e9b3bfe28423e3736a285a21fd3ee1a325d8f13e88d8df50ebfe340c49",
+      "metadata_sha256": "e1237dbb62932b25b4e1d703ef09d9f046545daf7021df95e729423866d40d46",
+      "raw": 301,
+      "kept": 298,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            250,
+            250
+          ],
+          [
+            271,
+            271
+          ],
+          [
+            285,
+            285
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 3
+      },
+      "internal_idle_before": 15,
+      "internal_idle_kept": 15,
+      "slow_while_commanded": 9,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.09619379043579102,
+      "observed_hz": 17.58717259840363,
+      "forward_distance_m": 3.052659384906292,
+      "actions_kept": {
+        "0.2,0,0,0": 173,
+        "0,0,0,0": 15,
+        "0.2,0.2,0,0": 74,
+        "0,0.2,0,0": 3,
+        "0.2,-0.2,0,0": 33
+      }
+    },
+    "trial_91": {
+      "log_sha256": "8b7f272149a171f905536a859f50e65d75769852455c6ff4d3659e8dcb5526bd",
+      "metadata_sha256": "da594a2093b3a7144ee440a4b6db3407242723d4662ce80a1ee4d6dad06a6d53",
+      "raw": 282,
+      "kept": 267,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            79,
+            79
+          ],
+          [
+            93,
+            93
+          ],
+          [
+            99,
+            99
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            175,
+            175
+          ],
+          [
+            224,
+            224
+          ],
+          [
+            245,
+            245
+          ],
+          [
+            265,
+            265
+          ]
+        ],
+        "reviewed_severe_corruption": [
+          [
+            250,
+            250
+          ]
+        ],
+        "timing_gap": [
+          [
+            116,
+            117
+          ],
+          [
+            119,
+            120
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 10
+      },
+      "internal_idle_before": 4,
+      "internal_idle_kept": 4,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        116,
+        119
+      ],
+      "max_interval_s": 1.0990047454833984,
+      "observed_hz": 15.693760129427645,
+      "forward_distance_m": 3.0683942269533873,
+      "actions_kept": {
+        "0.2,0,0,0": 136,
+        "0.2,0.2,0,0": 92,
+        "0.2,-0.2,0,0": 12,
+        "0,-0.2,0,0": 7,
+        "0,0,0,0": 4,
+        "0,0.2,0,0": 16
+      }
+    },
+    "trial_92": {
+      "log_sha256": "4b205fc4f3da9099a2871af4ad89bef4b239a109135642630ab26e8843ed60ec",
+      "metadata_sha256": "fd592cdcf1bdea905213c9cefa5e4077b43eb2a36590feb4f0d5ed0b7a272da3",
+      "raw": 383,
+      "kept": 274,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            24,
+            24
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            134,
+            134
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            189,
+            189
+          ],
+          [
+            312,
+            312
+          ],
+          [
+            347,
+            347
+          ],
+          [
+            367,
+            367
+          ]
+        ],
+        "stationary_pause": [
+          [
+            28,
+            30
+          ],
+          [
+            32,
+            36
+          ]
+        ],
+        "yaw_command": [
+          [
+            0,
+            22
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            51,
+            66
+          ],
+          [
+            81,
+            89
+          ],
+          [
+            135,
+            135
+          ],
+          [
+            198,
+            199
+          ],
+          [
+            206,
+            210
+          ],
+          [
+            217,
+            219
+          ],
+          [
+            224,
+            232
+          ],
+          [
+            332,
+            334
+          ],
+          [
+            337,
+            346
+          ],
+          [
+            348,
+            350
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 9
+      },
+      "internal_idle_before": 14,
+      "internal_idle_kept": 5,
+      "slow_while_commanded": 23,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.08376073837280273,
+      "observed_hz": 17.5598604512974,
+      "forward_distance_m": 3.2804808728396893,
+      "actions_kept": {
+        "0,0,0,0": 5,
+        "0.2,0,0,0": 192,
+        "0.2,0.2,0,0": 42,
+        "0.2,-0.2,0,0": 33,
+        "0,0.2,0,0": 2
+      }
+    },
+    "trial_93": {
+      "log_sha256": "c83f95aac2842efef09ccd78686eeb638f5c9d18c74f2df37192cc7a606e2902",
+      "metadata_sha256": "110f762d077e7ead483405c5819bbf251322fbc2e0427464c6ba7a2ddde8cfc0",
+      "raw": 272,
+      "kept": 228,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            2
+          ]
+        ],
+        "repeated_image": [
+          [
+            4,
+            4
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            209,
+            209
+          ],
+          [
+            223,
+            223
+          ],
+          [
+            229,
+            229
+          ]
+        ],
+        "yaw_command": [
+          [
+            11,
+            13
+          ],
+          [
+            20,
+            23
+          ],
+          [
+            29,
+            32
+          ],
+          [
+            54,
+            55
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            88,
+            88
+          ],
+          [
+            97,
+            101
+          ],
+          [
+            119,
+            122
+          ],
+          [
+            140,
+            143
+          ],
+          [
+            172,
+            176
+          ],
+          [
+            189,
+            191
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 5
+      },
+      "internal_idle_before": 7,
+      "internal_idle_kept": 7,
+      "slow_while_commanded": 8,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [
+        140
+      ],
+      "max_interval_s": 0.10107922554016113,
+      "observed_hz": 17.481948299864122,
+      "forward_distance_m": 2.8022087048739195,
+      "actions_kept": {
+        "0,-0.2,0,0": 4,
+        "0.2,0,0,0": 178,
+        "0.2,-0.2,0,0": 24,
+        "0,0,0,0": 7,
+        "0.2,0.2,0,0": 15
+      }
+    },
+    "trial_94": {
+      "log_sha256": "d094a5fe6c0b48d64bb8614c4bfd28de427bc63959302b8b46ce199a5839b34b",
+      "metadata_sha256": "bd6c6e2217504492090dfde8888a05f6e120438c755f6ed52b550ee0ab713417",
+      "raw": 317,
+      "kept": 258,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            19
+          ]
+        ],
+        "lost_picture": [
+          [
+            3,
+            3
+          ]
+        ],
+        "repeated_image": [
+          [
+            59,
+            59
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            114,
+            114
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            278,
+            278
+          ]
+        ],
+        "yaw_command": [
+          [
+            35,
+            36
+          ],
+          [
+            42,
+            45
+          ],
+          [
+            60,
+            64
+          ],
+          [
+            76,
+            78
+          ],
+          [
+            105,
+            106
+          ],
+          [
+            170,
+            171
+          ],
+          [
+            185,
+            187
+          ],
+          [
+            221,
+            223
+          ],
+          [
+            275,
+            277
+          ],
+          [
+            279,
+            281
+          ],
+          [
+            286,
+            288
+          ]
+        ]
+      },
+      "image_issues": {
+        "lost_picture": 1,
+        "repeated_image": 6
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 3,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07855367660522461,
+      "observed_hz": 17.498642964064544,
+      "forward_distance_m": 3.1055602617561817,
+      "actions_kept": {
+        "0.2,0,0,0": 152,
+        "0.2,-0.2,0,0": 51,
+        "0.2,0.2,0,0": 41,
+        "0,-0.2,0,0": 14
+      }
+    },
+    "trial_95": {
+      "log_sha256": "eb09a30219393463e8ee5baf296f10f7804718506d292ed737288a42aa755580",
+      "metadata_sha256": "8162149a3e41e99dc829ff586205940b2b9787db1fef00b7a4d653f86b52f3cb",
+      "raw": 307,
+      "kept": 270,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            4
+          ]
+        ],
+        "repeated_image": [
+          [
+            19,
+            19
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            123,
+            123
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            192,
+            192
+          ],
+          [
+            227,
+            227
+          ]
+        ],
+        "yaw_command": [
+          [
+            29,
+            31
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            58,
+            59
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            81,
+            85
+          ],
+          [
+            116,
+            118
+          ],
+          [
+            216,
+            217
+          ],
+          [
+            222,
+            223
+          ],
+          [
+            245,
+            247
+          ],
+          [
+            251,
+            253
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 7
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06565618515014648,
+      "observed_hz": 17.69184019770311,
+      "forward_distance_m": 3.271147023886442,
+      "actions_kept": {
+        "0.2,0,0,0": 247,
+        "0.2,0.2,0,0": 10,
+        "0.2,-0.2,0,0": 13
+      }
+    },
+    "trial_96": {
+      "log_sha256": "7708bbcdaa6b29ee9bc638e063c4b219f4ea6a37ae043a08f0de75f38f50dfa0",
+      "metadata_sha256": "77f2bd832db48982b05bf3ad9512e0135b8dc94f06f37a1f9cdd7d1ec560982d",
+      "raw": 346,
+      "kept": 301,
+      "excluded_ranges_inclusive": {
+        "endpoint_idle": [
+          [
+            0,
+            0
+          ]
+        ],
+        "repeated_image": [
+          [
+            48,
+            48
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            103,
+            103
+          ],
+          [
+            276,
+            276
+          ],
+          [
+            331,
+            331
+          ]
+        ],
+        "stationary_pause": [
+          [
+            27,
+            47
+          ],
+          [
+            49,
+            52
+          ]
+        ],
+        "yaw_command": [
+          [
+            18,
+            20
+          ],
+          [
+            106,
+            108
+          ],
+          [
+            113,
+            115
+          ],
+          [
+            125,
+            127
+          ],
+          [
+            243,
+            244
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 5
+      },
+      "internal_idle_before": 43,
+      "internal_idle_kept": 17,
+      "slow_while_commanded": 7,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.07358455657958984,
+      "observed_hz": 17.659053007721262,
+      "forward_distance_m": 3.074083460494876,
+      "actions_kept": {
+        "0,-0.2,0,0": 6,
+        "0,0,0,0": 17,
+        "0.2,0,0,0": 197,
+        "0.2,-0.2,0,0": 37,
+        "0.2,0.2,0,0": 44
+      }
+    },
+    "trial_97": {
+      "log_sha256": "9f765fd286dee150ed0501ab1566d53c21517a3b8a10fd949e5fa976eab961ac",
+      "metadata_sha256": "2fe94fbdb1ec21120e0778edb314740c702acef75680c96a24b17d5b8e3a771c",
+      "raw": 275,
+      "kept": 263,
+      "excluded_ranges_inclusive": {
+        "repeated_image": [
+          [
+            130,
+            130
+          ],
+          [
+            226,
+            226
+          ],
+          [
+            240,
+            240
+          ]
+        ],
+        "yaw_command": [
+          [
+            167,
+            172
+          ],
+          [
+            196,
+            198
+          ]
+        ]
+      },
+      "image_issues": {
+        "repeated_image": 3
+      },
+      "internal_idle_before": 0,
+      "internal_idle_kept": 0,
+      "slow_while_commanded": 4,
+      "slow_commanded_intervals_over_half_second": [],
+      "near_frozen_intervals_over_quarter_second": [],
+      "timestamp_gaps_over_0.1s": [],
+      "max_interval_s": 0.06907534599304199,
+      "observed_hz": 17.550175430087528,
+      "forward_distance_m": 2.8902100902050734,
+      "actions_kept": {
+        "0.2,0,0,0": 157,
+        "0.2,0.2,0,0": 52,
+        "0.2,-0.2,0,0": 45,
+        "0,-0.2,0,0": 9
+      }
+    }
+  },
+  "excluded_counts": {
+    "endpoint_idle": 1689,
+    "lost_picture": 65,
+    "repeated_image": 278,
+    "stationary_pause": 100,
+    "reviewed_severe_tearing": 7,
+    "reviewed_severe_corruption": 5,
+    "timing_gap": 4,
+    "yaw_command": 209
+  },
+  "raw": 30817,
+  "kept": 28460
+}

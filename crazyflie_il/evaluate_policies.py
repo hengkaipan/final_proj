@@ -26,12 +26,14 @@ def summarize(confusion, actions):
     signed = np.sign(actions[:, 1])
     turning = signed != 0
     turns = support[turning].sum()
+    nonturns = support[~turning].sum()
     lateral_error = np.abs(actions[:, None, 1] - actions[None, :, 1])
     return {'frames': total, 'accuracy': float(confusion.trace() / total),
             'macro_recall': float(recall.mean()),
             'per_action_recall': [float(confusion[i, i] / s) if s else None for i, s in enumerate(support)],
             'turn_direction_accuracy': float((confusion * turning[:, None] *
                                               (signed[:, None] == signed[None, :])).sum() / turns) if turns else None,
+            'lateral_on_nonlateral': float(confusion[~turning][:, turning].sum() / nonturns) if nonturns else None,
             'lateral_mae_m_s': float((confusion * lateral_error).sum() / total),
             'confusion': confusion.tolist()}
 
@@ -128,12 +130,14 @@ def evaluate(checkpoints, data, manifest, split, device, batch_size, suite=False
         present = {int(k.split('_')[1]) for k in audit['trials']}
         if set(trial_numbers) - present:
             raise ValueError('Unknown holdout trial ID')
-    elif split == 'validation' and trial_numbers is not None:
-        raise ValueError('Validation always scores the saved validation split')
-    if split == 'validation':
-        trial_numbers = first['val_trials']
+    elif split in ('validation', 'training_replay'):
+        if trial_numbers is not None:
+            raise ValueError(f'{split} always scores the complete saved split')
+        trial_numbers = first['train_trials' if split == 'training_replay' else 'val_trials']
         if not trial_numbers:
-            raise ValueError('Full-data checkpoints require new flights and --split external')
+            raise ValueError('No flights in the requested split. For independent evaluation use new flights and --split external')
+    elif split != 'external':
+        raise ValueError(f'Unknown evaluation split: {split}')
     ds = CrazyflieILDataset(data_dir=data, trial_numbers=trial_numbers,
                             stats=stats, image_size=tuple(stats['image_size']), quality_manifest=audit,
                             allow_unseen_actions=True)
@@ -216,7 +220,8 @@ def main():
     parser.add_argument('--checkpoints', nargs='+', type=Path, required=True)
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--quality-manifest', type=Path, required=True)
-    parser.add_argument('--split', choices=['validation', 'external', 'trial_holdout'], required=True)
+    parser.add_argument('--split', choices=['validation', 'external', 'trial_holdout', 'training_replay'],
+                        required=True, help='training_replay measures in-sample fit on the saved training IDs')
     parser.add_argument('--trials', type=int, nargs='+', help='Trial IDs for a disjoint holdout or external dataset')
     parser.add_argument('--appearance-suite', action='store_true', help='Score synthetic fixed pole colors, exposure and blur')
     parser.add_argument('--include-mixed-poles', action='store_true', help='Add an exploratory red/green/blue view')
@@ -233,8 +238,16 @@ def main():
     with args.out.open('x') as f:
         json.dump(result, f, indent=2, allow_nan=False)
         f.write('\n')
-    for name, row in result['results'].items():
-        print(f"{name}: {row['accuracy']:.1%} accuracy, {row['macro_recall']:.1%} macro recall")
+    if args.split == 'training_replay':
+        print("Training replay only. These flights were used for training.")
+    for name, row in sorted(result['results'].items(), key=lambda item: -item[1]['accuracy']):
+        turn, extra = row['turn_direction_accuracy'], row['lateral_on_nonlateral']
+        metrics = [f"{row['accuracy']:.1%} exact", f"{row['macro_recall']:.1%} macro recall"]
+        if turn is not None:
+            metrics.append(f"{turn:.1%} correct turns")
+        if extra is not None:
+            metrics.append(f"{extra:.1%} extra turns")
+        print(f"{name}: " + ", ".join(metrics))
 
 
 if __name__ == '__main__':
